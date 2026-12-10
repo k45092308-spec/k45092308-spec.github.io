@@ -1,0 +1,312 @@
+{
+ "as_of": "2026-12-10",
+ "generated_at": "2026-12-10T17:31:52+08:00",
+ "status": "snapshot",
+ "source": "Muse 空间 agu-fu-pan 本地缓存 app.db reports 表（只读复制库查询；artifact.invoke_action 在子代理层不可用）。最新报告交易日 2026-11-27，空间内生成于 2026-11-28 12:24 UTC。",
+ "note": "2026-12-10 复盘（当日收盘，17:23 生成）。合成结论为空；广度扫描失败（涨跌家数暂缺）；ETF 成交额榜暂缺；行业强弱为空；均线比例/52周新高/机构持仓按空间口径不提供。",
+ "data": {
+  "report": {
+   "tradeDate": "2026-12-10",
+   "generatedAt": "2026-12-10T09:23:02.529Z",
+   "indexes": [
+    {
+     "name": "上证指数",
+     "code": "000001",
+     "close": 3652.71,
+     "pct": 0.49,
+     "ret5": -0.31,
+     "ret20": -0.09,
+     "amountYi": 8037.81
+    },
+    {
+     "name": "深证成指",
+     "code": "399001",
+     "close": 10795.1,
+     "pct": 1.2,
+     "ret5": -2.18,
+     "ret20": -3.6,
+     "amountYi": 8634.95
+    },
+    {
+     "name": "创业板指",
+     "code": "399006",
+     "close": 2339.31,
+     "pct": 1.52,
+     "ret5": -5.08,
+     "ret20": -6.78,
+     "amountYi": 4010.21
+    },
+    {
+     "name": "科创50",
+     "code": "000688",
+     "close": 1387.14,
+     "pct": 0.44,
+     "ret5": 0.28,
+     "ret20": 5.9,
+     "amountYi": 1329.03
+    },
+    {
+     "name": "沪深300",
+     "code": "000300",
+     "close": 4016.95,
+     "pct": 0.53,
+     "ret5": -1.06,
+     "ret20": -0.67,
+     "amountYi": 4357.42
+    },
+    {
+     "name": "中证500",
+     "code": "000905",
+     "close": 6561.45,
+     "pct": 1.04,
+     "ret5": -0.5,
+     "ret20": -0.65,
+     "amountYi": 3240.34
+    },
+    {
+     "name": "中证1000",
+     "code": "000852",
+     "close": 6188.1,
+     "pct": 1.18,
+     "ret5": -2.02,
+     "ret20": -5.35,
+     "amountYi": 3300.26
+    }
+   ],
+   "turnover": {
+    "totalYi": 16672.76,
+    "prevYi": 14218.22,
+    "chgPct": 17.26,
+    "ma5Yi": 16488.84,
+    "ma20Yi": 16258.71
+   },
+   "breadth": {
+    "total": 0,
+    "up": 0,
+    "down": 0,
+    "flat": 0,
+    "bigUp": 0,
+    "bigDown": 0,
+    "up7": 0,
+    "down7": 0
+   },
+   "sentiment": {
+    "zt": 59,
+    "dt": 1,
+    "zb": 30,
+    "zbRate": 33.71,
+    "maxBoard": 4,
+    "ladder": [
+     {
+      "boards": 4,
+      "count": 2
+     },
+     {
+      "boards": 3,
+      "count": 4
+     },
+     {
+      "boards": 2,
+      "count": 7
+     },
+     {
+      "boards": 1,
+      "count": 46
+     }
+    ],
+    "promoRate": 39.62,
+    "yPremium": 2.82,
+    "highBoardPremium": 3.41,
+    "stage": "分歧",
+    "ztTop": [
+     {
+      "name": "西安饮食",
+      "boards": 4,
+      "industry": "酒店餐饮"
+     },
+     {
+      "name": "会稽山",
+      "boards": 4,
+      "industry": "非白酒"
+     },
+     {
+      "name": "银宝山新",
+      "boards": 3,
+      "industry": "专用设备"
+     },
+     {
+      "name": "二六三",
+      "boards": 3,
+      "industry": "通信服务"
+     },
+     {
+      "name": "诚邦股份",
+      "boards": 3,
+      "industry": "半导体"
+     },
+     {
+      "name": "百傲化学",
+      "boards": 3,
+      "industry": "农化制品"
+     },
+     {
+      "name": "华新精科",
+      "boards": 2,
+      "industry": "电机Ⅱ"
+     },
+     {
+      "name": "峨眉山Ａ",
+      "boards": 2,
+      "industry": "旅游及景"
+     }
+    ]
+   },
+   "style": {
+    "pairs": [
+     {
+      "pair": "大盘 / 小盘",
+      "aName": "沪深300",
+      "bName": "中证1000",
+      "a1": 0.53,
+      "a5": -1.06,
+      "a20": -0.67,
+      "b1": 1.18,
+      "b5": -2.02,
+      "b20": -5.35
+     },
+     {
+      "pair": "中盘 / 小盘",
+      "aName": "中证500",
+      "bName": "中证1000",
+      "a1": 1.04,
+      "a5": -0.5,
+      "a20": -0.65,
+      "b1": 1.18,
+      "b5": -2.02,
+      "b20": -5.35
+     },
+     {
+      "pair": "成长 / 价值",
+      "aName": "国证成长",
+      "bName": "国证价值",
+      "a1": null,
+      "a5": null,
+      "a20": null,
+      "b1": null,
+      "b5": null,
+      "b20": null
+     },
+     {
+      "pair": "红利 / 高弹性",
+      "aName": "中证红利",
+      "bName": "创业板指",
+      "a1": null,
+      "a5": null,
+      "a20": null,
+      "b1": 1.52,
+      "b5": -5.08,
+      "b20": -6.78
+     }
+    ],
+    "groups": []
+   },
+   "funds": {
+    "margin": {
+     "date": "2026-12-09",
+     "balanceYi": 22278.65,
+     "balanceChgYi": 18.41,
+     "buyYi": 1357.36,
+     "netBuyYi": 18.73
+    },
+    "etfShares": {
+     "dataDate": "2026-12-09",
+     "totalSharesYi": 38436.96,
+     "sharesChgYi": -23.94,
+     "prevDataDate": "2026-12-08",
+     "totalScaleYi": 53948.62,
+     "inflowTop": [
+      {
+       "name": "科创50ETF易方达",
+       "shareChgYi": 44.25,
+       "flowYi": 62.54
+      },
+      {
+       "name": "中证500ETF嘉实",
+       "shareChgYi": 16.08,
+       "flowYi": 42.58
+      },
+      {
+       "name": "创业板ETF广发",
+       "shareChgYi": 13.11,
+       "flowYi": 18.59
+      }
+     ],
+     "outflowTop": [
+      {
+       "name": "中证1000ETF南方",
+       "shareChgYi": -10.94,
+       "flowYi": 27.22
+      },
+      {
+       "name": "中证500ETF南方",
+       "shareChgYi": -2.88,
+       "flowYi": 18.78
+      },
+      {
+       "name": "科创50ETF华夏",
+       "shareChgYi": -12.45,
+       "flowYi": 18.13
+      }
+     ],
+     "sourceUrl": "https://www.nbd.com.cn/articles/2026-12-10/4674285.html"
+    },
+    "etfTop": [],
+    "industryTurnover": []
+   },
+   "industries": {
+    "strong": [],
+    "weak": [],
+    "active": []
+   },
+   "synthesis": null,
+   "synthesisError": null,
+   "gaps": [
+    "站上5日/20日/60日均线的股票比例：需逐股计算5500余只股票的均线，单次刷新无法完成，本版暂未提供。",
+    "52周新高/新低家数：同上暂未提供，已用大涨/大跌（±5%）与±7%家数呈现极端表现。",
+    "机构持仓：来自基金定期报告（季报口径），非日度数据，本版不做日度呈现。",
+    "全市场涨跌家数扫描失败，本日广度数据暂缺。",
+    "ETF成交额榜本次拉取失败，资金区ETF栏暂缺。"
+   ]
+  },
+  "history": [
+   {
+    "tradeDate": "2026-11-13",
+    "generatedAt": "2026-11-14T18:54:37+08:00"
+   },
+   {
+    "tradeDate": "2026-11-17",
+    "generatedAt": "2026-11-17T16:11:20+08:00"
+   },
+   {
+    "tradeDate": "2026-11-18",
+    "generatedAt": "2026-11-18T16:11:50+08:00"
+   },
+   {
+    "tradeDate": "2026-11-19",
+    "generatedAt": "2026-11-19T16:11:32+08:00"
+   },
+   {
+    "tradeDate": "2026-11-20",
+    "generatedAt": "2026-11-20T16:11:20+08:00"
+   },
+   {
+    "tradeDate": "2026-11-27",
+    "generatedAt": "2026-11-28T20:24:07+08:00"
+   },
+   {
+    "tradeDate": "2026-12-10",
+    "generatedAt": "2026-12-10T17:23:02+08:00"
+   }
+  ]
+ }
+}

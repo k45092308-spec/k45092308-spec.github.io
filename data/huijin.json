@@ -1,0 +1,1063 @@
+{
+  "as_of": "2026-12-09",
+  "generated_at": "2026-12-10T17:02:00+08:00",
+  "status": "snapshot",
+  "refreshable": true,
+  "refresh_note": "可用公开源刷新：镜像站 https://etf.maomaoci-a.com/data/data.json（全历史）+ 深交所快照 + 东财收盘价；由协调员的 scripts/refresh.py 实现",
+  "source": "Muse 空间 hui-jin-he-xin-jian-kong-biao 的 getmonitortable 动作缓存（table-v1:latest，2026-12-10 16:34 拉取；artifact.invoke_action 在本子代理不可用，见 note）",
+  "note": "Headline 以干净的 2026-12-09 全口径为准：持续进场第 5 天，当日估算净申购 +39.45 亿、近 5 日 +442.01 亿、近 20 日 +2702.44 亿。晚间实时表为沪深日期混合：沪市 10 只仍为 2026-12-09，深市 4 只（159922、159845、159915、159952）已显示 2026-12-10 收盘价、份额变动为 0（深市 12-10 份额未出），汇总当日 -13.68 亿、近 5 日 +453.38 亿、近 20 日 +2713.53 亿、状态“进场放缓”、总规模 11610.74 亿；-13.68 亿不是已确认的 12-10 全口径净流出。干净的 12-10 读数须等 12-11 早 07:00 份额出齐。金额单位：亿元；份额单位：亿份。",
+  "data": {
+    "headline_clean": {
+      "date": "2026-12-09",
+      "status": "持续进场",
+      "streak_days": 5,
+      "streak_direction": "in",
+      "est_day": 39.45,
+      "est_d5": 442.01,
+      "est_d20": 2702.44
+    },
+    "mixed_evening": {
+      "fetched_at": "2026-12-10T16:34:24+08:00",
+      "status": "进场放缓",
+      "est_day": -13.68,
+      "est_d5": 453.38,
+      "est_d20": 2713.53,
+      "total_scale": 11610.74,
+      "total_scale_day_change": -1.65,
+      "streak_days": 5,
+      "note": "沪深日期混合：沪市行为 2026-12-09，深市 4 只为 2026-12-10 收盘价且份额变动为 0（深市 12-10 份额未出）"
+    },
+    "total": {
+      "share": {
+        "latest": 4437.76,
+        "dayChange": 14.54,
+        "dayPct": 0.33,
+        "chg5": 196.4,
+        "chg20": 995.81,
+        "yearChange": -652.59,
+        "yearPct": 87.18
+      },
+      "scale": {
+        "latest": 11610.74,
+        "dayChange": -1.65,
+        "dayPct": -0.01,
+        "chg5": 213.53,
+        "chg20": 2687.23,
+        "yearChange": -5757.09,
+        "yearPct": 66.85
+      },
+      "partial": {
+        "day": false,
+        "chg5": false,
+        "chg20": false,
+        "year": true
+      }
+    },
+    "rows": [
+      {
+        "zone": "上证50",
+        "code": "510050",
+        "name": "上证50ETF华夏",
+        "exchange": "SH",
+        "date": "2026-12-09",
+        "close": 2.891,
+        "share_latest": 248.53,
+        "share_day_change": -0.68,
+        "share_day_pct": -0.27,
+        "share_chg5": -1.83,
+        "share_chg20": 81.42,
+        "scale_latest": 718.51,
+        "scale_day_change": -0.98,
+        "est_day": -1.98,
+        "est_d5": -5.28,
+        "est_d20": 235.23,
+        "signal": "出场"
+      },
+      {
+        "zone": "沪深300",
+        "code": "510300",
+        "name": "沪深300ETF华泰柏瑞",
+        "exchange": "SH",
+        "date": "2026-12-09",
+        "close": 4.069,
+        "share_latest": 593.46,
+        "share_day_change": -1.07,
+        "share_day_pct": -0.18,
+        "share_chg5": 37.22,
+        "share_chg20": 132.42,
+        "scale_latest": 2414.81,
+        "scale_day_change": -15.65,
+        "est_day": -4.36,
+        "est_d5": 151.63,
+        "est_d20": 534.04,
+        "signal": "中性"
+      },
+      {
+        "zone": "沪深300",
+        "code": "510310",
+        "name": "沪深300ETF易方达",
+        "exchange": "SH",
+        "date": "2026-12-09",
+        "close": 3.954,
+        "share_latest": 335.49,
+        "share_day_change": -0.46,
+        "share_day_pct": -0.14,
+        "share_chg5": 15.51,
+        "share_chg20": 76.09,
+        "scale_latest": 1326.53,
+        "scale_day_change": -8.87,
+        "est_day": -1.81,
+        "est_d5": 61.62,
+        "est_d20": 298.17,
+        "signal": "中性"
+      },
+      {
+        "zone": "沪深300",
+        "code": "510330",
+        "name": "沪深300ETF华夏",
+        "exchange": "SH",
+        "date": "2026-12-09",
+        "close": 4.244,
+        "share_latest": 234.56,
+        "share_day_change": -0.19,
+        "share_day_pct": -0.08,
+        "share_chg5": -0.59,
+        "share_chg20": 78.84,
+        "scale_latest": 995.47,
+        "scale_day_change": -6.67,
+        "est_day": -0.8,
+        "est_d5": -2.55,
+        "est_d20": 330.41,
+        "signal": "出场"
+      },
+      {
+        "zone": "中证500",
+        "code": "159922",
+        "name": "中证500ETF嘉实",
+        "exchange": "SZ",
+        "date": "2026-12-10",
+        "close": 2.676,
+        "share_latest": 48.9,
+        "share_day_change": 0,
+        "share_day_pct": 0,
+        "share_chg5": 16.24,
+        "share_chg20": 13.03,
+        "scale_latest": 130.85,
+        "scale_day_change": 1.12,
+        "est_day": 0,
+        "est_d5": 43.08,
+        "est_d20": 34.91,
+        "signal": "中性"
+      },
+      {
+        "zone": "中证500",
+        "code": "510500",
+        "name": "中证500ETF南方",
+        "exchange": "SH",
+        "date": "2026-12-09",
+        "close": 6.532,
+        "share_latest": 142.9,
+        "share_day_change": -2.88,
+        "share_day_pct": -1.98,
+        "share_chg5": 2.64,
+        "share_chg20": 45.27,
+        "scale_latest": 933.41,
+        "scale_day_change": -22.77,
+        "est_day": -18.84,
+        "est_d5": 16.87,
+        "est_d20": 273.23,
+        "signal": "中性"
+      },
+      {
+        "zone": "中证500",
+        "code": "512500",
+        "name": "中证500ETF华夏",
+        "exchange": "SH",
+        "date": "2026-12-09",
+        "close": 3.703,
+        "share_latest": 20.34,
+        "share_day_change": -0.18,
+        "share_day_pct": -0.88,
+        "share_chg5": -0.29,
+        "share_chg20": -0.24,
+        "scale_latest": 75.3,
+        "scale_day_change": -0.89,
+        "est_day": -0.68,
+        "est_d5": -1.06,
+        "est_d20": -1.11,
+        "signal": "出场"
+      },
+      {
+        "zone": "中证1000",
+        "code": "159845",
+        "name": "中证1000ETF华夏",
+        "exchange": "SZ",
+        "date": "2026-12-10",
+        "close": 2.584,
+        "share_latest": 27.81,
+        "share_day_change": 0,
+        "share_day_pct": 0,
+        "share_chg5": -4.59,
+        "share_chg20": -9.03,
+        "scale_latest": 71.87,
+        "scale_day_change": 0.95,
+        "est_day": 0,
+        "est_d5": -11.55,
+        "est_d20": -23.71,
+        "signal": "中性"
+      },
+      {
+        "zone": "中证1000",
+        "code": "512100",
+        "name": "中证1000ETF南方",
+        "exchange": "SH",
+        "date": "2026-12-09",
+        "close": 2.491,
+        "share_latest": 329.67,
+        "share_day_change": -10.94,
+        "share_day_pct": -3.21,
+        "share_chg5": -6,
+        "share_chg20": 132.98,
+        "scale_latest": 821.21,
+        "scale_day_change": -35.43,
+        "est_day": -27.25,
+        "est_d5": -14.15,
+        "est_d20": 311.06,
+        "signal": "出场"
+      },
+      {
+        "zone": "中证1000",
+        "code": "560010",
+        "name": "中证1000ETF广发",
+        "exchange": "SH",
+        "date": "2026-12-09",
+        "close": 2.546,
+        "share_latest": 30.89,
+        "share_day_change": -0.86,
+        "share_day_pct": -2.71,
+        "share_chg5": 1.22,
+        "share_chg20": -10.04,
+        "scale_latest": 78.64,
+        "scale_day_change": -3.24,
+        "est_day": -2.19,
+        "est_d5": 3.18,
+        "est_d20": -25.3,
+        "signal": "中性"
+      },
+      {
+        "zone": "创业板",
+        "code": "159915",
+        "name": "创业板ETF易方达",
+        "exchange": "SZ",
+        "date": "2026-12-10",
+        "close": 2.355,
+        "share_latest": 599.37,
+        "share_day_change": 0,
+        "share_day_pct": 0,
+        "share_chg5": 21.2,
+        "share_chg20": 151.54,
+        "scale_latest": 1411.53,
+        "scale_day_change": 20.98,
+        "est_day": 0,
+        "est_d5": 49.51,
+        "est_d20": 346.96,
+        "signal": "中性"
+      },
+      {
+        "zone": "创业板",
+        "code": "159952",
+        "name": "创业板ETF广发",
+        "exchange": "SZ",
+        "date": "2026-12-10",
+        "close": 1.429,
+        "share_latest": 168.92,
+        "share_day_change": 0,
+        "share_day_pct": 0,
+        "share_chg5": 17,
+        "share_chg20": 64.91,
+        "scale_latest": 241.39,
+        "scale_day_change": 3.55,
+        "est_day": 0,
+        "est_d5": 24.04,
+        "est_d20": 90.4,
+        "signal": "中性"
+      },
+      {
+        "zone": "科创50",
+        "code": "588000",
+        "name": "科创50ETF华夏",
+        "exchange": "SH",
+        "date": "2026-12-09",
+        "close": 1.463,
+        "share_latest": 1025.34,
+        "share_day_change": -12.45,
+        "share_day_pct": -1.2,
+        "share_chg5": -9.42,
+        "share_chg20": -48.99,
+        "scale_latest": 1500.07,
+        "scale_day_change": -2.65,
+        "est_day": -18.21,
+        "est_d5": -13.55,
+        "est_d20": -71.86,
+        "signal": "出场"
+      },
+      {
+        "zone": "科创50",
+        "code": "588080",
+        "name": "科创50ETF易方达",
+        "exchange": "SH",
+        "date": "2026-12-09",
+        "close": 1.411,
+        "share_latest": 631.58,
+        "share_day_change": 44.25,
+        "share_day_pct": 7.53,
+        "share_chg5": 108.09,
+        "share_chg20": 287.61,
+        "scale_latest": 891.15,
+        "scale_day_change": 68.9,
+        "est_day": 62.44,
+        "est_d5": 151.59,
+        "est_d20": 381.1,
+        "signal": "进场"
+      }
+    ],
+    "zones": [
+      {
+        "zone": "上证50",
+        "share_latest": 248.53,
+        "share_day_change": -0.68,
+        "scale_latest": 718.51,
+        "scale_day_change": -0.98,
+        "scale_pct": 6.19,
+        "est_d20": 235.23,
+        "est20_rank": 6
+      },
+      {
+        "zone": "沪深300",
+        "share_latest": 1163.51,
+        "share_day_change": -1.72,
+        "scale_latest": 4736.81,
+        "scale_day_change": -31.19,
+        "scale_pct": 40.8,
+        "est_d20": 1162.62,
+        "est20_rank": 1
+      },
+      {
+        "zone": "中证500",
+        "share_latest": 212.14,
+        "share_day_change": -3.06,
+        "scale_latest": 1139.56,
+        "scale_day_change": -22.54,
+        "scale_pct": 9.81,
+        "est_d20": 307.03,
+        "est20_rank": 4
+      },
+      {
+        "zone": "中证1000",
+        "share_latest": 388.37,
+        "share_day_change": -11.8,
+        "scale_latest": 971.72,
+        "scale_day_change": -37.72,
+        "scale_pct": 8.37,
+        "est_d20": 262.05,
+        "est20_rank": 5
+      },
+      {
+        "zone": "创业板",
+        "share_latest": 768.29,
+        "share_day_change": 0,
+        "scale_latest": 1652.92,
+        "scale_day_change": 24.53,
+        "scale_pct": 14.24,
+        "est_d20": 437.36,
+        "est20_rank": 2
+      },
+      {
+        "zone": "科创50",
+        "share_latest": 1656.92,
+        "share_day_change": 31.8,
+        "scale_latest": 2391.22,
+        "scale_day_change": 66.25,
+        "scale_pct": 20.59,
+        "est_d20": 309.24,
+        "est20_rank": 3
+      }
+    ],
+    "trend": {
+      "points": [
+        {
+          "date": "2026-09-09",
+          "value": -25.91,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-10",
+          "value": 14.76,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-11",
+          "value": 25.78,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-14",
+          "value": 12.55,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-15",
+          "value": 27.17,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-16",
+          "value": 64.98,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-17",
+          "value": -11.9,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-18",
+          "value": -11.41,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-21",
+          "value": -24.04,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-22",
+          "value": 10.56,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-23",
+          "value": 42.03,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-24",
+          "value": -19.89,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-28",
+          "value": 109.33,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-29",
+          "value": 8.69,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-09-30",
+          "value": 32.73,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-08",
+          "value": 73.55,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-09",
+          "value": 137.13,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-12",
+          "value": 19.47,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-13",
+          "value": 76.69,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-14",
+          "value": -4.63,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-15",
+          "value": 378.75,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-16",
+          "value": 219.97,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-19",
+          "value": 179.02,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-20",
+          "value": 97.44,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-21",
+          "value": 113.34,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-22",
+          "value": 375.73,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-23",
+          "value": 445.51,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-26",
+          "value": 244.19,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-27",
+          "value": 98.46,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-28",
+          "value": 18.27,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-29",
+          "value": 86.64,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-10-30",
+          "value": 159.88,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-02",
+          "value": 400.51,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-03",
+          "value": 703.14,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-04",
+          "value": 424.58,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-05",
+          "value": 22.08,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-06",
+          "value": 34.93,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-09",
+          "value": 9.76,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-10",
+          "value": -27.93,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-11",
+          "value": -20.05,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-12",
+          "value": -152.91,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-13",
+          "value": -100.26,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-16",
+          "value": 153.87,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-17",
+          "value": 188.57,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-18",
+          "value": 145.67,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-19",
+          "value": 427.54,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-20",
+          "value": 696.15,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-23",
+          "value": 150.23,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-24",
+          "value": -55.61,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-25",
+          "value": 464.21,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-26",
+          "value": 124.76,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-27",
+          "value": 348.96,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-11-30",
+          "value": -124.52,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-12-01",
+          "value": 9.65,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-12-02",
+          "value": -15.87,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-12-03",
+          "value": 30.46,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-12-04",
+          "value": 221.48,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-12-07",
+          "value": 114.85,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-12-08",
+          "value": 35.77,
+          "coveredCount": 14
+        },
+        {
+          "date": "2026-12-09",
+          "value": 39.45,
+          "coveredCount": 14
+        }
+      ],
+      "coverageDays": 60,
+      "fullCoverageDays": 60,
+      "missing": [],
+      "errors": []
+    },
+    "holdings": {
+      "latest_period": "2025-12-31",
+      "prev_period": "2025-06-30",
+      "rows": [
+        {
+          "zone": "上证50",
+          "code": "510050",
+          "name": "上证50ETF华夏",
+          "latest_shares_yi": 487.6,
+          "latest_pct": 86.05,
+          "prev_shares_yi": 487.6,
+          "prev_pct": 82.71,
+          "change_yi": 0,
+          "change_pp": 3.34,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 287.92,
+              "pct": 50.81
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 199.68,
+              "pct": 35.24
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "沪深300",
+          "code": "510300",
+          "name": "沪深300ETF华泰柏瑞",
+          "latest_shares_yi": 735.14,
+          "latest_pct": 82.76,
+          "prev_shares_yi": 735.14,
+          "prev_pct": 78.17,
+          "change_yi": 0,
+          "change_pp": 4.59,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 356.55,
+              "pct": 40.14
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 378.59,
+              "pct": 42.62
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "沪深300",
+          "code": "510310",
+          "name": "沪深300ETF易方达",
+          "latest_shares_yi": 561.48,
+          "latest_pct": 85.27,
+          "prev_shares_yi": 561.48,
+          "prev_pct": 82.24,
+          "change_yi": 0,
+          "change_pp": 3.03,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 273.55,
+              "pct": 41.54
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 287.93,
+              "pct": 43.73
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "沪深300",
+          "code": "510330",
+          "name": "沪深300ETF华夏",
+          "latest_shares_yi": 420.28,
+          "latest_pct": 88.62,
+          "prev_shares_yi": 420.28,
+          "prev_pct": 87.62,
+          "change_yi": 0,
+          "change_pp": 1,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 209.37,
+              "pct": 44.15
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 210.91,
+              "pct": 44.47
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "中证500",
+          "code": "159922",
+          "name": "中证500ETF嘉实",
+          "latest_shares_yi": 23.11,
+          "latest_pct": 44.32,
+          "prev_shares_yi": 23.11,
+          "prev_pct": 48.43,
+          "change_yi": 0,
+          "change_pp": -4.11,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 23.11,
+              "pct": 44.32
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "中证500",
+          "code": "510500",
+          "name": "中证500ETF南方",
+          "latest_shares_yi": 144.07,
+          "latest_pct": 75.58,
+          "prev_shares_yi": 144.07,
+          "prev_pct": 75.77,
+          "change_yi": 0,
+          "change_pp": -0.19,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 82.35,
+              "pct": 43.2
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 61.72,
+              "pct": 32.38
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "中证500",
+          "code": "512500",
+          "name": "中证500ETF华夏",
+          "latest_shares_yi": 28.54,
+          "latest_pct": 65.76,
+          "prev_shares_yi": 24.56,
+          "prev_pct": 61.12,
+          "change_yi": 3.98,
+          "change_pp": 4.64,
+          "tag": "增持",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 20.51,
+              "pct": 47.26
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 8.03,
+              "pct": 18.5
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "中证1000",
+          "code": "159845",
+          "name": "中证1000ETF华夏",
+          "latest_shares_yi": 137.26,
+          "latest_pct": 86.15,
+          "prev_shares_yi": 137.26,
+          "prev_pct": 93.66,
+          "change_yi": 0,
+          "change_pp": -7.51,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 47.98,
+              "pct": 30.11
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 89.28,
+              "pct": 56.04
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "中证1000",
+          "code": "512100",
+          "name": "中证1000ETF南方",
+          "latest_shares_yi": 221.69,
+          "latest_pct": 86.43,
+          "prev_shares_yi": 221.69,
+          "prev_pct": 87.47,
+          "change_yi": 0,
+          "change_pp": -1.04,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 89.57,
+              "pct": 34.92
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 132.12,
+              "pct": 51.51
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "中证1000",
+          "code": "560010",
+          "name": "中证1000ETF广发",
+          "latest_shares_yi": 105.5,
+          "latest_pct": 91.86,
+          "prev_shares_yi": 105.5,
+          "prev_pct": 89.43,
+          "change_yi": 0,
+          "change_pp": 2.43,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 38,
+              "pct": 33.09
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 67.5,
+              "pct": 58.77
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "创业板",
+          "code": "159915",
+          "name": "创业板ETF易方达",
+          "latest_shares_yi": 170.2,
+          "latest_pct": 54.03,
+          "prev_shares_yi": 170.2,
+          "prev_pct": 42.42,
+          "change_yi": 0,
+          "change_pp": 11.61,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 113.63,
+              "pct": 36.07
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 56.57,
+              "pct": 17.96
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "创业板",
+          "code": "159952",
+          "name": "创业板ETF广发",
+          "latest_shares_yi": 10.91,
+          "latest_pct": 15.43,
+          "prev_shares_yi": 10.91,
+          "prev_pct": 14.19,
+          "change_yi": 0,
+          "change_pp": 1.24,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 10.91,
+              "pct": 15.43
+            }
+          ],
+          "source": "新浪十大持有人"
+        },
+        {
+          "zone": "科创50",
+          "code": "588000",
+          "name": "科创50ETF华夏",
+          "latest_shares_yi": null,
+          "latest_pct": null,
+          "prev_shares_yi": null,
+          "prev_pct": null,
+          "change_yi": null,
+          "change_pp": null,
+          "tag": null,
+          "by_institution": [],
+          "source": "来源未覆盖（前十大未见国家队）"
+        },
+        {
+          "zone": "科创50",
+          "code": "588080",
+          "name": "科创50ETF易方达",
+          "latest_shares_yi": 216.07,
+          "latest_pct": 41.95,
+          "prev_shares_yi": 216.07,
+          "prev_pct": 35.46,
+          "change_yi": 0,
+          "change_pp": 6.49,
+          "tag": "不变",
+          "by_institution": [
+            {
+              "institution": "中央汇金",
+              "sharesYi": 118.07,
+              "pct": 22.92
+            },
+            {
+              "institution": "汇金资管",
+              "sharesYi": 98,
+              "pct": 19.03
+            }
+          ],
+          "source": "新浪十大持有人"
+        }
+      ],
+      "baseline": {
+        "asof": "2025年年报（截至2025-12-31，2026年4月披露）",
+        "source": "Wind统计 / 21世纪经济报道 2026-04-09",
+        "note": "较2025年二季度末增加约2487亿元。宽基ETF为绝对主力：沪深300、上证50、中证1000、科创50等。",
+        "totalValueYi": 15400,
+        "holders": [
+          {
+            "name": "中央汇金投资",
+            "etfCount": 21,
+            "sharesYi": 1974,
+            "valueYi": 7973
+          },
+          {
+            "name": "中央汇金资管",
+            "etfCount": 15,
+            "sharesYi": 1785,
+            "valueYi": 7290
+          },
+          {
+            "name": "中国诚通（含北京诚通金控）",
+            "etfCount": 21,
+            "sharesYi": 21,
+            "valueYi": 33
+          },
+          {
+            "name": "国新投资（中国国新旗下）",
+            "etfCount": 3,
+            "sharesYi": 12,
+            "valueYi": 13
+          }
+        ]
+      }
+    },
+    "clean_20261210_pending": "干净的 2026-12-10 全口径读数待 2026-12-11 早 07:00 份额出齐后重算"
+  }
+}

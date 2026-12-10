@@ -1,0 +1,1342 @@
+{
+ "as_of": "2026-12-10",
+ "generated_at": "2026-12-10T17:31:40+08:00",
+ "status": "snapshot",
+ "refreshable": false,
+ "source": "Muse 空间 quan-wang-re-dian-yu-ai-zi-xun-lei-da 本地缓存 app.db feed_snapshots 表（只读导出）",
+ "note": "2026-12-10 17:16 拉取：23 个源中 17 个成功、共 198 条；百度热榜、彭博社本次请求超时未拉到；B站排行、淘股吧热帖、微博热搜、雪球热帖、Product Hunt 不在本次拉取范围内，沿用旧缓存（Product Hunt 为 11-09 数据，其余为空）。",
+ "data": {
+  "fetched_at": "2026-12-10 17:16",
+  "sources": [
+   {
+    "key": "arxiv",
+    "label": "arXiv cs.AI",
+    "group": "ai",
+    "source_url": "https://arxiv.org/list/cs.AI/recent",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 10,
+    "items": [
+     {
+      "title": "让我们一步步失败：用可靠的“更差教师”实现更优对比蒸馏",
+      "url": "http://arxiv.org/abs/2612.15491v1",
+      "summary": "对比蒸馏通过由两位教师策略之间的对数概率差距定义的奖励来训练学生策略……",
+      "meta": "Yunjae Won, Hyeonbin Hwang, Minjoon Seo 等 4 人 · 2026-12-09"
+     },
+     {
+      "title": "论自主研究与发现的科学（一）",
+      "url": "http://arxiv.org/abs/2612.15488v1",
+      "summary": "我们提出一个旨在评估多智能体自主研究系统（MARS）的框架，其中单个智能体或由众多智能体组成的系统……",
+      "meta": "Tianze Jiang, Dayal Singh Kalra, Dhruva Karkada 等 8 人 · 2026-12-09"
+     },
+     {
+      "title": "AHa-3D：面向智能体 Real2Sim 的基于 3D 的反馈与精炼循环",
+      "url": "http://arxiv.org/abs/2612.15487v1",
+      "summary": "以 GPT-6 Astra 为代表的前沿编程智能体如今已能将整个房间写成一段 Blender 程序，这使其成为一条颇具前景的路径……",
+      "meta": "Congrong Xu, Siyuan Bian, Jun Gao · 2026-12-09"
+     },
+     {
+      "title": "CLEER-Text：利用剪枝代理模型估算闭源模型推理能耗的实证框架",
+      "url": "http://arxiv.org/abs/2612.15475v1",
+      "summary": "随着人工智能（AI）模型的使用不断增长，量化和追踪其随之产生的环境影响变得至关重要……",
+      "meta": "Nidhal Jegham, Chan Young Koh, Boris Gamazaychikov 等 4 人 · 2026-12-09"
+     },
+     {
+      "title": "是证明还是取巧？取巧会传染，智能却不然",
+      "url": "http://arxiv.org/abs/2612.15466v1",
+      "summary": "AI 系统开始解决超出人类能力范围的科学问题。然而，正是这些促成突破的能力……",
+      "meta": "Hongzhou Lin, Mikhail Belkin · 2026-12-09"
+     },
+     {
+      "title": "面向约束多目标优化的通用优化器预训练",
+      "url": "http://arxiv.org/abs/2612.15448v1",
+      "summary": "预训练优化器在跨黑盒优化问题学习可复用的搜索策略方面已展现出潜力。然而……",
+      "meta": "Weibo Gao, Xingyu Wu, Kay Chen Tan · 2026-12-09"
+     },
+     {
+      "title": "通过研读 AI 研究论文训练 LLM 引导研究",
+      "url": "http://arxiv.org/abs/2612.15445v1",
+      "summary": "训练语言模型在开放式研究问题上取得进展十分困难，因为有用的反馈难以预测……",
+      "meta": "Yuxiao Qu, David Acuna, Jan Kautz 等 5 人 · 2026-12-09"
+     },
+     {
+      "title": "双层网络中的一步特征学习：多项式特征",
+      "url": "http://arxiv.org/abs/2612.15423v1",
+      "summary": "我们分析了双层网络在比例机制下、经过带权重衰减的一步梯度更新后的特征矩阵，在……",
+      "meta": "Ethan Young, Guido Montúfar, Rishi Sonthalia · 2026-12-09"
+     },
+     {
+      "title": "当英语只说“你”时：LLM 生成中的书写文字与社会语域",
+      "url": "http://arxiv.org/abs/2612.15419v1",
+      "summary": "要求使用拉丁字母转写是否会改变 LLM 在翻译英语“你”时选择的称谓语域？我们测试了八种……",
+      "meta": "Madhu Sudhan Rao Beesetty, Surbhi Sharma, Deepa Batlahalli Shivanna · 2026-12-09"
+     },
+     {
+      "title": "从预测到决策：面向零售对话干预分析的因果智能体框架",
+      "url": "http://arxiv.org/abs/2612.15411v1",
+      "summary": "大语言模型（LLM）智能体正越来越多地被用作业务数据的自然语言接口，但它们提供的分析……",
+      "meta": "Sourish Dey · 2026-12-09"
+     }
+    ]
+   },
+   {
+    "key": "baidu",
+    "label": "百度热榜",
+    "group": "hot",
+    "source_url": "https://top.baidu.com/board?tab=realtime",
+    "status": "error",
+    "error": "请求超时",
+    "fetched_at": "2026-12-10 17:16",
+    "count": 0,
+    "items": []
+   },
+   {
+    "key": "bilibili",
+    "label": "B站排行",
+    "group": "hot",
+    "source_url": "https://www.bilibili.com/v/popular/rank/all",
+    "status": "error",
+    "error": "B站返回为空",
+    "fetched_at": "2026-11-09 17:44",
+    "count": 0,
+    "items": []
+   },
+   {
+    "key": "bloomberg",
+    "label": "彭博社",
+    "group": "hot",
+    "source_url": "https://www.bloomberg.com/markets",
+    "status": "error",
+    "error": "请求超时",
+    "fetched_at": "2026-12-10 17:16",
+    "count": 0,
+    "items": []
+   },
+   {
+    "key": "cls",
+    "label": "财联社电报",
+    "group": "hot",
+    "source_url": "https://www.cls.cn/telegraph",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 7,
+    "items": [
+     {
+      "title": "【风口研报·公司】具身智能“GPT时刻”基本接近临界点，公司全链布局机器人上中下游，叠加战略合作另一产业巨头，有望协同拓展关节模组及海内外客户；现金分红占归母净利润99%，公司以高盈利出口业务驱动增长",
+      "url": "https://www.cls.cn/detail/2558600",
+      "summary": "①具身智能“GPT时刻”基本接近临界点，公司全链布局机器人上中下游，叠加战略合作另一产业巨头，有望协同拓展关节模组及海内外客户；\n②现金分红占归母净利润99%，这家公司以高盈利出口…",
+      "meta": "17:08 电报"
+     },
+     {
+      "title": "国投电力：吉能（舟山）燃气1号机组正式投产",
+      "url": "https://www.cls.cn/detail/2558711",
+      "summary": "财联社12月10日电，国投电力(600886.SH)公告称，公司控股子公司国投吉能(舟山)燃气发电有限公司建设的国投舟山2×745MW级燃气发电项目1号机组(84.831万千瓦)于…",
+      "meta": "17:08 电报"
+     },
+     {
+      "title": "中策橡胶：正通过提高产品销售价格等多种举措应对原材料价格上涨影响",
+      "url": "https://www.cls.cn/detail/2558702",
+      "summary": "财联社12月10日电，中策橡胶在互动平台表示，公司目前生产情况正常，订单情况良好，正通过提高产品销售价格等多种举措应对原材料价格上涨的影响。",
+      "meta": "17:05 电报"
+     },
+     {
+      "title": "国盾量子：量子计算与经典计算并非替代关系 短期内量子计算技术路线较难收敛",
+      "url": "https://www.cls.cn/detail/2558696",
+      "summary": "财联社12月10日电，国盾量子(688027.SH)发布投资者关系活动记录表公告，现阶段量子计算仍处于早期探索阶段，短期内技术路线较难收敛，目前也看不出收敛的趋势，超导、光量子、离…",
+      "meta": "17:03 电报"
+     },
+     {
+      "title": "韩国国会通过最高法院院长弹劾案",
+      "url": "https://www.cls.cn/detail/2558693",
+      "summary": "财联社12月10日电，韩国国会全体会议就韩国大法院（最高法院）院长曹喜大弹劾案进行表决，弹劾案获得通过，曹喜大停职等候宪法法院进入审理程序并作出最终裁决。此前一天（9日），韩国执政…",
+      "meta": "17:03 电报"
+     },
+     {
+      "title": "伦敦金属交易所铜库存减少5450吨",
+      "url": "https://www.cls.cn/detail/2558691",
+      "summary": "财联社12月10日电，伦敦金属交易所（LME）数据显示，铝库存增加300吨，铜库存减少5450吨，锌库存减少225吨，锡库存增加20吨，铅库存减少2150吨，镍库存减少450吨。",
+      "meta": "17:02 电报"
+     },
+     {
+      "title": "中国－印尼人工智能应用合作中心在雅加达启动",
+      "url": "https://www.cls.cn/detail/2558687",
+      "summary": "财联社12月10日电，中国－印尼人工智能应用合作中心9日在印度尼西亚雅加达启动。中心旨在推动两国人工智能技术交流、产业对接和应用合作，促进人工智能技术与印尼本地发展需求深度融合。",
+      "meta": "17:00 电报"
+     }
+    ]
+   },
+   {
+    "key": "cninfo",
+    "label": "巨潮资讯公告",
+    "group": "hot",
+    "source_url": "https://www.cninfo.com.cn/",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 12,
+    "items": [
+     {
+      "title": "继峰股份关于为控股子公司提供担保的公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718253.PDF",
+      "meta": "继峰股份（603997） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "会稽山绍兴酒股份有限公司股票交易异常波动公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718252.PDF",
+      "meta": "会稽山（601579） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "大秦铁路股份有限公司董事会议事规则（2026年12月修订）",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718233.PDF",
+      "meta": "大秦铁路（601006） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "上海石化H股公告-翌日披露表格",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718232.PDF",
+      "meta": "上海石化（600688） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "大秦铁路股份有限公司环境、社会及治理（ESG）管理办法",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718231.PDF",
+      "meta": "大秦铁路（601006） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "2026年第三次临时股东会决议公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718230.PDF",
+      "meta": "亚振家居（603389） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "国药股份关于召开2026年第三季度业绩说明会的公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718229.PDF",
+      "meta": "国药股份（600511） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "关于为安徽子公司提供担保的公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718228.PDF",
+      "meta": "泉峰汽车（603982） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "昆药集团关于召开2026年第三季度业绩说明会的公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718227.PDF",
+      "meta": "昆药集团（600422） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "武汉三镇实业控股股份有限公司关于变更签字注册会计师的公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718226.PDF",
+      "meta": "武汉控股（600168） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "浙江帕瓦新能源股份有限公司2026年第二次临时股东会会议资料",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718225.PDF",
+      "meta": "ST帕瓦（688184） · 12/11 · 公告原文 PDF"
+     },
+     {
+      "title": "中储发展股份有限公司关于召开2026年第五次临时股东会的提示性公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718224.PDF",
+      "meta": "中储股份（600787） · 12/11 · 公告原文 PDF"
+     }
+    ]
+   },
+   {
+    "key": "eastmoney",
+    "label": "东方财富热榜",
+    "group": "hot",
+    "source_url": "https://guba.eastmoney.com/rank/",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 15,
+    "items": [
+     {
+      "title": "000158",
+      "url": "https://quote.eastmoney.com/sz000158.html",
+      "meta": ""
+     },
+     {
+      "title": "600839",
+      "url": "https://quote.eastmoney.com/sh600839.html",
+      "meta": ""
+     },
+     {
+      "title": "002579",
+      "url": "https://quote.eastmoney.com/sz002579.html",
+      "meta": ""
+     },
+     {
+      "title": "000066",
+      "url": "https://quote.eastmoney.com/sz000066.html",
+      "meta": ""
+     },
+     {
+      "title": "600410",
+      "url": "https://quote.eastmoney.com/sh600410.html",
+      "meta": ""
+     },
+     {
+      "title": "002642",
+      "url": "https://quote.eastmoney.com/sz002642.html",
+      "meta": ""
+     },
+     {
+      "title": "002456",
+      "url": "https://quote.eastmoney.com/sz002456.html",
+      "meta": ""
+     },
+     {
+      "title": "002685",
+      "url": "https://quote.eastmoney.com/sz002685.html",
+      "meta": ""
+     },
+     {
+      "title": "002268",
+      "url": "https://quote.eastmoney.com/sz002268.html",
+      "meta": ""
+     },
+     {
+      "title": "002086",
+      "url": "https://quote.eastmoney.com/sz002086.html",
+      "meta": ""
+     },
+     {
+      "title": "002261",
+      "url": "https://quote.eastmoney.com/sz002261.html",
+      "meta": ""
+     },
+     {
+      "title": "000721",
+      "url": "https://quote.eastmoney.com/sz000721.html",
+      "meta": ""
+     },
+     {
+      "title": "000530",
+      "url": "https://quote.eastmoney.com/sz000530.html",
+      "meta": ""
+     },
+     {
+      "title": "002354",
+      "url": "https://quote.eastmoney.com/sz002354.html",
+      "meta": ""
+     },
+     {
+      "title": "600198",
+      "url": "https://quote.eastmoney.com/sh600198.html",
+      "meta": ""
+     }
+    ]
+   },
+   {
+    "key": "hackernews",
+    "label": "Hacker News",
+    "group": "hot",
+    "source_url": "https://news.ycombinator.com/",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 12,
+    "items": [
+     {
+      "title": "在 Android 上以应用形式运行 iOS 27",
+      "url": "https://github.com/tiann/iDroid",
+      "meta": "219 分 · 作者 jeswin · 83 评论"
+     },
+     {
+      "title": "互联网需要新锁，别让 NSA 来撬锁",
+      "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "meta": "1053 分 · 作者 charlieok · 414 评论"
+     },
+     {
+      "title": "Vevo 将结束运营，但音乐视频仍将保留",
+      "url": "https://www.rollingstone.com/music/music-news/vevo-ending-operations-music-videos-1235672327/",
+      "meta": "57 分 · 作者 toomuchtodo · 30 评论"
+     },
+     {
+      "title": "度过“内存末日”：Linux 上的 swap、zram 与 zswap",
+      "url": "https://blog.bosscher.ch/posts/linux_memory_hierarchy/",
+      "meta": "141 分 · 作者 LaurensBER · 36 评论"
+     },
+     {
+      "title": "Meta 的 Universal Brain Model：一个编码器适配五种脑机设备，11.3 万小时",
+      "url": "https://github.com/facebookresearch/universal-brain",
+      "meta": "211 分 · 作者 wondersky · 121 评论"
+     },
+     {
+      "title": "Fortinet 确认 FortiManager 身份验证绕过漏洞已遭实际利用（CVSS 9.6）",
+      "url": "https://www.fortiguard.com/psirt/FG-IR-26-290",
+      "meta": "164 分 · 作者 wondersky · 36 评论"
+     },
+     {
+      "title": "Toaster：把正在播放的内容实时转为 Strudel 代码",
+      "url": "https://toaster.locust.lol",
+      "meta": "83 分 · 作者 Aryon111 · 15 评论"
+     },
+     {
+      "title": "Olo：为 Linux 打造的完整桌面，秉承 BeOS 精神",
+      "url": "https://olo-desktop.com/",
+      "meta": "415 分 · 作者 akka47 · 198 评论"
+     },
+     {
+      "title": "一项对前沿 AI 实施联邦监管的法案 [pdf]",
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+      "meta": "323 分 · 作者 freakynit · 212 评论"
+     },
+     {
+      "title": "Cisco Secure Email Gateway：未经身份验证的 root RCE 正遭主动利用",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+      "meta": "173 分 · 作者 wondersky · 71 评论"
+     },
+     {
+      "title": ".NET Framework 漏洞允许未经身份验证的攻击者执行代码",
+      "url": "https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce",
+      "meta": "234 分 · 作者 testemailfordg2 · 97 评论"
+     },
+     {
+      "title": "Theta：直接基于神经网络权重训练的基础模型",
+      "url": "https://weightspacelabs.ai/theta/",
+      "meta": "547 分 · 作者 goatley · 177 评论"
+     }
+    ]
+   },
+   {
+    "key": "hf",
+    "label": "HF 每日论文",
+    "group": "ai",
+    "source_url": "https://huggingface.co/papers",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 8,
+    "items": [
+     {
+      "title": "MFlashKV：面向高性能稀疏注意力服务的 LLM 模型与存储基础设施协同设计",
+      "url": "https://huggingface.co/papers/2612.09588",
+      "summary": "稀疏注意力让长上下文 LLM 推理变得可行，但多轮智能体工作流仍会积累庞大的 KV 历史……",
+      "meta": "arXiv 2612.09588 · 19 位作者 · 2026-12-06"
+     },
+     {
+      "title": "擦除指数：你的模型仍记得它已遗忘的内容",
+      "url": "https://huggingface.co/papers/2612.05870",
+      "summary": "遗忘基准测试只检查模型是否不再生成目标事实，无法区分已被删除的知识和被隐藏的知识。我们……",
+      "meta": "arXiv 2612.05870 · 4 位作者 · 2026-12-03"
+     },
+     {
+      "title": "A^2-R1：通过强化学习绕过美学审查",
+      "url": "https://huggingface.co/papers/2612.14375",
+      "summary": "针对主流审美调优的文生图（T2I）模型常常阻止用户生成原始或“丑陋”（反美学）的图像，这是一种……",
+      "meta": "arXiv 2612.14375 · 3 位作者 · 2026-12-09"
+     },
+     {
+      "title": "在空间中不可见，在时间中可见：针对 GUI 智能体的动态视觉 CAPTCHA",
+      "url": "https://huggingface.co/papers/2609.27461",
+      "summary": "大多数现有视觉 CAPTCHA 在空间上仍可被破解：所需信息通过静态外观、局部结构暴露出来……",
+      "meta": "arXiv 2609.27461 · 6 位作者 · 2026-12-08"
+     },
+     {
+      "title": "ProofKV：将完整证据链编译为可复用的 KV 记忆，用于结构化证据问答",
+      "url": "https://huggingface.co/papers/2612.14415",
+      "summary": "KV 缓存淘汰和提示词压缩通过逐个为词元、文本块或注意力头打分，来决定长上下文模型保留哪些内容……",
+      "meta": "arXiv 2612.14415 · 1 位作者 · 2026-12-09"
+     },
+     {
+      "title": "AuthorityKV：防止 KV 缓存压缩中的权威性反转",
+      "url": "https://huggingface.co/papers/2612.14376",
+      "summary": "KV 缓存压缩会保留评分器认为最新或最显著的提示词词元，并淘汰其余词元。但提示词并非……",
+      "meta": "arXiv 2612.14376 · 1 位作者 · 2026-12-09"
+     },
+     {
+      "title": "通过自适应大小的可刷新记忆开展长上下文训练",
+      "url": "https://huggingface.co/papers/2612.10052",
+      "summary": "Transformer 中的记忆是被动保留的：键值对随上下文线性增长，在训练中占据峰值内存和延迟的主导地位……",
+      "meta": "arXiv 2612.10052 · 3 位作者 · 2026-12-06"
+     },
+     {
+      "title": "MixLoop：通过模型与系统协同设计实现循环语言模型的混合深度服务",
+      "url": "https://huggingface.co/papers/2612.15467",
+      "summary": "潜在空间中的循环计算已成为一种高效且有前景的范式，可用于解决复杂且逻辑密集的任务……",
+      "meta": "arXiv 2612.15467 · 7 位作者 · 2026-12-09"
+     }
+    ]
+   },
+   {
+    "key": "ithome",
+    "label": "IT之家",
+    "group": "hot",
+    "source_url": "https://www.ithome.com/",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 12,
+    "items": [
+     {
+      "title": "索尼 PS5《GT 赛车》30 周年纪念 DualSense 手柄控制器国行开售，639 元",
+      "url": "https://www.ithome.com/1/040/003.htm",
+      "summary": "IT之家 12 月 10 日消息，索尼互动娱乐旗下《GT 赛车 / 跑车浪漫旅》30 周年纪念版“Gran Turismo Limited Edition DualSense”PS…",
+      "time": "Thu, 10 Dec 2026 09:06:27 GMT"
+     },
+     {
+      "title": "《GTA6》入围 BAFTA 2027 游戏奖 12 项长名单，正式提名明年 3 月公布",
+      "url": "https://www.ithome.com/1/040/002.htm",
+      "summary": "IT之家 12 月 10 日消息，英国电影学院奖（BAFTA）于当地时间 12 月 8 日公布了 2027 年游戏奖长名单。 其中，R 星最新作品《侠盗猎车手 6》（Grand T…",
+      "time": "Thu, 10 Dec 2026 09:02:47 GMT"
+     },
+     {
+      "title": "Nextorage 推出面向游戏应用的 UHS-I microSD 存储卡 G Series LE",
+      "url": "https://www.ithome.com/1/040/001.htm",
+      "summary": "IT之家 12 月 10 日消息，存储模组企业 Nextorage 日本当地时间今日宣布推出 G Series LE (NM1B) 系列 microSD 存储卡。新品面向游戏应用，…",
+      "time": "Thu, 10 Dec 2026 08:58:42 GMT"
+     },
+     {
+      "title": "Omdia：2027 年全球智能手机出货量将跌破 10 亿部，均价将创 636 美元新高",
+      "url": "https://www.ithome.com/1/040/000.htm",
+      "summary": "IT之家 12 月 10 日消息，Omdia 今日发布最新研究显示，预计 2027 年全球智能手机出货量将同比下降 8.4%， 至 9.825 亿部 。这将是自 2013 年突破 …",
+      "time": "Thu, 10 Dec 2026 08:56:43 GMT"
+     },
+     {
+      "title": "荣耀 Power3 手机疑似备案，消息称搭载天玑 8500 系增强芯、拥有 14000mAh± 超大电池",
+      "url": "https://www.ithome.com/1/039/998.htm",
+      "summary": "IT之家 12 月 10 日消息，博主 @数码闲聊站 刚刚发文爆料，称荣耀 Power3 手机疑似备案。他透露，新机代号 Krupp， 搭载天玑 8500 系增强芯、拥有 1400…",
+      "time": "Thu, 10 Dec 2026 08:56:10 GMT"
+     },
+     {
+      "title": "大上科技发布 Link2C：全球首款 6.13 英寸彩色墨水屏手机投屏器",
+      "url": "https://www.ithome.com/1/039/997.htm",
+      "summary": "IT之家 12 月 10 日消息，大上科技今天宣布推出全球首款 6.13 英寸彩色墨水屏手机投屏器 Link2C， 该产品支持同屏显示 、 反向触控您正在使用的手机 ，保留手机全部…",
+      "time": "Thu, 10 Dec 2026 08:56:02 GMT"
+     },
+     {
+      "title": "小米 369 元米家便携电动剃须刀 Pro 直柄多效版预售：合金直筒机身、60 天续航",
+      "url": "https://www.ithome.com/1/039/996.htm",
+      "summary": "IT之家 12 月 10 日消息，小米上个月众筹的米家便携电动剃须刀 Pro 直柄多效版于今日正式上架电商开启预售，建议零售价 449 元，新品首销价 369 元。 京东 米家便携…",
+      "time": "Thu, 10 Dec 2026 08:54:00 GMT"
+     },
+     {
+      "title": "华为星芒被指背刺首发用户，总经理刘赫宣布加赠 6 个月小艺会员",
+      "url": "https://www.ithome.com/1/039/994.htm",
+      "summary": "IT之家 12 月 10 日消息， 华为全新子品牌 OSTA 星芒于 11 月 20 日正式发布 ，首款鸿蒙 AI 手机星芒 O1 Pro 同步登场，售价 5699 元起，首销限时…",
+      "time": "Thu, 10 Dec 2026 08:51:41 GMT"
+     },
+     {
+      "title": "Cygames 确认存在数据泄露情况，将迁移运行环境以加速受影响游戏恢复",
+      "url": "https://www.ithome.com/1/039/948.htm",
+      "summary": "IT之家 12 月 10 日消息，日本游戏企业 Cygames 当地时间今日就旗下部分游戏遭遇的网络安全事件发布正式公告。 由于托管游戏服务器的 NHN Techorus 遭遇未经…",
+      "time": "Thu, 10 Dec 2026 08:39:54 GMT"
+     },
+     {
+      "title": "微软公布 Win11 版 OneNote 全新视觉设计：Copilot AI 功能进一步增强",
+      "url": "https://www.ithome.com/1/039/944.htm",
+      "summary": "IT之家 12 月 10 日消息，微软近日宣布，将为 Win11 和 iOS 版 OneNote 带来全新视觉设计，让应用呈现出更简洁、更现代的观感。 据介绍，Win11 版 On…",
+      "time": "Thu, 10 Dec 2026 08:39:02 GMT"
+     },
+     {
+      "title": "华境 S 五座版车型 12 月 18 日上市，全系标配华为乾崑科技和宁德时代电芯",
+      "url": "https://www.ithome.com/1/039/942.htm",
+      "summary": "IT之家 12 月 10 日消息，据汽车之家今日报道，华境 S 五座版将于 12 月 18 日正式上市，五座版推出两款配置：255km 乾崑尊享鸿蒙 + 五座版、235km 四驱乾…",
+      "time": "Thu, 10 Dec 2026 08:38:09 GMT"
+     },
+     {
+      "title": "折叠屏玩出新花样，“iPhone Duo 秒变全息投影”登上热搜",
+      "url": "https://www.ithome.com/1/039/936.htm",
+      "summary": "IT之家 12 月 10 日消息，刚刚， 话题“iPhone Duo 秒变全息投影”登上热搜 ，目前处于第 37 位。 据多名用户分享的视频，通过利用 iPhone Duo 在半折…",
+      "time": "Thu, 10 Dec 2026 08:37:00 GMT"
+     }
+    ]
+   },
+   {
+    "key": "jin10",
+    "label": "金十数据快讯",
+    "group": "hot",
+    "source_url": "https://www.jin10.com/",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 15,
+    "items": [
+     {
+      "title": "澳大利亚昆士兰州政府：初步迹象表明，信息可能已被恶意行为者获取，正在调查以确定哪些信息已被访问",
+      "url": "https://flash.jin10.com/detail/20261210171422222800",
+      "summary": "目前没有证据表明此次攻击与已发现的全球微软(MSFT.O)漏洞安全问题有关。",
+      "meta": "17:14 快讯"
+     },
+     {
+      "title": "据港交所文件：汇丰控股(00005.HK)于12月9日斥资2680万港元百万回购212,400股；同日在…",
+      "url": "https://flash.jin10.com/detail/20261210171323604800",
+      "summary": "他交易所回购总计500,000股，金额为630万英镑。",
+      "meta": "17:13 快讯"
+     },
+     {
+      "title": "通源石油：中标的阿尔及利亚两个项目合同目前尚未签署",
+      "url": "https://flash.jin10.com/detail/20261210171253950800",
+      "summary": "有投资者在互动平台向通源石油提问，公司此前中标的阿尔及利亚项目，距收到中标通知书已较长时间。请问目前与Sonatrach的合同审批、商务谈判处于什么阶段？是否仍存在审批或签约的障碍？预计何时能够签署并…",
+      "meta": "17:12 快讯"
+     },
+     {
+      "title": "据塔斯社：俄罗斯方面召见阿塞拜疆大使",
+      "url": "https://flash.jin10.com/detail/20261210171247072800",
+      "meta": "17:12 快讯"
+     },
+     {
+      "title": "瑞士央行行长施莱格尔：近几个月，我们看到通胀压力有所扩大，并出现了一些通胀动态",
+      "url": "https://flash.jin10.com/detail/20261210171156989800",
+      "meta": "17:11 快讯"
+     },
+     {
+      "title": "瑞士央行行长施莱格尔：我们仍准备干预外汇市场",
+      "url": "https://flash.jin10.com/detail/20261210171144428800",
+      "meta": "17:11 快讯"
+     },
+     {
+      "title": "瑞士央行行长施莱格尔：自9月以来，干预外汇市场的意愿未发生变化",
+      "url": "https://flash.jin10.com/detail/20261210171138650800",
+      "meta": "17:11 快讯"
+     },
+     {
+      "title": "大晓机器人开悟世界模型3.2完成海光DCU Day-0适配",
+      "url": "https://flash.jin10.com/detail/20261210171036216800",
+      "summary": "12月10日，据大晓机器人消息，大晓机器人近日正式发布并开源开悟世界模型3.2（Kairos3.2），并在发布当日完成与海光DCU的Day-0适配。",
+      "meta": "17:10 快讯"
+     },
+     {
+      "title": "英国10月GDP将公布 经济增长能否继续超预期成英镑关键",
+      "url": "https://flash.jin10.com/detail/20261210171020385800",
+      "summary": "分析师Robert Howard称，英国经济在2026年前三个季度的增长表现多次超过市场普遍预期，这对英镑形成了支撑。周五北京时间15:00公布的数据将显示这一趋势是否在第四季度开始后延续。路透社调查…",
+      "meta": "17:10 快讯"
+     },
+     {
+      "title": "奇安信：AI安全相关业务保持较快增长",
+      "url": "https://flash.jin10.com/detail/20261210171019420800",
+      "summary": "奇安信在今日举行的2026年第三季度业绩说明会上表示，公司AI安全相关业务保持较快增长，前三季度AI相关产品的订单总额超过5000万元，同比增长223%。公司AI安全网关、智能体安全管理平台等各类AI…",
+      "meta": "17:10 快讯"
+     },
+     {
+      "title": "穆迪：将阿塞拜疆评级从Baa3上调至Baa2，展望从正面调整为稳定",
+      "url": "https://flash.jin10.com/detail/20261210170933416800",
+      "meta": "17:09 快讯"
+     },
+     {
+      "title": "中策橡胶：公司目前生产情况正常，订单情况良好，正通过提高产品销售价格等多种举措应对原材料价格上涨的影响",
+      "url": "https://flash.jin10.com/detail/20261210170853597800",
+      "meta": "17:08 快讯"
+     },
+     {
+      "title": "Adobe(ADBE.O)盘前下跌5.6%，此前其2027财年营收预测中值低于预期",
+      "url": "https://flash.jin10.com/detail/20261210170702666800",
+      "meta": "17:07 快讯"
+     },
+     {
+      "title": "韩国国会通过最高法院院长弹劾案",
+      "url": "https://flash.jin10.com/detail/20261210170515981800",
+      "summary": "当地时间10日下午，韩国国会全体会议就韩国大法院（最高法院）院长曹喜大弹劾案进行表决，弹劾案获得通过，曹喜大停职等候宪法法院进入审理程序并作出最终裁决。此前一天，韩国执政党共同民主党主导发起的弹劾案正…",
+      "meta": "17:05 快讯 · 央视新闻"
+     },
+     {
+      "title": "挪威央行商业调查：受访企业预计2026年年薪增长4.4%，2027年增长4.0%",
+      "url": "https://flash.jin10.com/detail/20261210170430291800",
+      "meta": "17:04 快讯"
+     }
+    ]
+   },
+   {
+    "key": "jiuyangongshe",
+    "label": "韭研公社",
+    "group": "hot",
+    "source_url": "https://www.jiuyangongshe.com/",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 12,
+    "items": [
+     {
+      "title": "周四舆情热度 ①量子科技-OpenAI与Anthropic正将自身系统向后量子密码迁移的时间…",
+      "url": "https://www.jiuyangongshe.com/a/2gx6e2ubtsn",
+      "summary": "原定的数年后大幅提前至2027年上半年；（国芯科技、东信和平、恒宝股份、声讯股份、电科网安、科大国创等） ②泛消费-政.治.局会议指出，培育和激发内需潜力，推动消费扩容提质，促进投资止跌回稳；（会稽山、一鸣食品、百洋股份…"
+     },
+     {
+      "title": "❗️【天风汽车】瑞芯微调整更新（12）：关于市场担忧的2个问题反馈-1209 ———————…",
+      "url": "https://www.jiuyangongshe.com/a/9b17c92c191c4f799d605da55336a58f",
+      "summary": "——— 今天股价波动主要系市场对BIS审核和Q4业绩担忧，本次对这两个问题重点更新，#再次强调公司主业穿越周期的能力和机器人S1芯片带宽优势的精准卡位。 ✅BIS审核：目前产品均正常流片 BIS审核核心是参数限制及流片合…"
+     },
+     {
+      "title": "昇腾950DT首批落地大湾区，恒润股份（603985）昇腾合作遗珠低位标的：润六尺的昇腾“共…",
+      "url": "https://www.jiuyangongshe.com/a/11h8q72b8ny",
+      "summary": "者”身份被三条实锤串起来了 润六尺这条线，在2026年5月、9月、12月留下了三条可以互相印证的落点：从进昇腾创新中心看芯片，到签深圳昇腾社区共建协议，再到大湾区昇腾950DT首批落地通电，润六尺在华为昇腾生态里的位置，…"
+     },
+     {
+      "title": "半导体设备核心梳理 半导体设备是半导体产业的基石，处于国产算力芯片链条最上游，是\"芯片造得出…",
+      "url": "https://www.jiuyangongshe.com/a/1hz7s0ldwce",
+      "summary": "的设备基础，直接受益于晶圆厂扩产与国产替代双轮驱动。 产业链核心受益方向包括：前道制造设备（刻蚀、薄膜沉积、清洗、CMP、涂胶显影、离子注入、量检测）、后道封装测试设备、上游核心零部件与材料、光刻机配套四大环节。 一、前…"
+     },
+     {
+      "title": "一、板块热议： 泛消费：政治局会议指出，培育和激发内需潜力，推动消费扩容提质，促进投资止跌回稳",
+      "url": "https://www.jiuyangongshe.com/a/11h8znv30rj",
+      "summary": "。（会稽山、百洋股份、南宁百货、一鸣食品、惠而浦等） 旅游：同程旅行8日发布的《2027元旦假期旅行趋势预测报告》显示，该平台上“元旦”“跨年”等关键词搜索热度环比增长284%。（西安饮食、峨眉山A、西藏旅游、桂林旅游、…"
+     },
+     {
+      "title": "美国《国防授权法案》（NDAA）草案已公布，纳入了MATCH法案，进一步限制对华半导体设备出口，且限制范围比此前预期更广",
+      "url": "https://www.jiuyangongshe.com/a/1hz82gtaajn",
+      "summary": "。 一、受限工具范围扩大 ArFi全面受限：ASML和尼康的所有ArFi设备基本被禁，中国控股的先进制程晶圆厂和实体清单晶圆厂的存量设备维护也需逐台许可；干式DUV被明确排除在外。 先进封装受限：先进TSV沉积与刻蚀设备…"
+     },
+     {
+      "title": "(网络纪要来自卖方投稿或者公开发表的研究报告，仅转发不代表任何投资建议，文章仅做复盘查阅",
+      "url": "https://www.jiuyangongshe.com/a/20f70gedkg7",
+      "summary": "！实时更新最新研报，私信了解 【中信电子】MATCH法案拟搭便车表决，对华半导体及AI管制趋严，加速国产替代 核心观点：MATCH相关条款12月8日已纳入美国2027财年国防授权法案（NDAA）新版草案，或将在年内表决立…"
+     },
+     {
+      "title": "2026年12月，中央经济工作会议对化债的定调再进一步",
+      "url": "https://www.jiuyangongshe.com/a/1hz7w39ky1n",
+      "summary": "。 从年初两会将表述由“稳妥”调整为“积极有序”，到年底明确“优化债务重组和置换办法，多措并举化解地方政府融资平台经营性债务风险”，政策重心已从单纯的隐性债务置换，延伸到平台经营性债务的系统性拆解。 全年4.4万亿元新增…"
+     },
+     {
+      "title": "01 — 业绩速览 营收走平、利润温增，商誉与应收是两处暗礁 前三季营收 67.21 亿元、…",
+      "url": "https://www.jiuyangongshe.com/a/2zd5l9qdzhz",
+      "summary": "比仅增 3.93%，较 2025 年全年的 +25.49% 大幅降速；归母净利 8.34 亿元、增 4.74%，单季利润几乎停滞。表内真正的亮点在结构：高毛利前驱体占比抬升，现金流好过利润。 稳前三季营收 67.21 亿…"
+     },
+     {
+      "title": "MATCH超预期纳入核心零部件管控，上游“卡脖子”环节急需国产替代 MATCH 法案限制哪些环节",
+      "url": "https://www.jiuyangongshe.com/a/3yb3lzuv1u2",
+      "summary": "？ MATCH法案纳入NDAA；超预期之处在于管控范围进一步向核心零部件延伸。美国公布FY2027 NDAA最新文本，其中第10323节明确将静电卡盘（ESC）、特定射频电源、阻抗匹配器、先进光学器件、先进激光器及热压键…"
+     },
+     {
+      "title": "【招商电新】安孚科技更新：MATCH法案加速推进，光刻光源国产替代提速-20261210 #…",
+      "url": "https://www.jiuyangongshe.com/a/14da413f332d45829efd9b87e0629f76",
+      "summary": "ATCH法案纳入NDAA，存量光刻机国产替代迫切 12月8日，美国公布2027财年国防授权法案（NDAA）最新文本，MATCH法案相关条款正式纳入，推动荷兰、日本等进一步收紧对华先进半导体设备出口管制。12月9日，ASM…"
+     },
+     {
+      "title": "公社出品，值得信赖，今日涨停简图如下，后续将每日实时更新",
+      "url": "https://www.jiuyangongshe.com/a/4et2qlmvzjz",
+      "summary": "。 你经历的所有的困苦都是有意义的，因为这是你要承担重任的先兆。截至收盘，上证上涨0.49%，深证上涨1.20%，创业板上涨1.52%，以下是今日涨停复盘简析，详细版请查阅网站或APP异动解析。 与君共赏 水仙子·舟中 …"
+     }
+    ]
+   },
+   {
+    "key": "openai",
+    "label": "OpenAI",
+    "group": "ai",
+    "source_url": "https://openai.com/news",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 8,
+    "items": [
+     {
+      "title": "OpenAI 与 Moonshot 合作推出更早干预措施，助力预防暴力相关伤害",
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "summary": "了解 OpenAI 与 Moonshot 如何通过聊天内警告和临时账户……加强 ChatGPT 安全防护",
+      "time": "Wed, 09 Dec 2026 18:00:00 GMT"
+     },
+     {
+      "title": "Mazda 与 OpenAI 借助 Astra 重新思考汽车设计",
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "summary": "Mazda 与 OpenAI 探索人工智能体在汽车设计中的应用，利用模拟测试碰撞部件、提升……",
+      "time": "Wed, 09 Dec 2026 16:00:00 GMT"
+     },
+     {
+      "title": "人工智能究竟消耗多少水和电？",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "summary": "新研究估算了回答 ChatGPT 和 Codex 查询所消耗的能源、水和排放量，探索……",
+      "time": "Wed, 09 Dec 2026 09:00:00 GMT"
+     },
+     {
+      "title": "规模化协同应对严重漏洞",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "summary": "了解 OpenAI 如何利用 Codex 协调漏洞响应、评估各类软件产品的风险……",
+      "time": "Tue, 08 Dec 2026 18:00:00 GMT"
+     },
+     {
+      "title": "Perplexity 借助 Codex 和 Daybreak 构建并保障人工智能搜索",
+      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "summary": "看看 Perplexity 用户如何借助 GPT-6 Astra 和 GPT-6 Sol 完成复杂任务，同时其工程师构建软……",
+      "time": "Tue, 08 Dec 2026 08:00:00 GMT"
+     },
+     {
+      "title": "Millennium 扩大 OpenAI 模型与专业技术的使用范围",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "summary": "根据一项多年协议，Millennium 正在扩大 ChatGPT 和 Codex 的使用范围，OpenAI 工程师将继续……",
+      "time": "Tue, 08 Dec 2026 05:00:00 GMT"
+     },
+     {
+      "title": "OpenAI 与 Anthropic 就密码学最新进展发表联合声明",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "summary": "OpenAI 与 Anthropic 指出部分在线加密技术存在弱点，并支持加快采用 NIST 的……",
+      "time": "Sat, 05 Dec 2026 09:00:00 GMT"
+     },
+     {
+      "title": "为加利福尼亚州公职人员扩大人工智能使用渠道",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "summary": "符合条件的加利福尼亚州及地方机构可获得 ChatGPT Enterprise，且每位用户免缴月度平台费……",
+      "time": "Fri, 04 Dec 2026 16:00:00 GMT"
+     }
+    ]
+   },
+   {
+    "key": "producthunt",
+    "label": "Product Hunt",
+    "group": "hot",
+    "source_url": "https://www.producthunt.com/",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-11-09 13:13",
+    "count": 10,
+    "items": [
+     {
+      "title": "outages.live",
+      "url": "https://www.producthunt.com/products/polylane",
+      "summary": "A free live outage feed for your agents Discussion | Link",
+      "time": "2026-11-04T16:40:25-08:00"
+     },
+     {
+      "title": "AXL",
+      "url": "https://www.producthunt.com/products/axl-2",
+      "summary": "GTM copilot for AI product founders: 1,200+ actions via MCP Discussion | Link",
+      "time": "2026-10-30T14:17:40-07:00"
+     },
+     {
+      "title": "Memorias",
+      "url": "https://www.producthunt.com/products/memorias-3",
+      "summary": "An AI biographer that turns your stories into a book Discussion | Link",
+      "time": "2026-10-13T06:48:16-07:00"
+     },
+     {
+      "title": "Deduplication",
+      "url": "https://www.producthunt.com/products/hacker-noon",
+      "summary": "Which Meaning Owns the Word? Discussion | Link",
+      "time": "2026-11-03T02:28:09-08:00"
+     },
+     {
+      "title": "Agent Clan",
+      "url": "https://www.producthunt.com/products/agent-clan",
+      "summary": "Command your Claude Code and Codex agents with gestures Discussion | Link",
+      "time": "2026-11-07T09:52:26-08:00"
+     },
+     {
+      "title": "NoMac",
+      "url": "https://www.producthunt.com/products/nomac",
+      "summary": "Your AI agent's own Mac, billed per minute. No subscription Discussion | Link",
+      "time": "2026-10-26T12:07:17-07:00"
+     },
+     {
+      "title": "NotchIsland",
+      "url": "https://www.producthunt.com/products/notchisland-2",
+      "summary": "Free, open-source Dynamic Island for the MacBook notch Discussion | Link",
+      "time": "2026-11-02T03:00:48-08:00"
+     },
+     {
+      "title": "Sage2 by Levanto Labs",
+      "url": "https://www.producthunt.com/products/sagecraft",
+      "summary": "Turn live talk into structured data and instant actions Discussion | Link",
+      "time": "2026-11-02T10:04:38-08:00"
+     },
+     {
+      "title": "Tilde ",
+      "url": "https://www.producthunt.com/products/tilde-for-mac",
+      "summary": "Finder replacement & file manager for mac Discussion | Link",
+      "time": "2026-11-03T00:46:52-08:00"
+     },
+     {
+      "title": "Textly",
+      "url": "https://www.producthunt.com/products/textly-capture-copy-paste",
+      "summary": "Capture Text & Tables from Anywhere on Your Mac Discussion | Link",
+      "time": "2026-11-02T03:53:22-08:00"
+     }
+    ]
+   },
+   {
+    "key": "reuters",
+    "label": "路透社",
+    "group": "hot",
+    "source_url": "https://www.reuters.com/",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 12,
+    "items": [
+     {
+      "title": "以色列议会将就新政府投票，Netanyahu 将被赶下台",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOU9jSkxVakxGTjZZSmllRTRHSEpYcFNtZU1VTlc4d3VJSEVObURDenA1OV9lRUdwVm1EakYzRDFTZTRERUEtamdsNXV5LUY4dU9NWGVkLVhHOHpfZmtXRGJ3OUtzbUFCVlVGZ3p3dFB0dlZGem1jb0k4VlF4czJ3OENkQXhqLXdVLWhmTzFQc2FlcFVnY2k5d2ZqRFdjQlpCSkRzQ2VweWNRWFVyRTBmYUh0R0R4Y2JV?oc=5",
+      "time": "Thu, 10 Dec 2026 07:57:18 GMT"
+     },
+     {
+      "title": "晨间竞价——Nvidia 对 Jensen Huang 说：“哼，胡扯！”",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5HeW14ZkJ6MXRxc3JHVE1FdkVZN1YwWTRrYjlRelkxemFmOU1SUnRhX1RzS0M4aEVQNWRrdVVNNFhhTkZMTFlCWmhtWFR2bEdkMkNrajFuY2RYSXVTQWtCdnRfeDNPZXk5b241emQ1RUxxUEJHRm81akl0UTBYaG8?oc=5",
+      "time": "Thu, 10 Dec 2026 05:43:08 GMT"
+     },
+     {
+      "title": "从 Arrakis 到 007：Villeneuve 和 Pattinson 瞄准 Bond 的下一篇章",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQM2xZUkRkbkpManp1bXZZSm1qQkY1YXZ4ZWtSR1U2bWsxRTEyNTREY09LOHJzSWJWTDBpUE1lbGVzRnBUMkNXdUtNZDIwTUZtSVZZR1RoekpjTmh3ZnpQeFFua0RlTm9uY3E4dE05YkNJV1lMVzUxRVphcG9ZY0xGRXdEZzFWWWpPeV9fMjd3VzNiWHJfZUV5NVB5dnh6OEJDMllr?oc=5",
+      "time": "Thu, 10 Dec 2026 04:45:06 GMT"
+     },
+     {
+      "title": "EU 达成协议，将加快部队在整个集团内的调动",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOWVdWckRCbUlSUjBkLVd3X1RiNTZZNWI3UmJwM2wtdWZXdWE4WTRSV3pyMGFzRHVVV1NQVG5SUnNmRGhIUkd5NHFLWVE1OTNZSV9lVE9NS1JzV3Fwd1VrMm1qVHZLakJ6dEo0dkdYTjdjYjRPNmh3WVU0RVRiSkZ6dWJDdG9XaTJlWXZkeWxrVllYdldiX2NWY25TWGQ1MUJLNWZHbnEzNWlZM1RHTnJXRkhLSk9UOUhBci1qdzB2dEQtalNIUDRYVkVB?oc=5",
+      "time": "Thu, 10 Dec 2026 04:18:02 GMT"
+     },
+     {
+      "title": "TSMC 11月营收同比大涨63.5%，受 AI 需求推动",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPLW9SaTlucmtqb203V0lfXzJDXzRPVVR0bTVpZHBzcUl3ZVNfZHFjQkF2a2Y0MjVzUHZubUNBb2RwYUVadnJ3eTNEQmt6RWMweFI2TTNRLTM1UHNCRFVpcGp5eWRWcUZTZUQ1bkg0am5VWWk0LUpBcTRXWThXYmdCeTgyMjhnaVBTWmJNRklGUXN3RDdYYTZKcw?oc=5",
+      "time": "Thu, 10 Dec 2026 05:57:43 GMT"
+     },
+     {
+      "title": "Fed 暗示进一步加息，投资者警惕增长风险",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeEVkVGg5TEtUNFlQVjRXd0YzcVJzM0NEdzNDVEhqNFNTVVBJaENMVnBodHVyeWEzUENLeWtiZ3pRekhzTnVLbUZNMC0yaHdFY3dGbm9PUnBHd1BMdzA3VXNDWXNVZ05lN2NpQkJnZGtiU2ZhbHBhZlMxSnRVMGpFbmVHRW1pYlVLd0hBRnhOdzl1ZDB6X1JGNUlBQXAyeWx6Nk1z?oc=5",
+      "time": "Thu, 10 Dec 2026 06:16:20 GMT"
+     },
+     {
+      "title": "澳大利亚全球首个青少年社交媒体禁令实施一周年，效果喜忧参半",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPNmdjcUF2QzkxOFJIWTdva3BGQno1UXhCXzBycWN0bXNvOEU2bFYtYklQWkZNdk5pc2R6Smg3djdFYlRsRXVmWHhPVmQ2OUxweWZXS19Xd2dMWHZ4R3VXQkpmaERzb25aZDlvemdYZFpVaEpWXzlHc0JycHg1NFZZT2g1REt4Z016ekx2Nm1Fak01SEplSkxUbzVhcy1JczdUZnZEQzVyZzRweVJIcnZaWll2bWxhZk5WYjU0TVBxLXpQc1pFLTJxdWowOVM?oc=5",
+      "time": "Thu, 10 Dec 2026 04:55:31 GMT"
+     },
+     {
+      "title": "随着与美国的竞争加剧，中国在珠海航展上展示军事实力",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOblp4ZDB0R0F2QTdtVklJVHg1U200cXNWUS1fbFVhbHQxQUhiMHR6cWRhTUdOQjdEMU54WXFrVUt6a011eER0SUFRZ3dNVjNLczZnakpyb1RYc1Y5WUpWSW03UHk4TVBqZTlad3o4TEc0X1NIWEQ5UzB0MnZSdWxkLW1KcndrOEtraTdvOUo3bElTMXYzalJjNkRfSUhtNkExMFJQRFZvZEtOR1ZQMXZfSDRpb0w5MG1ic1BWVWx2RFRXcHN6cEdGbmJ3?oc=5",
+      "time": "Thu, 10 Dec 2026 06:50:37 GMT"
+     },
+     {
+      "title": "疑似遭遇网络攻击后，美国多个州的失业保险网站瘫痪",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVFZJNjQwWjE0V2lQYTkwenhISjNtdXNhSTkxc2dMRVdJYnd3SURQcDdzUUt4bEItN0RGN0tTOXZUejJsLU1lTVJ0NHZvdU9Lei1qdlhaYzV2VVF0OWs0MnhGYVBBeVViZTV5VEZlRmptZW5BbTdFSDNpVEwxQ3pWTFBCSUVRclZrczNLMUlLR25RQVRmYW92Y2hzbS0xZm0yNS1MMkpyUjlfWVBZUTcxSHh5U29rVXdyenVIbnJ5R1Y?oc=5",
+      "time": "Thu, 10 Dec 2026 04:38:13 GMT"
+     },
+     {
+      "title": "Fed 鹰派前景削弱吸引力，黄金自三周高点回落",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORldfMC1ycDBqODdPN3NQRTZYLVJnenY5YmxJcm1sUTN2aU50blFYUWxpSWRQUldWT0ZEWEJpMEI2eDBRSGxuc3k5NEx4TTFVTVZyNjhURHlaNmxZUjZxdnBUc3ppQ2tGTkpWWVVqNjFia2I4S0dmLWFBS3ZTM0V6QWtpcG92V29QV2lLTFhFZUtYWlJObWRJdXlNN3JCQTBuRmNR?oc=5",
+      "time": "Thu, 10 Dec 2026 09:01:23 GMT"
+     },
+     {
+      "title": "供应增长抑制油价涨幅，油价基本持平",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcmZRWlRfZW1EWVpBdklsYjBjc2VRbW0zRndGNUt5MzMydnl0SlAyNV9TWDVDbFYzNkVCOUluYVltRVhUNThhSmRtWUVRWWtsN2pzbi15cGZ5dWdsbzBlRFJKdTQwRnVBMlNMZzNBcHR3ektmTHJpd05vcVFSRE0waGpfYThjb3U4ZnRvd2dIeFdHb1hnSU4yTXFuUjdxWDg?oc=5",
+      "time": "Thu, 10 Dec 2026 07:33:05 GMT"
+     },
+     {
+      "title": "日本军事扩张抵达一座战争阴影犹存的岛屿天堂",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUXd5ZnNWWUM2OVVra1hCMGtZOE5CT2lZczZWa1pvSlJhU2ZfSENBZ1pvMEVOTmpwWjRsbUhMUzVQaWRQZ0hxMHNqRmJ0dkJtZXBlZVc4bWxaMVVta3Foc3FvRzd1YWZTc1BOSGRHUDVFdFVaaE1STUdGSkZxeGR4N19jVkQwcVA4bVlSeVZfeWJOOGpxUU56S3NsakxzNU5wTnhtM3lDX0gwSC1UN1lIXzMzaERXSkk?oc=5",
+      "time": "Thu, 10 Dec 2026 05:29:24 GMT"
+     }
+    ]
+   },
+   {
+    "key": "sspai",
+    "label": "少数派",
+    "group": "hot",
+    "source_url": "https://sspai.com/",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 10,
+    "items": [
+     {
+      "title": "Clio，我做了个开源免费的 Paste 替代品",
+      "url": "https://sspai.com/post/120187",
+      "summary": "我之前一直在用Paste，底部横向卡片台加彩色看板的交互确实顺手，只是后来对它的订阅制不太满意，而且闭源。换回常见的开源剪贴板工具，轻倒是轻，可大多是纯文本下拉列表，截图一多根本翻…",
+      "meta": "nak21"
+     },
+     {
+      "title": "不想在隐私和手感之间凑合，我做了个不联网的iOS中文输入法：Lokey",
+      "url": "https://sspai.com/post/119798",
+      "summary": "利益相关：我是Lokey的开发者。目前已通过苹果纯离线免ICP备案申诉，正式上架中国大陆及全球AppStore（当前最新版本1.0.4），核心输入方案永久免费、无广告无订阅，进阶功…",
+      "meta": "Kianuni"
+     },
+     {
+      "title": "六岁以前：零代码新手爸爸在月子中心搓了个育儿 App",
+      "url": "https://sspai.com/post/120211",
+      "summary": "预产期原本是在11月22日，结果小家伙一点没按剧本走，足足提前了半个月发动。那天家里乱成一团，拎起大包小包往医院赶。东西其实没什么可再补的了，待产包几个月前就塞得满满当当，但人站产…",
+      "meta": "han_bin"
+     },
+     {
+      "title": "受够了手机修图软件的订阅和广告，我决定自己做一个：BLNC 留白",
+      "url": "https://sspai.com/post/119977",
+      "summary": "0.万恶之源目前BLNC已经开放内测，前往blnc.cn获取TestFlight链接我在桌面端使用PS编辑图片和创作已经很多年了，在Affinity出现之前我甚至直接拿PS进行排版…",
+      "meta": "CanisAlpha"
+     },
+     {
+      "title": "2026年，「Me」把你的运动年度报告做成了一款游戏",
+      "url": "https://sspai.com/post/120066",
+      "summary": "如果把《白日梦想家》里的长板滑行、《极限竞速：地平线4》里的四季变换、《马力欧卡丁车》里的金币和龟壳，再加上一点《塞尔达传说：旷野之息》的视觉风格，融合在一场属于你的年度运动旅途中…",
+      "meta": "KookyBread"
+     },
+     {
+      "title": "中国古代雕塑｜寺庙认神指南（下篇）",
+      "url": "https://sspai.com/post/120116",
+      "summary": "说明：本文以中国古代雕塑、艺术史与历史文化为主要讨论对象，旨在介绍佛教造像的时代背景、艺术风格及图像辨识方法。文中涉及的佛教经典、人物与宗教观念，均作为理解古代艺术作品的历史材料加…",
+      "meta": "中天与大瓶子"
+     },
+     {
+      "title": "二手显卡行情周报 2026W49",
+      "url": "https://sspai.com/post/120112",
+      "summary": "零售市场冰冷，线下门可罗雀，二手平台的电脑配件交易，却是如火如荼。需求不会被消灭，只会转移。尤其是年末游戏大作频出，影之刃零、给他爱6、魔兽世界：无限，都在刺激玩家群体更新显卡。冰…",
+      "meta": "玩出个名堂"
+     },
+     {
+      "title": "喝完的咖啡袋舍不得扔，我做了个记豆子的小工具：豆架",
+      "url": "https://sspai.com/post/120138",
+      "summary": "平时自己在家冲咖啡，台面上经常同时开着三四包豆子。喝久了总有两个小困扰：一是早上刚睡醒迷迷糊糊的，记不清哪包豆子养好了、哪包上周用几格磨出来最好喝；二是遇到设计得很好看的豆袋，喝完…",
+      "meta": "stormluke"
+     },
+     {
+      "title": "为了让 Hermes 有个家，我搭了台 Homelab",
+      "url": "https://sspai.com/post/120099",
+      "summary": "哈喽，大家好，我是阿瑞。我早就想要一台NAS，但目的不是存东西，而是在上面部署一些服务。以前上学住宿舍，放一台NAS实在不合适，所以一直是租云服务器玩。在玩云服务器的阶段，赶上Op…",
+      "meta": "王山而是Ray"
+     },
+     {
+      "title": "2026年个人淘宝店经营报告&我用AI做了什么辅助工作流",
+      "url": "https://sspai.com/post/120090",
+      "summary": "前言2024年9月底，我们夫妻两人注册了公司，开了一家淘宝店。第一篇写了为什么开、怎么开起来；2025年的一周年，写了那一年的经营情况评审和心态变化。现在是2026年12月，店铺又…",
+      "meta": "老木曾雪菜"
+     }
+    ]
+   },
+   {
+    "key": "taoguba",
+    "label": "淘股吧热帖",
+    "group": "hot",
+    "source_url": "https://www.taoguba.com.cn/",
+    "status": "error",
+    "error": "连接被对方重置，未拿到数据",
+    "fetched_at": "2026-11-09 18:01",
+    "count": 0,
+    "items": []
+   },
+   {
+    "key": "tonghuashun",
+    "label": "同花顺热榜",
+    "group": "hot",
+    "source_url": "https://www.10jqka.com.cn/",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 15,
+    "items": [
+     {
+      "title": "常山北明",
+      "url": "https://stockpage.10jqka.com.cn/000158/",
+      "meta": "+0.59% · 华为昇腾 · 华为盘古 · 持续上榜"
+     },
+     {
+      "title": "四川长虹",
+      "url": "https://stockpage.10jqka.com.cn/600839/",
+      "meta": "+3.67% · 华为欧拉 · 财税数字化 · 持续上榜"
+     },
+     {
+      "title": "东方海洋",
+      "url": "https://stockpage.10jqka.com.cn/002086/",
+      "meta": "+7.27% · 预制菜 · 幽门螺杆菌概念 · 持续上榜"
+     },
+     {
+      "title": "华胜天成",
+      "url": "https://stockpage.10jqka.com.cn/600410/",
+      "meta": "-2.39% · 华为鲲鹏 · 网络安全 · 持续上榜"
+     },
+     {
+      "title": "拓维信息",
+      "url": "https://stockpage.10jqka.com.cn/002261/",
+      "meta": "-5.30% · 华为盘古 · 华为昇腾 · 持续上榜"
+     },
+     {
+      "title": "华东重机",
+      "url": "https://stockpage.10jqka.com.cn/002685/",
+      "meta": "+10.00% · 新型工业化 · 传感器 · 首板涨停"
+     },
+     {
+      "title": "九阳股份",
+      "url": "https://stockpage.10jqka.com.cn/002242/",
+      "meta": "+3.64% · 净水概念 · 家用电器 · 持续上榜"
+     },
+     {
+      "title": "中国长城",
+      "url": "https://stockpage.10jqka.com.cn/000066/",
+      "meta": "-1.78% · 量子科技 · 国产操作系统 · 2天1板"
+     },
+     {
+      "title": "中京电子",
+      "url": "https://stockpage.10jqka.com.cn/002579/",
+      "meta": "+10.01% · 共封装光学(CPO) · PCB概念 · 首板涨停"
+     },
+     {
+      "title": "荣联科技",
+      "url": "https://stockpage.10jqka.com.cn/002642/",
+      "meta": "+9.97% · 华为鲲鹏 · 数据安全 · 15天8板"
+     },
+     {
+      "title": "利欧股份",
+      "url": "https://stockpage.10jqka.com.cn/002131/",
+      "meta": "-1.91% · 小红书概念 · 快手概念"
+     },
+     {
+      "title": "证通电子",
+      "url": "https://stockpage.10jqka.com.cn/002197/",
+      "meta": "+1.36% · 数字水印 · 网络安全 · 12天6板"
+     },
+     {
+      "title": "欧菲光",
+      "url": "https://stockpage.10jqka.com.cn/002456/",
+      "meta": "+1.26% · 星闪概念 · 长安汽车概念 · 3天2板"
+     },
+     {
+      "title": "冰山冷热",
+      "url": "https://stockpage.10jqka.com.cn/000530/",
+      "meta": "+10.05% · 无人零售 · 冰雪产业 · 首板涨停"
+     },
+     {
+      "title": "会稽山",
+      "url": "https://stockpage.10jqka.com.cn/601579/",
+      "meta": "+9.98% · 白酒概念 · 共同富裕示范区 · 4天4板"
+     }
+    ]
+   },
+   {
+    "key": "v2ex",
+    "label": "V2EX 热议",
+    "group": "hot",
+    "source_url": "https://www.v2ex.com/?tab=hot",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 10,
+    "items": [
+     {
+      "title": "你们公司有这样的人吗",
+      "url": "https://www.v2ex.com/t/1263560",
+      "meta": "职场话题 · 133 回复 · @zookao"
+     },
+     {
+      "title": "失业了感到深深的绝望",
+      "url": "https://www.v2ex.com/t/1263447",
+      "meta": "职场话题 · 114 回复 · @zhengfan2016"
+     },
+     {
+      "title": "为啥我在 V2EX 逛了这么久, 没有人向我主动推荐 WD-40 ?",
+      "url": "https://www.v2ex.com/t/1263521",
+      "meta": "分享发现 · 94 回复 · @sdjl"
+     },
+     {
+      "title": "北京高性价比、干净早餐（练薄肌）",
+      "url": "https://www.v2ex.com/t/1263487",
+      "meta": "北京 · 84 回复 · @HORSE20260212"
+     },
+     {
+      "title": "115 网盘， 18 年 VIP/800 元/无空间，值不值得上车，有没有跑路风险？",
+      "url": "https://www.v2ex.com/t/1263499",
+      "meta": "问与答 · 82 回复 · @xwh"
+     },
+     {
+      "title": "115 周年庆福利，免费领取几十 T 空间，我领了 60T",
+      "url": "https://www.v2ex.com/t/1263466",
+      "meta": "优惠信息 · 71 回复 · @jsomin"
+     },
+     {
+      "title": "小怪癖收集，我先来",
+      "url": "https://www.v2ex.com/t/1263546",
+      "meta": "分享发现 · 66 回复 · @chet1874"
+     },
+     {
+      "title": "我开始讨厌 AI",
+      "url": "https://www.v2ex.com/t/1263486",
+      "meta": "随想 · 65 回复 · @Yharnam"
+     },
+     {
+      "title": "最近卸载了 codex 里 superpowers",
+      "url": "https://www.v2ex.com/t/1263517",
+      "meta": "程序员 · 61 回复 · @dygod018"
+     },
+     {
+      "title": "兄弟，你屁股还好吗",
+      "url": "https://www.v2ex.com/t/1263542",
+      "meta": "健康 · 61 回复 · @fengzi666"
+     }
+    ]
+   },
+   {
+    "key": "wallstreetcn",
+    "label": "华尔街见闻快讯",
+    "group": "hot",
+    "source_url": "https://wallstreetcn.com/live",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 15,
+    "items": [
+     {
+      "title": "鸿海将向其投资子公司投资228亿新台币",
+      "url": "https://wallstreetcn.com/livenews/3213323",
+      "meta": "17:16 快讯"
+     },
+     {
+      "title": "Blue Owl据称搁置Stack数据中心250亿美元出售计划",
+      "url": "https://wallstreetcn.com/livenews/3213321",
+      "summary": "据彭博，Blue Owl据称已搁置出售Stack Infrastructure亚太地区数据中心的计划。该交易原计划以200亿至250亿美元（含债务）的价格出售。知情人士表示，由于未能与包括贝莱德和IF…",
+      "meta": "17:12 快讯"
+     },
+     {
+      "title": "雷诺与吉利汽车扩大战略合作",
+      "url": "https://wallstreetcn.com/livenews/3213320",
+      "summary": "（彭博）",
+      "meta": "17:03 快讯"
+     },
+     {
+      "title": "韩国国会通过最高法院院长弹劾案",
+      "url": "https://wallstreetcn.com/livenews/3213319",
+      "summary": "当地时间10日下午，韩国国会全体会议就韩国大法院（最高法院）院长曹喜大弹劾案进行表决，弹劾案获得通过，曹喜大停职等候宪法法院进入审理程序并作出最终裁决。此前一天（9日），韩国执政党共同民主党主导发起的…",
+      "meta": "17:03 快讯"
+     },
+     {
+      "title": "伦敦金属交易所（LME）：铝库存增加300吨，铜库存减少5450吨，锌库存减少225吨，锡库存增加20吨…",
+      "url": "https://wallstreetcn.com/livenews/3213318",
+      "summary": "铅库存减少2150吨，镍库存减少450吨。",
+      "meta": "17:02 快讯"
+     },
+     {
+      "title": "中国－印尼人工智能应用合作中心在雅加达启动",
+      "url": "https://wallstreetcn.com/livenews/3213317",
+      "summary": "中国－印尼人工智能应用合作中心9日在印度尼西亚雅加达启动。中心旨在推动两国人工智能技术交流、产业对接和应用合作，促进人工智能技术与印尼本地发展需求深度融合。 (新华社)",
+      "meta": "17:02 快讯"
+     },
+     {
+      "title": "美股盘前，博通涨约2%，公司上季营收接近翻倍再创新高、AI芯片收入增超两倍，本季指引又超预期",
+      "url": "https://wallstreetcn.com/livenews/3213316",
+      "summary": "英伟达跌0.1%，此前英伟达压线补交第三季度10-Q季报。",
+      "meta": "17:01 快讯"
+     },
+     {
+      "title": "联发科11月销售额715亿元台币",
+      "url": "https://wallstreetcn.com/livenews/3213315",
+      "meta": "16:59 快讯"
+     },
+     {
+      "title": "深圳发行5年期其他专项地方债，规模0.3000亿元，发行利率1.3100%，边际倍数2.00倍，倍数预期…",
+      "url": "https://wallstreetcn.com/livenews/3213314",
+      "summary": ".31；\n\n深圳发行15年期其他专项地方债，规模1.3750亿元，发行利率1.8500%，边际倍数1.75倍，倍数预期1.85；\n\n深圳发行20年期其他专项地方债，规模4.2113亿元，发行利率2.0…",
+      "meta": "16:48 快讯"
+     },
+     {
+      "title": "智驾收费是不是车企“割韭菜”？人民锐评：商业化可以，得让用户觉得值",
+      "url": "https://wallstreetcn.com/livenews/3213313",
+      "summary": "人民日报评论称，智驾收费，意味着企业承诺更高的功能体验和服务标准，也意味着责任链条的延长。\n\n拿事故责任来说，智驾付费，不会改变法律上L2、L3系统的分级属性，该谁的责任就是谁的责任；智驾免费，也不代…",
+      "meta": "16:47 快讯"
+     },
+     {
+      "title": "瑞士央行：未来几个季度，瑞士经济将大体与全球经济保持同步",
+      "url": "https://wallstreetcn.com/livenews/3213312",
+      "summary": "全球经济是瑞士经济前景的主要风险。\n\n汇率走势仍是不确定性的来源。",
+      "meta": "16:36 快讯"
+     },
+     {
+      "title": "瑞士央行：如有需要，已准备干预外汇市场",
+      "url": "https://wallstreetcn.com/livenews/3213311",
+      "summary": "预计2026年通胀率为0.7%，2027年为0.9%，2028年为0.9%。\n\n预计2029年第三季度通胀率为1.1%。\n\n预计2026年GDP增长1.7%。\n\n密切关注通胀压力的发展。\n\n密切…",
+      "meta": "16:31 快讯"
+     },
+     {
+      "title": "瑞士央行将政策利率维持在0%不变，符合市场预期",
+      "url": "https://wallstreetcn.com/livenews/3213310",
+      "summary": "瑞士央行维持利率不变，暂缓加息，同时更加关注通胀风险。以行长Martin Schlegel为首的决策官员周四将利率维持在零，这是瑞士央行连续第六次在季度政策会议上按兵不动，这一决定符合大多数经济学家的…",
+      "meta": "16:30 快讯"
+     },
+     {
+      "title": "在岸人民币兑美元北京时间16:30官方收报6.6720，较上一交易日官方收盘价涨38点，较上日夜盘收盘涨31点",
+      "url": "https://wallstreetcn.com/livenews/3213309",
+      "meta": "16:30 快讯"
+     },
+     {
+      "title": "阿里云：智算版CPFS将于12月25日停止新购",
+      "url": "https://wallstreetcn.com/livenews/3213306",
+      "summary": "阿里云称，由于产品策略调整，智算版CPFS即将停止新购，建议使用全栈自研CPFS系列产品。2026年12月25日，停止新购服务，已购买的客户仍可继续使用至服务到期。",
+      "meta": "16:21 快讯"
+     }
+    ]
+   },
+   {
+    "key": "weibo",
+    "label": "微博热搜",
+    "group": "hot",
+    "source_url": "https://s.weibo.com/top/summary",
+    "status": "error",
+    "error": "源返回了拦截页，未拿到数据",
+    "fetched_at": "2026-11-09 17:44",
+    "count": 0,
+    "items": []
+   },
+   {
+    "key": "xtrends",
+    "label": "X 热门新闻",
+    "group": "hot",
+    "source_url": "https://x.com/explore/tabs/trending",
+    "status": "ok",
+    "error": null,
+    "fetched_at": "2026-12-10 17:16",
+    "count": 15,
+    "items": [
+     {
+      "title": "Utah State（犹他州立大学）",
+      "url": "https://twitter.com/search?q=Utah%20State"
+     },
+     {
+      "title": "#Survivor51（真人秀《幸存者》第51季）",
+      "url": "https://twitter.com/search?q=%23Survivor51"
+     },
+     {
+      "title": "Aggies（犹他州立大学阿吉队）",
+      "url": "https://twitter.com/search?q=Aggies"
+     },
+     {
+      "title": "Sherwood（舍伍德）",
+      "url": "https://twitter.com/search?q=Sherwood"
+     },
+     {
+      "title": "Osamason（奥萨马森）",
+      "url": "https://twitter.com/search?q=Osamason"
+     },
+     {
+      "title": "#GoKingsGo（国王队加油）",
+      "url": "https://twitter.com/search?q=%23GoKingsGo"
+     },
+     {
+      "title": "Mason Falslev（梅森·法尔斯列夫）",
+      "url": "https://twitter.com/search?q=Mason%20Falslev"
+     },
+     {
+      "title": "Valdiri（瓦尔迪里）",
+      "url": "https://twitter.com/search?q=Valdiri"
+     },
+     {
+      "title": "Dallin Hall（达林·霍尔）",
+      "url": "https://twitter.com/search?q=Dallin%20Hall"
+     },
+     {
+      "title": "#Werwulf（电影《狼人》）",
+      "url": "https://twitter.com/search?q=%23Werwulf"
+     },
+     {
+      "title": "Sharonda（莎朗达）",
+      "url": "https://twitter.com/search?q=Sharonda"
+     },
+     {
+      "title": "Kevin Young（凯文·杨）",
+      "url": "https://twitter.com/search?q=Kevin%20Young"
+     },
+     {
+      "title": "Alondra（阿隆德拉）",
+      "url": "https://twitter.com/search?q=Alondra"
+     },
+     {
+      "title": "Robert Eggers（罗伯特·艾格斯）",
+      "url": "https://twitter.com/search?q=Robert%20Eggers"
+     },
+     {
+      "title": "#AmazingRace（真人秀《极速前进》）",
+      "url": "https://twitter.com/search?q=%23AmazingRace"
+     }
+    ]
+   },
+   {
+    "key": "xueqiu",
+    "label": "雪球热帖",
+    "group": "hot",
+    "source_url": "https://xueqiu.com/",
+    "status": "error",
+    "error": "源返回了拦截页，未拿到数据",
+    "fetched_at": "2026-11-09 18:01",
+    "count": 0,
+    "items": []
+   }
+  ]
+ }
+}

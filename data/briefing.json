@@ -1,0 +1,1126 @@
+{
+ "as_of": "2026-12-10",
+ "generated_at": "2026-12-10T17:31:52+08:00",
+ "status": "snapshot",
+ "source": "Muse 空间 shi-chang-jiao-yi-fen-xi 的 getState 动作（子代理层 invoke_action 不可用，改为只读本地缓存 app.db，见 note）",
+ "note": "2026-12-10 简报（第 9 期，17:19 生成）。A股指数本期为空；逐只分析、新闻与情绪面正常。",
+ "data": {
+  "brief": {
+   "generated_at": "2026-12-10T09:19:43.732Z",
+   "market_date": "2026-12-10",
+   "indices_cn": [],
+   "indices_us": [
+    {
+     "name": "标普500",
+     "price": 7258.07,
+     "chg_pct": 0.01
+    },
+    {
+     "name": "纳斯达克综合",
+     "price": 24063.38,
+     "chg_pct": 0.16
+    }
+   ],
+   "vix": 21.53,
+   "symbols": [
+    {
+     "symbol": "002384.SZ",
+     "name": "东山精密",
+     "market": "A股",
+     "currency": "CNY",
+     "price": 74.43000030517578,
+     "prev_close": 73.33000183105469,
+     "chg_pct": 1.5,
+     "quote_time": "2026-12-10 16:14",
+     "crosscheck_note": null,
+     "error": null,
+     "tech": {
+      "ma5": 75.234,
+      "ma20": 76.985,
+      "ma60": 116.466,
+      "ma200": 162.559,
+      "rsi14": 39.1,
+      "macd_hist": 1.6051,
+      "atr14": 6.619,
+      "vol_ratio": 0.74,
+      "hi60": 208.5,
+      "lo60": 66.04,
+      "score": -4
+     },
+     "pros": [
+      "MACD 红柱，短线动能向上",
+      "价格贴近 60 日低点，下行空间收窄"
+     ],
+     "cons": [
+      "收盘跌破 MA20",
+      "MA20 在 MA60 下方，中期空头排列",
+      "位于 MA200 长线趋势线下方",
+      "MA20 斜率向下",
+      "RSI 39.1 动能偏弱"
+     ],
+     "rule_action": "卖出",
+     "levels": {
+      "zone_label": "减仓区（现价至反弹高点分批出）",
+      "zone_low": 74.43,
+      "zone_high": 84.36,
+      "stop": 62.73,
+      "target1": 66.04,
+      "target2": 59.42,
+      "support": 66.04,
+      "resistance": 96.46,
+      "trigger_up": null,
+      "trigger_down": null
+     },
+     "sizing": null,
+     "spark": [
+      193.74000549316406,
+      194.4199981689453,
+      185.11000061035156,
+      182.82000732421875,
+      192,
+      193.52999877929688,
+      196.14999389648438,
+      195.02000427246094,
+      198.1199951171875,
+      193,
+      185.99000549316406,
+      168.27999877929688,
+      171.2100067138672,
+      167.39999389648438,
+      150.66000366210938,
+      145.49000549316406,
+      135.89999389648438,
+      139.75,
+      131.41000366210938,
+      124.19999694824219,
+      122.66999816894531,
+      122.1500015258789,
+      122.1500015258789,
+      123.16999816894531,
+      113.51000213623047,
+      114.22000122070312,
+      105.43000030517578,
+      101.08999633789062,
+      104.5999984741211,
+      94.13999938964844,
+      86.05999755859375,
+      92.19999694824219,
+      88.12999725341797,
+      94.33000183105469,
+      89.0999984741211,
+      80.19000244140625,
+      81.48999786376953,
+      83.69000244140625,
+      92.05999755859375,
+      93.69000244140625,
+      84.37000274658203,
+      75.93000030517578,
+      71.76000213623047,
+      71.80000305175781,
+      71.69999694824219,
+      67.5999984741211,
+      71.47000122070312,
+      72.69999694824219,
+      69.80000305175781,
+      72.5199966430664,
+      79.7699966430664,
+      87.75,
+      88.19000244140625,
+      89.08000183105469,
+      89.08999633789062,
+      80.58000183105469,
+      72.8499984741211,
+      74.9800033569336,
+      73.33000183105469,
+      74.43000030517578
+     ],
+     "news": [
+      {
+       "title": "东山精密再度加码“光”，资本市场反响平平-证券之星 - 证券之星",
+       "source": "证券之星",
+       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE83WlZjcHl5NDBSY3lHTF8yVk92cXFTQ0JSLW93MG1BQ1hVcF9icV9OMUh6LTYyOUlkcnI3cHBWVlZzUDRmT1lubGlfajFFX1hMN2lhdGlsQnRRYzRDR0E?oc=5",
+       "published_at": "2026-12-10T07:47:04.000Z"
+      },
+      {
+       "title": "千亿PCB龙头东山精密乘AI之风，斥资51亿元打造总部+光电集群 - 凤凰网财经",
+       "source": "凤凰网财经",
+       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1NcmhES1BjbkRkTWs4ZUJ3a3lNOUdtXzdMT3llWFJCdjV4cGhlaFZxdWhXY1VGZnZMOUxOeDhiTlhSbHpzaWR1VXBWR1lSUGZo?oc=5",
+       "published_at": "2026-12-08T08:00:00.000Z"
+      },
+      {
+       "title": "苏州签下51亿意向书 东山精密急补光电集群“弹药库” - 新浪财经",
+       "source": "新浪财经",
+       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNUjdrZVJYQVZLM0t6anJxNzktUWE2Z0ZWX2syMXpBSlhxbzRLc3JMTy1JNVVBR3BDc3VWUUpLclJlUG8tNXY0V3MwQXF6TUF3ZjB2cFdvT1VzOF9jS3lCd01TRzRPaEk5NU1zT25mSjhqdzBpOHFoUjcyLUhyX1FsaGlvOTVWaGhweW1PR2hmQ1QtNUk?oc=5",
+       "published_at": "2026-12-09T08:47:00.000Z"
+      },
+      {
+       "title": "东山精密 跌回起点 重新定价 - 同花顺财经",
+       "source": "同花顺财经",
+       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB1UXlMWHMwTlBONG5YUUJlUkJLTEhBQkFFVTJEaVBSWEtxMzI5ZGMyWktDMTgzZjdXZkp5dHUzNllhUnB0eW9ib3BaYlBQdlBYNjlSRGpoWERPNklOWUk2bw?oc=5",
+       "published_at": "2026-12-08T09:34:13.000Z"
+      }
+     ]
+    },
+    {
+     "symbol": "6166.HK",
+     "name": "剑桥科技",
+     "market": "港股",
+     "currency": "HKD",
+     "price": 56.599998474121094,
+     "prev_close": 55.75,
+     "chg_pct": 1.52,
+     "quote_time": "2026-12-10",
+     "crosscheck_note": null,
+     "error": null,
+     "tech": {
+      "ma5": 56.84,
+      "ma20": 58.56,
+      "ma60": 79.726,
+      "ma200": 98.157,
+      "rsi14": 42.9,
+      "macd_hist": 0.7463,
+      "atr14": 6.357,
+      "vol_ratio": 0.46,
+      "hi60": 135,
+      "lo60": 50.6,
+      "score": -4
+     },
+     "pros": [
+      "MACD 红柱，短线动能向上",
+      "价格贴近 60 日低点，下行空间收窄"
+     ],
+     "cons": [
+      "收盘跌破 MA20",
+      "MA20 在 MA60 下方，中期空头排列",
+      "位于 MA200 长线趋势线下方",
+      "MA20 斜率向下",
+      "RSI 42.9 动能偏弱"
+     ],
+     "rule_action": "卖出",
+     "levels": {
+      "zone_label": "减仓区（现价至反弹高点分批出）",
+      "zone_low": 56.6,
+      "zone_high": 66.14,
+      "stop": 48.52,
+      "target1": 51.7,
+      "target2": 45.34,
+      "support": 51.7,
+      "resistance": 69.9,
+      "trigger_up": null,
+      "trigger_down": null
+     },
+     "sizing": null,
+     "spark": [
+      121.0999984741211,
+      124.5999984741211,
+      125.0999984741211,
+      126.30000305175781,
+      126,
+      123.0999984741211,
+      117.80000305175781,
+      115.69999694824219,
+      101.9000015258789,
+      107,
+      110.80000305175781,
+      112.80000305175781,
+      121.5999984741211,
+      117.80000305175781,
+      114.30000305175781,
+      110.80000305175781,
+      104.9000015258789,
+      92.9000015258789,
+      95,
+      88.69999694824219,
+      81.5999984741211,
+      84.1500015258789,
+      78.8499984741211,
+      82,
+      72.75,
+      74.19999694824219,
+      68.80000305175781,
+      68.9000015258789,
+      75.30000305175781,
+      65.69999694824219,
+      63,
+      65.0999984741211,
+      59.29999923706055,
+      63.650001525878906,
+      59.599998474121094,
+      52.04999923706055,
+      52,
+      55.25,
+      68,
+      63.95000076293945,
+      60.599998474121094,
+      57.20000076293945,
+      57.75,
+      58.849998474121094,
+      58.70000076293945,
+      53.849998474121094,
+      58.349998474121094,
+      57.20000076293945,
+      52.650001525878906,
+      54.150001525878906,
+      63.70000076293945,
+      66.0999984741211,
+      63.29999923706055,
+      62.70000076293945,
+      61.900001525878906,
+      57.20000076293945,
+      56.45000076293945,
+      58.20000076293945,
+      55.75,
+      56.599998474121094
+     ],
+     "news": [
+      {
+       "title": "罗博特科管理团队到访剑桥科技 深化自动化战略合作 - 东方财富",
+       "source": "东方财富",
+       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE53LW1HbFFTM2pFVUhTQjg1bkU5WmhOQ25hNjhWM0JhbTE4d0xLemlJSnRWSGxiY0VzajN3QksybXhIbzcxYUlEdkxDcUtPeHRFb1k1eWpRQlV0VUV1QUhiYQ?oc=5",
+       "published_at": "2026-09-21T07:00:00.000Z"
+      },
+      {
+       "title": "$剑桥科技(06166)$ $剑桥科技(SH603083)$在3.11 外网报道了一篇关于CIG与ml&s集团成... - 雪球",
+       "source": "雪球",
+       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9oQzZ0VEhIeGdIWGx4ZnVnQkl2TkRuUFRxZFRnRXZ0dWxYTHZBSklibG9xWEhaVVQxdC03X0t5T3hPUnhiS2FaZkFodm1vMVkz?oc=5",
+       "published_at": "2026-03-12T07:00:00.000Z"
+      },
+      {
+       "title": "又一“A+H”诞生在即！剑桥科技启动港股招股 最高发行价折价率超40% - 财联社",
+       "source": "财联社",
+       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9WYVF0Y1lXamxFeU1rX0twNGRqeTN0NzlTc2plQ0E3XzV5dWVMeGJMMTE0UFBPN0pGSU1FWDhJajVubHlGWTBpQQ?oc=5",
+       "published_at": "2025-10-22T07:00:00.000Z"
+      },
+      {
+       "title": "剑桥科技：拟向境外全资子公司增资，其为国外客户高速光模块采购窗口 - 讯石光通讯网",
+       "source": "讯石光通讯网",
+       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBYNW84LTVnZ0FpMS1mMUgzcjZ2T1lpTjlrUTg3UGRGUEV3MGd2cnFjYUlDMENmVHRIbWl0ZVBCeDl5cFlPeTgxSjNQM1Rrb3RjLURmRVluZVhyT1RIVjdjMk1BOFdFYmxjNzdpVHpOUXkxSHBacjlB?oc=5",
+       "published_at": "2023-07-14T07:00:00.000Z"
+      }
+     ]
+    },
+    {
+     "symbol": "9660.HK",
+     "name": "地平线机器人",
+     "market": "港股",
+     "currency": "HKD",
+     "price": 3.2899999618530273,
+     "prev_close": 3.200000047683716,
+     "chg_pct": 2.81,
+     "quote_time": "2026-12-10",
+     "crosscheck_note": null,
+     "error": null,
+     "tech": {
+      "ma5": 3.205,
+      "ma20": 3.221,
+      "ma60": 3.673,
+      "ma200": 5.166,
+      "rsi14": 48.4,
+      "macd_hist": 0.0413,
+      "atr14": 0.222,
+      "vol_ratio": 0.64,
+      "hi60": 4.325,
+      "lo60": 2.825,
+      "score": -1
+     },
+     "pros": [
+      "收盘站上 MA20",
+      "MACD 红柱，短线动能向上"
+     ],
+     "cons": [
+      "MA20 在 MA60 下方，中期空头排列",
+      "位于 MA200 长线趋势线下方",
+      "MA20 斜率向下"
+     ],
+     "rule_action": "观望",
+     "levels": {
+      "zone_label": "观望区间（支撑与压力之间）",
+      "zone_low": 2.825,
+      "zone_high": 4.03,
+      "stop": 2.714,
+      "target1": 4.03,
+      "target2": 4.325,
+      "support": 2.825,
+      "resistance": 4.03,
+      "trigger_up": 4.097,
+      "trigger_down": 2.758
+     },
+     "sizing": null,
+     "spark": [
+      4.050000190734863,
+      4.130000114440918,
+      4.195000171661377,
+      4.255000114440918,
+      4.090000152587891,
+      4.050000190734863,
+      4.139999866485596,
+      4.03000020980835,
+      4.114999771118164,
+      4.144999980926514,
+      4.179999828338623,
+      4.050000190734863,
+      4.010000228881836,
+      4.039999961853027,
+      3.994999885559082,
+      3.950000047683716,
+      4.114999771118164,
+      3.994999885559082,
+      4.034999847412109,
+      3.950000047683716,
+      3.8299999237060547,
+      3.9200000762939453,
+      3.765000104904175,
+      3.825000047683716,
+      3.5,
+      3.7850000858306885,
+      3.8299999237060547,
+      3.6050000190734863,
+      3.740000009536743,
+      3.5850000381469727,
+      3.4149999618530273,
+      3.690000057220459,
+      3.5,
+      3.5450000762939453,
+      3.755000114440918,
+      3.7799999713897705,
+      3.674999952316284,
+      3.950000047683716,
+      3.8949999809265137,
+      3.8550000190734863,
+      3.75,
+      3.7899999618530273,
+      3.490000009536743,
+      3.484999895095825,
+      3.3949999809265137,
+      3.119999885559082,
+      3.0299999713897705,
+      2.9649999141693115,
+      2.8450000286102295,
+      2.8399999141693115,
+      3.130000114440918,
+      3.2950000762939453,
+      3.1549999713897705,
+      3.055000066757202,
+      3.049999952316284,
+      3.069999933242798,
+      3.2200000286102295,
+      3.244999885559082,
+      3.200000047683716,
+      3.2899999618530273
+     ],
+     "news": [
+      {
+       "title": "Gemini给地平线的估值分析 - 雪球",
+       "source": "雪球",
+       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5oN2IxRnRtZUJqcVMzOXhYd2pBMS0tenVDTGt2WU56TGkxejhlQ0Q0WExzSVEzb1J3VlNDdl93clBVZ2hlRllDcnJmVGZLV3cx?oc=5",
+       "published_at": "2026-01-14T08:00:00.000Z"
+      },
+      {
+       "title": "地平线海外订单超2000万套，中国车载芯片加速走向全球？ - 日经中文网",
+       "source": "日经中文网",
+       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMlI2Q08yWmtlWFhqOFdOcUExaERBNW1kYlFUdnA2UmVzdzBZQUh3OG5pS29hc3d1aEtYOFppRnBzblRTUmlxYzFnZjdDUkYyWnNZN3hBcFJjd0Q1X0NKV3hxd1Vua2JsSFdFaGhnV2xVWXNJUjNuTTlpVVRFR19uag?oc=5",
+       "published_at": "2026-10-09T07:00:00.000Z"
+      },
+      {
+       "title": "地平线开放日：11年积累，从智驾走向物理AI超级平台 - 三联生活周刊",
+       "source": "三联生活周刊",
+       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5jeTd1MXBVbmtnbmtuVzRxNkVCZEJuaEkzbk1vVkRNNlhuZ21hcjllOVl2VzlQcVNnTzJVcXZLWEVBSUROX1VHVVMzMldqdVd3Zm5lODI4UXZMNWZITzg0VF83VUdtOWlJbHp4V21B?oc=5",
+       "published_at": "2026-09-19T07:00:00.000Z"
+      },
+      {
+       "title": "地平线机器人的故事 - 腾讯新闻",
+       "source": "腾讯新闻",
+       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRZ3M0N2R4Vnp5a3YyUkUyLTV1VmthVDJZMVVPSUg5aUJYaVBaRmwzVUU2a2VyZlA2cDYzX3ZJLWVTa3Bfa2dNRVBtbF84YjJlUHg4VnFn?oc=5",
+       "published_at": "2026-09-16T07:00:00.000Z"
+      }
+     ]
+    },
+    {
+     "symbol": "159516.SZ",
+     "name": "半导体设备ETF国泰",
+     "market": "A股",
+     "currency": "CNY",
+     "price": 0.5950000286102295,
+     "prev_close": 0.5799999833106995,
+     "chg_pct": 2.59,
+     "quote_time": "2026-12-10 16:14",
+     "crosscheck_note": null,
+     "error": null,
+     "tech": {
+      "ma5": 0.579,
+      "ma20": 0.535,
+      "ma60": 0.574,
+      "ma200": 0.986,
+      "rsi14": 60.2,
+      "macd_hist": 0.0107,
+      "atr14": 0.035,
+      "vol_ratio": 0.33,
+      "hi60": 0.738,
+      "lo60": 0.431,
+      "score": 2
+     },
+     "pros": [
+      "收盘站上 MA20",
+      "MA20 斜率向上",
+      "RSI 60.2 处于强势区",
+      "MACD 红柱，短线动能向上"
+     ],
+     "cons": [
+      "MA20 在 MA60 下方，中期空头排列",
+      "位于 MA200 长线趋势线下方"
+     ],
+     "rule_action": "低吸",
+     "levels": {
+      "zone_label": "低吸区（回落到此区间分批）",
+      "zone_low": 0.524,
+      "zone_high": 0.546,
+      "stop": 0.496,
+      "target1": 0.62,
+      "target2": 0.669,
+      "support": 0.451,
+      "resistance": 0.637,
+      "trigger_up": null,
+      "trigger_down": null
+     },
+     "sizing": {
+      "shares": 19900,
+      "amount": 10865.4,
+      "risk_amount": 995
+     },
+     "spark": [
+      0.6660000085830688,
+      0.6660000085830688,
+      0.652999997138977,
+      0.6480000019073486,
+      0.6690000295639038,
+      0.7059999704360962,
+      0.703000009059906,
+      0.7289999723434448,
+      0.7239999771118164,
+      0.7139999866485596,
+      0.7179999947547913,
+      0.7009999752044678,
+      0.6700000166893005,
+      0.6710000038146973,
+      0.6510000228881836,
+      0.6269999742507935,
+      0.621999979019165,
+      0.6169999837875366,
+      0.6200000047683716,
+      0.5989999771118164,
+      0.6010000109672546,
+      0.5960000157356262,
+      0.5659999847412109,
+      0.5619999766349792,
+      0.5559999942779541,
+      0.5320000052452087,
+      0.5400000214576721,
+      0.5090000033378601,
+      0.4779999852180481,
+      0.49900001287460327,
+      0.4699999988079071,
+      0.4429999887943268,
+      0.46299999952316284,
+      0.43700000643730164,
+      0.48100000619888306,
+      0.5249999761581421,
+      0.5220000147819519,
+      0.5139999985694885,
+      0.5180000066757202,
+      0.5299999713897705,
+      0.5329999923706055,
+      0.5220000147819519,
+      0.49300000071525574,
+      0.5149999856948853,
+      0.5239999890327454,
+      0.5360000133514404,
+      0.5130000114440918,
+      0.5090000033378601,
+      0.5149999856948853,
+      0.4699999988079071,
+      0.45899999141693115,
+      0.5049999952316284,
+      0.5559999942779541,
+      0.5720000267028809,
+      0.5860000252723694,
+      0.5849999785423279,
+      0.5730000138282776,
+      0.5600000023841858,
+      0.5799999833106995,
+      0.5950000286102295
+     ],
+     "news": [
+      {
+       "title": "SEMI预计半导体制造设备销售额较上一年历史纪录同比增长35.1%！或将持续增长至2028年，半导体设备ETF广发（560780）标的指数涨超10%，近五日累计“吸金”近6.5亿元 - 东方财富网",
+       "source": "东方财富网",
+       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5GLW9qUE5RRjIxMk90Nk1CbzRUeXRsMWxISmlFd1RUT1lNSWJIU2NnZVB3SVIxRnIyTFlTQ3E5WVJlOWg5MGxaX1V6UUZ2X09pWFphR3UxOEYwWDAzZGVkWnF1LVIzQQ?oc=5",
+       "published_at": "2026-12-10T06:49:27.000Z"
+      },
+      {
+       "title": "行业ETF风向标丨半导体产业链相关ETF放量上涨，两只半导体ETF半日成交超百亿元 - 每日经济新闻",
+       "source": "每日经济新闻",
+       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1jN1IzaHJZMlBocEVHY0lqdUtWMk5tQUpqdkVDRkFRQ2EzUFFHZDNqYk1aWGk0TVdqLWhCc3Z4QTJKNmdyaWExd0RFZnd2QTJqSGdHb1M4bW1LcjVKM2liYmpZSEE3Zw?oc=5",
+       "published_at": "2026-12-10T05:36:00.000Z"
+      },
+      {
+       "title": "07:24:10【半导体设备国产化持续提速，半导体设备ETF易方达（159558）今日获8100万份净申购】 - 财联社",
+       "source": "财联社",
+       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE44dGFTU18tc2t6bEt5b0FVTkh5YTluRGduZzlMWWdWZEZyamZNb1R0T0F4akNlbWtlUUVRd1NVT1N3WWZjWHhzTw?oc=5",
+       "published_at": "2026-12-09T23:24:10.000Z"
+      },
+      {
+       "title": "一阳指变避雷针？科创半导体ETF，盘中大涨15%后快速回落至不足3%！成交额234亿创历史天量！ - 金融界",
+       "source": "金融界",
+       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFByMzNIWVpQUnp5QWszaENfa0tEbWtUVWtEVjB0OE52LVotZ09RYl9nWHFwRDc3c2pNaWdSdXhNbkkxci1fV2w0ZmlYWjdTY3pQWl9kcWdKYzh3eml4YnVOM3BPdw?oc=5",
+       "published_at": "2026-12-10T06:16:50.000Z"
+      }
+     ]
+    },
+    {
+     "symbol": "588200.SS",
+     "name": "科创芯片ETF嘉实",
+     "market": "A股",
+     "currency": "CNY",
+     "price": 0.9470000267028809,
+     "prev_close": 0.9309999942779541,
+     "chg_pct": 1.72,
+     "quote_time": "2026-12-10 16:14",
+     "crosscheck_note": null,
+     "error": null,
+     "tech": {
+      "ma5": 0.929,
+      "ma20": 0.879,
+      "ma60": 0.948,
+      "ma200": 2.185,
+      "rsi14": 55.8,
+      "macd_hist": 0.0135,
+      "atr14": 0.056,
+      "vol_ratio": 0.35,
+      "hi60": 1.23,
+      "lo60": 0.742,
+      "score": 2
+     },
+     "pros": [
+      "收盘站上 MA20",
+      "MA20 斜率向上",
+      "RSI 55.8 处于强势区",
+      "MACD 红柱，短线动能向上"
+     ],
+     "cons": [
+      "MA20 在 MA60 下方，中期空头排列",
+      "位于 MA200 长线趋势线下方"
+     ],
+     "rule_action": "低吸",
+     "levels": {
+      "zone_label": "低吸区（回落到此区间分批）",
+      "zone_low": 0.861,
+      "zone_high": 0.897,
+      "stop": 0.817,
+      "target1": 1.017,
+      "target2": 1.096,
+      "support": 0.763,
+      "resistance": 1.021,
+      "trigger_up": null,
+      "trigger_down": null
+     },
+     "sizing": {
+      "shares": 12400,
+      "amount": 11122.8,
+      "risk_amount": 992
+     },
+     "spark": [
+      1.1139999628067017,
+      1.1059999465942383,
+      1.0889999866485596,
+      1.0709999799728394,
+      1.0920000076293945,
+      1.1469999551773071,
+      1.1410000324249268,
+      1.184000015258789,
+      1.187000036239624,
+      1.190999984741211,
+      1.1890000104904175,
+      1.159999966621399,
+      1.1059999465942383,
+      1.1180000305175781,
+      1.0800000429153442,
+      1.0230000019073486,
+      1.0190000534057617,
+      0.9959999918937683,
+      0.9959999918937683,
+      0.9599999785423279,
+      0.9380000233650208,
+      0.9359999895095825,
+      0.9120000004768372,
+      0.9200000166893005,
+      0.9240000247955322,
+      0.8889999985694885,
+      0.921999990940094,
+      0.8820000290870667,
+      0.8399999737739563,
+      0.871999979019165,
+      0.8190000057220459,
+      0.7749999761581421,
+      0.7950000166893005,
+      0.7540000081062317,
+      0.8560000061988831,
+      0.8629999756813049,
+      0.8379999995231628,
+      0.8429999947547913,
+      0.8529999852180481,
+      0.8880000114440918,
+      0.8939999938011169,
+      0.871999979019165,
+      0.8149999976158142,
+      0.8220000267028809,
+      0.8420000076293945,
+      0.8519999980926514,
+      0.8149999976158142,
+      0.8220000267028809,
+      0.8389999866485596,
+      0.7839999794960022,
+      0.7739999890327454,
+      0.9259999990463257,
+      0.9729999899864197,
+      0.9359999895095825,
+      0.9589999914169312,
+      0.9440000057220459,
+      0.925000011920929,
+      0.8999999761581421,
+      0.9309999942779541,
+      0.9470000267028809
+     ],
+     "news": [
+      {
+       "title": "07:24:37【科创芯片指数收涨1.2%，资金连续布局科创芯片ETF易方达（589130）】 - 财联社",
+       "source": "财联社",
+       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5QRUUzdTQ0MlJybGFRSjJ0RTFnV2JqLTJPSUZPVUZodmVHYmwzejdmNFNnVnJNb29UMmpDdGNZUjhvb2RjNWFrRQ?oc=5",
+       "published_at": "2026-12-09T23:24:37.000Z"
+      },
+      {
+       "title": "南方基金旗下科创芯片ETF南方(588890)、半导体ETF南方(159325)标的指数均涨超6%，SEMI报告：2028年全球半导体设备销售额预计将达2790亿美元 - 证券之星",
+       "source": "证券之星",
+       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yYzJYVFMweFZwOHBJN2ttUE8xSEpOTjdGd0FEOWdWQmNUeEg4T2Q3c2JjS1VKaHdnT3RnaXh1MFJEV01sbWk5T3dyS010RUh0WnNKLXJsOXdLZ0ZpTC03NQ?oc=5",
+       "published_at": "2026-12-10T03:19:45.000Z"
+      },
+      {
+       "title": "科创芯片设计ETF天弘(589070)标的指数突然拉升大涨超4%，机构：科技板块迎来月度级别反弹窗口 - 新浪财经",
+       "source": "新浪财经",
+       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9RN2NtSzUzeFNXRnhQSEc4QnpSMWowRXRlc0pKdEc1Yml6RGhnLXRmeEVlT1YxdlozMzkxS2FueFJ2NVZhd2RUNmpobHZyM2paMC1KYTNVZVFUdEFTXy1YMkxfRnFvUllrSmYzRmY1NUJoSGhhUDhOUg?oc=5",
+       "published_at": "2026-12-10T03:37:17.000Z"
+      },
+      {
+       "title": "算力国产替代机遇怎么投？科创芯片ETF嘉实（588200）一键布局 - 经济观察网",
+       "source": "经济观察网",
+       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB5ZE53cW1KakxNUUlxNVVHOWRCR1FYUnMzVkN0b2RzbUJkTXUtemN3bjdHa0VsaG1uY1VQdXRFUFJtSTUzLU5NdEtxY1VjRnVDSnZldUdCdXY?oc=5",
+       "published_at": "2026-12-08T09:00:59.000Z"
+      }
+     ]
+    },
+    {
+     "symbol": "NVDA",
+     "name": "英伟达 NVIDIA",
+     "market": "美股",
+     "currency": "USD",
+     "price": 132.82000732421875,
+     "prev_close": 129.86000061035156,
+     "chg_pct": 2.28,
+     "quote_time": "2026-12-09",
+     "crosscheck_note": null,
+     "error": null,
+     "tech": {
+      "ma5": 136.586,
+      "ma20": 150.047,
+      "ma60": 194.85,
+      "ma200": 200.872,
+      "rsi14": 33.7,
+      "macd_hist": -0.1154,
+      "atr14": 10.687,
+      "vol_ratio": 0.71,
+      "hi60": 243.37,
+      "lo60": 124.5,
+      "score": -6
+     },
+     "pros": [
+      "价格贴近 60 日低点，下行空间收窄"
+     ],
+     "cons": [
+      "收盘跌破 MA20",
+      "MA20 在 MA60 下方，中期空头排列",
+      "位于 MA200 长线趋势线下方",
+      "MA20 斜率向下",
+      "RSI 33.7 动能偏弱",
+      "MACD 绿柱，短线动能向下"
+     ],
+     "rule_action": "卖出",
+     "levels": {
+      "zone_label": "减仓区（现价至反弹高点分批出）",
+      "zone_low": 132.82,
+      "zone_high": 148.85,
+      "stop": 119.16,
+      "target1": 124.5,
+      "target2": 113.81,
+      "support": 124.5,
+      "resistance": 177.54,
+      "trigger_up": null,
+      "trigger_down": null
+     },
+     "sizing": null,
+     "spark": [
+      213.89999389648438,
+      219.33999633789062,
+      222.27000427246094,
+      227.3800048828125,
+      228.8699951171875,
+      225.50999450683594,
+      224.5800018310547,
+      225.07000732421875,
+      228.86000061035156,
+      227.2100067138672,
+      228.3800048828125,
+      230.86000061035156,
+      233.9499969482422,
+      238.89999389648438,
+      239.24000549316406,
+      237.47000122070312,
+      230.47999572753906,
+      229.27999877929688,
+      226.32000732421875,
+      228.52000427246094,
+      221.3000030517578,
+      217.22999572753906,
+      214.1300048828125,
+      217.08999633789062,
+      216.47000122070312,
+      221.97000122070312,
+      212.2100067138672,
+      210.9600067138672,
+      216,
+      217.94000244140625,
+      215.3800048828125,
+      213.66000366210938,
+      204.63999938964844,
+      202.05999755859375,
+      206.69000244140625,
+      200.1300048828125,
+      181.60000610351562,
+      186.63999938964844,
+      178.6699981689453,
+      168.88999938964844,
+      173.72999572753906,
+      166.19000244140625,
+      162.85000610351562,
+      156.13999938964844,
+      155.4600067138672,
+      150.9600067138672,
+      145.97999572753906,
+      125.52999877929688,
+      165.0500030517578,
+      155.3800048828125,
+      149.3000030517578,
+      150.49000549316406,
+      152.5500030517578,
+      156.6699981689453,
+      151.72000122070312,
+      150.57000732421875,
+      138.80999755859375,
+      130.8699951171875,
+      129.86000061035156,
+      132.82000732421875
+     ],
+     "news": [
+      {
+       "title": "Nvidia’s 10-Q and Huang Baggage Are ‘Distractions,’ Why the Stock Will Still Double - Barron's",
+       "source": "Barron's",
+       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1fZkk3ZTQ1SkpPbERKdU1EeDE3cS1PN0VXenMxNHZLc19IZS1nWVRLNTcwdm5lRHpPWVZTZncxcGctajZBb0lXZFIwTFpIZmVLNFBPMldaUUItd1FDQ0xsTG9PQ1VGYXRTd2JEMG1sMWh4bnRuMG1od3E2emctZw?oc=5",
+       "published_at": "2026-12-09T17:45:00.000Z"
+      },
+      {
+       "title": "Jensen Huang’s Scandal Costs Him Up To $189 Million In Nvidia Stock Awards—And Cuts His Salary To $1 - Forbes",
+       "source": "Forbes",
+       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPVjI3S0lmQ2RBcVNyckRlMU1xSzJvRzA1QTgxeTdZTmdmY0xFb1dSdTZwY295aktydlI5YXNwNy1PQjBaemwwWnFaUXdJSWx5MVNmYjNlWHpUQk9RRm1FYmRkVklOZDZQM2hrODhoM2I5dXdyZTcydnp3M0ZSc2pTMzh1OURmaUxWVTEyOHNZTnlyNUNHSVk3SndoZ1ZWY2tsUkFWN2pLTnAtTDh6NmNpSmdQV3BUcnd0WHB3QlM4OVl0dGMtdmdWUGczd1RFTHpVOG83aXZ2anhzNjhIbkRfSjNCMzVWZw?oc=5",
+       "published_at": "2026-12-10T08:22:50.000Z"
+      },
+      {
+       "title": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others - CNBC",
+       "source": "CNBC",
+       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOd1V3S1YwcG9LbU13T3F5ellfWUNjbWwxLWs4Y2lYalVHaURCM0xfTTRDSzg2QnlPSTY4N2RXU1hlajNWNHQzZHZvRGdyV0YzZ0VsWkpLY2NvbU1SQ0IxMGhBNTJVMkgxRFBUOEJwbzRlUkl0QnI5NDg2QkJPbllWODB0MEpoYzVNNlA5Y24zT0liUdIBlwFBVV95cUxQRGJhYlFoTEozZ3BXOUVLVW5QUWQ2ZXp4c2hpZEEya2c0dzB0WDQwM0gtdnI1dmdYSDNBVHRBb3RsUEVkVEtXT0tTRUN3cGhuZndxVWJtdVZhd3d5M0J4dkdEeUJvSWE3eVJxVmZmZFNWcUx2UHI0WUNFSklyaHRlSU5ud3dneThRcHh2RHRuNnEtYjAxb0Jz?oc=5",
+       "published_at": "2026-12-09T21:42:59.000Z"
+      },
+      {
+       "title": "Nvidia just filed its delayed quarterly financial report - Axios",
+       "source": "Axios",
+       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56cC1aVjhzRnZJd3hFczVzLTJkVmt4dEN5TDEtQ3Fuam4zNHVJc1dGSTQzY2xvYW9EM01TdllPdEY3b1BKSm40UVRseE4wR3QwX0pXdzIzak9Lc1Rjb3A5NVVObzA2ejA5UGE1XzNyX0UxOWJYMnc?oc=5",
+       "published_at": "2026-12-09T22:14:38.000Z"
+      }
+     ]
+    }
+   ],
+   "market_news": [
+    {
+     "title": "温故而知新|日本股市五十年 - 雪球",
+     "source": "雪球",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAtcHhzT2tMcDNYcEFUaVlMYVpHYWdOa05GR1VQRmpiV2FEZW14NGFwZ2xQXzQ3WWU3Z1RvODJMU2QzcWx4bGxpYmVveVRzU3FxU05hQmJn?oc=5",
+     "published_at": "2026-12-09T20:50:40.000Z"
+    },
+    {
+     "title": "股市午报：A股三大指数低开高走，集体翻红，黄金股爆发 - ifnews.com",
+     "source": "ifnews.com",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE56RDJ6RjlxMmw1bVE3WjhLTW1sN3lGYllCWjhNNklMZlN0VUF0Umc0d3c4dFFEUFZhOVMyUkktU2I2ZHBuYkRSSEpkU0s4UGtlNk1wZ2FxWmVQemY4bk9OYkVyRQ?oc=5",
+     "published_at": "2026-12-08T04:31:00.000Z"
+    },
+    {
+     "title": "上涨开启！股市“吹哨人”突然发声！A股维稳信号史无前例 指数已见底 - 21财经",
+     "source": "21财经",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNS09QN29weEJtV05BTVJnRHNJQm43VV9TUzJaUzYzUFF3U0FXN2ljaFVTQ1pyMkc0UHd4NUVzNkpsVXFTUVk1c0daY2RaSnktRzlmME9MRGdOMVNEcHZtdFFjM0xuVXJZbzFCOUxNUmZxUDRiMkQzYVdMbEViQndBQi1mOWg4cGo5WXVvX2RsYw?oc=5",
+     "published_at": "2026-11-30T08:00:00.000Z"
+    },
+    {
+     "title": "卧龙周末解盘【2026-12-#338】下周股市行情判断及股票分析！ - 财富号",
+     "source": "财富号",
+     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE45MnNYQl9sVUY4MDJSSEFSZ3ZOVXpwVW9CTlE4Qlo2ZWFvdGxvOUtCbWQtdGZqTkZ5Y0lKeVJmVFV5eXRaX2dZc2JQb1J0dE16OVJjRTY0OU1sSEgxZlNlbm1lUVotWDhJbUxr?oc=5",
+     "published_at": "2026-12-04T09:26:00.000Z"
+    },
+    {
+     "title": "今日股市1203丨双创指数领跌 后市走势信号怎么解读？ - 第一财经",
+     "source": "第一财经",
+     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9xVzZIeTRXQm1pUUNwTzgwZlNEMXpXR0hOWkNETzRkdVRvRXl4UUZNTTZZZXBpMnpCYmNfNU8weUsyZUhaNjA1dnlnREN2Wk00VmZjZw?oc=5",
+     "published_at": "2026-12-03T11:03:06.000Z"
+    },
+    {
+     "title": "Stock Market Today: Nasdaq Reverses Higher As U.S. Shutdown Looms; Nvidia 10-Q On Watch - Investor's Business Daily",
+     "source": "Investor's Business Daily",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPblQ4MWl5MGpQOHRfLUNSeFR3ODNLZ0hZVnhyeWt0WmxhV0RmYUl3MWdXQnpzREFIVVhxSU9YbFJVY194YzlwR2Zrd2F1b185NC1xWjF3TENXX1d1YmlfcHhvT1RPblNsVEoyQ3NyVDFrd29nYUFvMEhuQ1F5RkktYlUxTmhrWVFDU0xtNm40VzhlOTRwSXFKX3oyMV8xcXJyRUJubXkxSTd2eUtmZHk0OVVmNlJLUXM?oc=5",
+     "published_at": "2026-12-09T21:40:00.000Z"
+    },
+    {
+     "title": "Options Action live trading: Fed, Nvidia 10-Q, Broadcom earnings - CNBC",
+     "source": "CNBC",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR1NGZzBUdlEtNnNBbFNrRnZlNkJZN2tLdG9pMEpSeE45cFJuZVBmbTNQLVJjc0xRUzJTMVdLY3g2di11VldoTXUyRXhoMnNuRnM0cFhYZ0I0ZjlKVXRiUHZhQ0hybVp3OUxvOEpYQWdOU0h1Ty15cGNyMjRPalpxbWFrWktjOXFpTms3YnpmQkJpNHdGZGdKZ3BjTUFiMzjSAaQBQVVfeXFMT3BMdFFjYXY5R0JrNEoxWnNhU3VYa21kSFduOFlMM05KUVdObVI0T01jWjFOaHQwVFhxaDdCUndHcEl0MEt4amNtSzU5WWp0NHdOTVFyYW82OUpLM2YwNzZBUEdaVWVab3RJSjItMTBUbkQzQzY3Vk9IdXpoTTF1MUFMTC1jc1BVblM1MG9mbEZuY3FKMjZKVEZ4TkFtWDNOSHQ4Umc?oc=5",
+     "published_at": "2026-12-09T18:41:45.000Z"
+    },
+    {
+     "title": "Fed, Nvidia, Micron? The Stock Market Is Primed for a Festive Twist. - Barron's",
+     "source": "Barron's",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZTY3eDFIS0U0NkE4U2UwQmQyZjZWMklycnFCU0FfOUxMZWd1RUpidDhmME1BcVh5NThhYkhYSFJCY3NkQ0JIVC1WejJLeVJFLUR0ZGtUbXdlQjUxZmFCcDFSV3V1NnpFbGFlMkdaNEd6UVFObG5YNTk5eUxYT0RicQ?oc=5",
+     "published_at": "2026-12-09T15:50:00.000Z"
+    },
+    {
+     "title": "Stock Market Today: S&P 500, Nasdaq 100, Dow Futures Slip as Investors Await Chip Earnings, Fed Decision - InsuranceNewsNet",
+     "source": "InsuranceNewsNet",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQNC1rSzlNVVFwZHh5MGpnRkZYeWs4Qm02aHltZlBwdkc1cXJLOU93Z2NhMk1aWmg1SThmdTBjVDVEM1RCMXdKaFhNZ2UtbnZHWWVrdXcwREtjdTRYbnRqY19ZQ0NTRV9yeWR3UVZVX2ZUMkl2TnIwTlFWREg2MjI5cklhUXdPWHJNb3Q2N295VW9IeVZhYmlPZTdZa011ZXlfZnNzRVVySnhTNmVBSkRTNjNpMmZqZmZZd2dMWkc2RnMzeS1HZkNWS0dLNnFTaFpGc1pN?oc=5",
+     "published_at": "2026-12-07T13:22:25.000Z"
+    },
+    {
+     "title": "Stock Market Today: S&P 500 and Nasdaq Rise Ahead of Fed Rate Decision - Coinpaper",
+     "source": "Coinpaper",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZXhzTTVUcjJONDQwWUhVY0JsTmMyT3hpdXlaQ0t6ZHVpYzEzcDNFQnlZMlBkallldXJLQlgzUnFBV0VpbGxQaFhwdFRXWVZzZ1llSEVwWEFUQ0tiZmFBcE1NSTBUZWtCSnBSWDh4dDJtQjhYbmNiczc3SzMzRVNReFNPSVd3VFBiaGI5Nnh2eDdqWnJVRWhNVXJEbWF5ZTk2dmhZ?oc=5",
+     "published_at": "2026-12-09T16:03:37.000Z"
+    }
+   ],
+   "sentiment": {
+    "polymarket": [
+     {
+      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+      "top_outcome": "No",
+      "top_pct": 69.5,
+      "volume24": 461339.57469399995
+     },
+     {
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+      "top_outcome": "Yes",
+      "top_pct": 66.5,
+      "volume24": 438820.4619369999
+     },
+     {
+      "question": "Will Satoshi move any Bitcoin in 2026?",
+      "top_outcome": "No",
+      "top_pct": 97.7,
+      "volume24": 219222.886657
+     },
+     {
+      "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+      "top_outcome": "No",
+      "top_pct": 86.8,
+      "volume24": 214021.60126299996
+     }
+    ],
+    "hn": [
+     {
+      "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
+      "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+      "points": 763
+     },
+     {
+      "title": "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
+      "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645",
+      "points": 217
+     },
+     {
+      "title": "Nvidia Just Issued a Slew of New Warnings About Problems with Its Business",
+      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+      "points": 125
+     },
+     {
+      "title": "Americans sour on Nvidia CEO Huang, skeptical of AI, Reuters/Ipsos poll finds",
+      "url": "https://www.reuters.com/world/americans-sour-nvidia-ceo-huang-skeptical-ai-reutersipsos-poll-finds-2026-12-09/",
+      "points": 117
+     },
+     {
+      "title": "Nvidia legal chief distances himself from customer vetting over smuggling",
+      "url": "https://www.ft.com/content/6be18d8a-aa05-40f9-9189-b0620d50e2af",
+      "points": 96
+     }
+    ]
+   },
+   "settings_used": {
+    "capital": 100000,
+    "risk_pct": 1
+   },
+   "synthesis": {
+    "market_verdict": "美股平收、VIX 21.53，A股指数缺失，多只持仓股处于中期空头排列，宜防守、轻仓观望，等待半导体低吸区回落再动手。",
+    "market_stance": "防守",
+    "top_call": {
+     "symbol": "NVDA",
+     "name": "英伟达 NVIDIA",
+     "action": "卖出",
+     "headline": "英伟达：调查与延期财报压顶，132.82美元反弹先卖出",
+     "reason": "现价132.82远低于MA20 150.05、MA200 200.87，RSI 33.7、MACD绿柱-0.1154，规则评分-6为全场最弱；叠加SEC、DOJ和商务部调查、延期10-Q及内控重大缺陷，减仓区132.82-148.85分批出是今日最值得执行的动作。"
+    },
+    "calls": [
+     {
+      "symbol": "002384.SZ",
+      "action": "卖出",
+      "confidence": "中",
+      "reason": "现价74.43已跌破MA20 76.99，且MA20在MA60 116.47下方、位于MA200 162.56下方，RSI 39.1偏弱。虽MACD红柱1.6051且贴近60日低点，但反弹高点84.36一带为减仓区，持仓者分批出，跌破止损62.73离场。",
+      "news_take": "51亿元加码光电集群本应是利好，但标题称资本市场反响平平、跌回起点重新定价，利好未扭转弱势，不构成买点。"
+     },
+     {
+      "symbol": "6166.HK",
+      "action": "卖出",
+      "confidence": "中",
+      "reason": "现价56.60跌破MA20 58.56，且MA20在MA60 79.73下方、位于MA200 98.16下方，RSI 42.9偏弱，量比仅0.46。虽MACD红柱0.7463且贴近60日低点，但减仓区56.60-66.14以分批出为主，跌破止损48.52离场。",
+      "news_take": "所给新闻多为旧闻及战略合作、A+H等，无直接近期催化，无法对冲中期空头排列。"
+     },
+     {
+      "symbol": "9660.HK",
+      "action": "观望",
+      "confidence": "中",
+      "reason": "现价3.29站上MA20 3.22且MACD红柱0.0413，短线有企稳迹象。但MA20在MA60 3.67下方、位于MA200 5.17下方，RSI 48.4中性。观望区间2.825-4.03，未突破压力4.03前不追，跌破止损2.714再看。",
+      "news_take": "海外订单超2000万套等消息偏长期正面，但非当日直接催化，且与中期空头技术面冲突，暂不追高。"
+     },
+     {
+      "symbol": "159516.SZ",
+      "action": "低吸",
+      "confidence": "中",
+      "reason": "现价0.595站上MA20 0.535、MA20斜率向上，RSI 60.2处于强势区、MACD红柱0.0107，短线动能向上。但MA20在MA60 0.574下方、位于MA200 0.986下方，中期仍空头，现价高于低吸区0.524-0.546，宜等回落分批波段低吸，止损0.496。",
+      "news_take": "SEMI预计设备销售额同比增长35.1%并持续增长至2028年，资金净申购，利好景气预期；但科创半导体ETF盘中大涨后快速回落、成交创天量，追高风险大。"
+     },
+     {
+      "symbol": "588200.SS",
+      "action": "低吸",
+      "confidence": "中",
+      "reason": "现价0.947站上MA20 0.879、MA20斜率向上，RSI 55.8处于强势区、MACD红柱0.0135，短线动能向上。但MA20在MA60 0.948下方、位于MA200 2.185下方，中期仍空头，现价高于低吸区0.861-0.897，宜等回落分批波段低吸，止损0.817。",
+      "news_take": "科创芯片指数收涨1.2%、资金连续布局，SEMI预计2028年设备销售额达2790亿美元，机构称科技迎月度反弹窗口，短线情绪偏暖。"
+     },
+     {
+      "symbol": "NVDA",
+      "action": "卖出",
+      "confidence": "高",
+      "reason": "现价132.82跌破MA20 150.05，MA20在MA60 194.85下方、位于MA200 200.87下方，RSI 33.7偏弱、MACD绿柱-0.1154，规则评分-6最弱。减仓区132.82-148.85分批出，跌破止损119.16离场，不抄底。",
+      "news_take": "大利空：SEC、DOJ和商务部调查、延期10-Q、内控重大缺陷及黄仁勋丑闻，基本面与技术面共振向下。"
+     }
+    ],
+    "risks": [
+     "英伟达遭SEC、DOJ和商务部调查且延期10-Q，可能拖累AI链与纳斯达克情绪。",
+     "预测市场押注美联储2027年1月加息25bp概率达66.5%，鹰派重定价风险压制科技股。",
+     "东山精密、剑桥科技、英伟达均处MA20在MA60下方、位于MA200下方的中期空头排列，反弹抛压重。",
+     "半导体ETF盘中大涨后快速回落、成交创历史天量，叠加VIX 21.53，追高波动风险大。"
+    ],
+    "sentiment_note": "预测市场押注美联储1月加息25bp概率66.5%，科技社区却被英伟达调查与延期财报刷屏、最高热帖763分，AI龙头舆情极度负面，与半导体设备景气利好形成对冲，情绪偏谨慎分裂。"
+   },
+   "synthesis_error": null
+  },
+  "brief_id": 9,
+  "history": [
+   {
+    "id": 1,
+    "generated_at": "2026-11-15T01:43:40+08:00"
+   },
+   {
+    "id": 2,
+    "generated_at": "2026-11-15T07:30:12+08:00"
+   },
+   {
+    "id": 3,
+    "generated_at": "2026-11-16T07:30:13+08:00"
+   },
+   {
+    "id": 4,
+    "generated_at": "2026-11-17T07:30:13+08:00"
+   },
+   {
+    "id": 5,
+    "generated_at": "2026-11-18T07:30:10+08:00"
+   },
+   {
+    "id": 6,
+    "generated_at": "2026-11-19T07:30:11+08:00"
+   },
+   {
+    "id": 7,
+    "generated_at": "2026-11-20T07:30:11+08:00"
+   },
+   {
+    "id": 8,
+    "generated_at": "2026-11-21T07:30:05+08:00"
+   },
+   {
+    "id": 9,
+    "generated_at": "2026-12-10T17:19:43+08:00"
+   }
+  ],
+  "watchlist": [
+   {
+    "id": 1,
+    "symbol": "002384.SZ",
+    "name": "东山精密",
+    "news_query": "东山精密"
+   },
+   {
+    "id": 2,
+    "symbol": "6166.HK",
+    "name": "剑桥科技",
+    "news_query": "剑桥科技 CIG"
+   },
+   {
+    "id": 3,
+    "symbol": "9660.HK",
+    "name": "地平线机器人",
+    "news_query": "地平线机器人 Horizon Robotics"
+   },
+   {
+    "id": 4,
+    "symbol": "159516.SZ",
+    "name": "半导体材料设备ETF",
+    "news_query": "半导体材料设备 ETF"
+   },
+   {
+    "id": 5,
+    "symbol": "588200.SS",
+    "name": "科创板芯片ETF",
+    "news_query": "科创板芯片 ETF"
+   },
+   {
+    "id": 6,
+    "symbol": "NVDA",
+    "name": "英伟达 NVIDIA",
+    "news_query": "NVIDIA stock"
+   }
+  ],
+  "settings": {
+   "capital": 100000,
+   "risk_pct": 1
+  }
+ }
+}
