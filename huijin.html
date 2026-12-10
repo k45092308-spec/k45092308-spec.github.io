@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汇金核心监控表 · 刘总的研究站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="index.html">← 研究站总览</a>
+<h1>汇金核心监控表</h1>
+<p class="meta">数据日期：<b>2026-12-09（干净全口径）</b> · 状态：<span class="badge snap">快照版</span> · 口径：14 只宽基 ETF 份额变动 × 收盘价估算净申购额；金额单位亿元、份额单位亿份</p>
+</header>
+<main id="app"><p class="loading">数据加载中…</p></main>
+<footer>
+<p>数据来源：Muse 空间 hui-jin-he-xin-jian-kong-biao 监控表（2026-12-10 16:34 拉取）；持仓对照来源为新浪十大持有人与 2025 年年报 Wind 统计。份额变动是申赎净额代理指标，不是汇金买入明细；汇金持仓只在季报/年报披露。数据仅供研究参考，不构成投资建议。</p>
+</footer>
+</div>
+<script>
+function fmt(v, d){ if(v===null||v===undefined) return '—'; var s=(+v).toFixed(d===undefined?2:d); return s; }
+function cls(v){ if(v===null||v===undefined||v===0) return 'flat'; return v>0?'up':'down'; }
+function sign(v){ if(v===null||v===undefined) return '—'; return (v>0?'+':'')+fmt(v); }
+fetch('data/huijin.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){
+  var d=j.data, h=d.headline_clean, m=d.mixed_evening, el=document.getElementById('app');
+  var html='';
+  html+='<div class="card"><h2>总判断（干净口径 · 2026-12-09）</h2><div class="grid">'
+    +'<div class="kpi"><span class="label">状态</span><span class="value">'+h.status+'</span><span class="sub">连续净流入第 '+h.streak_days+' 天</span></div>'
+    +'<div class="kpi"><span class="label">当日估算净申购</span><span class="value up">+'+fmt(h.est_day)+' 亿</span><span class="sub">近 5 日 +'+fmt(h.est_d5)+' 亿 · 近 20 日 +'+fmt(h.est_d20)+' 亿</span></div>'
+    +'</div></div>';
+  html+='<div class="warn"><b>注意：晚间实时表为沪深日期混合，不是干净的 12-10 全口径。</b>沪市 10 只仍为 2026-12-09，深市 4 只（159922、159845、159915、159952）已显示 2026-12-10 收盘价、份额变动为 0（深市 12-10 份额未出）。混合汇总当日 <b>-13.68 亿</b>、近 5 日 +453.38 亿、近 20 日 +2713.53 亿、状态“进场放缓”、总规模 11610.74 亿——<b>绝不能把 -13.68 亿说成已确认的 12-10 全口径净流出</b>。干净的 12-10 读数须等 12-11 早 07:00 份额出齐后重算。</div>';
+  html+='<div class="card"><h2>晚间混合表汇总（2026-12-10 16:34 拉取）</h2><div class="grid">'
+    +'<div class="kpi"><span class="label">状态</span><span class="value">'+m.status+'</span><span class="sub">连续净流入第 '+m.streak_days+' 天（按混合口径）</span></div>'
+    +'<div class="kpi"><span class="label">当日估算净申购（混合）</span><span class="value down">'+fmt(m.est_day)+' 亿</span><span class="sub">近 5 日 +'+fmt(m.est_d5)+' 亿 · 近 20 日 +'+fmt(m.est_d20)+' 亿 · 总规模 '+fmt(m.total_scale)+' 亿（'+sign(m.total_scale_day_change)+'）</span></div>'
+    +'</div><p class="note">下表 14 只即为该混合表逐行：沪市行数据日期 2026-12-09，深市 4 只数据日期 2026-12-10 且份额变动为 0。</p></div>';
+  html+='<div class="card"><h2>14 只宽基 ETF（混合表逐行）</h2><div class="tablewrap"><table><thead><tr><th>专区</th><th>名称</th><th>代码</th><th>数据日期</th><th class="num">收盘价</th><th class="num">最新份额（亿份）</th><th class="num">份额变动</th><th class="num">当日估算净额（亿）</th><th class="num">近5日（亿）</th><th class="num">近20日（亿）</th><th class="num">规模（亿）</th><th>信号</th></tr></thead><tbody>';
+  d.rows.forEach(function(r){
+    html+='<tr><td>'+r.zone+'</td><td>'+r.name+'</td><td>'+r.code+'</td><td>'+r.date+'</td>'
+      +'<td class="num">'+fmt(r.close,3)+'</td><td class="num">'+fmt(r.share_latest)+'</td>'
+      +'<td class="num '+cls(r.share_day_change)+'">'+sign(r.share_day_change)+'</td>'
+      +'<td class="num '+cls(r.est_day)+'">'+sign(r.est_day)+'</td>'
+      +'<td class="num '+cls(r.est_d5)+'">'+sign(r.est_d5)+'</td>'
+      +'<td class="num '+cls(r.est_d20)+'">'+sign(r.est_d20)+'</td>'
+      +'<td class="num">'+fmt(r.scale_latest)+'</td><td>'+r.signal+'</td></tr>';
+  });
+  html+='</tbody></table></div><p class="note">红涨绿跌：份额变动、估算净额为正显示红色、为负显示绿色。信号栏为空间原值（进场 / 中性 / 出场）。</p></div>';
+  html+='<div class="card"><h2>专区小计</h2><div class="tablewrap"><table><thead><tr><th>专区</th><th class="num">最新份额（亿份）</th><th class="num">份额变动</th><th class="num">规模（亿）</th><th class="num">规模占比</th><th class="num">规模变动（亿）</th><th class="num">近20日估算净额（亿）</th></tr></thead><tbody>';
+  d.zones.forEach(function(z){
+    html+='<tr><td>'+z.zone+'</td><td class="num">'+fmt(z.share_latest)+'</td><td class="num '+cls(z.share_day_change)+'">'+sign(z.share_day_change)+'</td><td class="num">'+fmt(z.scale_latest)+'</td><td class="num">'+fmt(z.scale_pct)+'%</td><td class="num '+cls(z.scale_day_change)+'">'+sign(z.scale_day_change)+'</td><td class="num '+cls(z.est_d20)+'">'+sign(z.est_d20)+'</td></tr>';
+  });
+  html+='</tbody></table></div></div>';
+  var pts=d.trend.points;
+  html+='<div class="card"><h2>近 60 日趋势：合计每日估算净额（亿元）</h2><canvas class="chart" id="trendChart" width="900" height="220"></canvas><p class="note">2026-09-09 至 2026-12-09，共 '+pts.length+' 个交易日，每日 14 只全覆盖。最近一日 2026-12-09：<b class="up">+39.45 亿</b>。正值为净流入（红）、负值为净流出（绿）。</p></div>';
+  html+='<div class="card"><h2>报告期国家队持仓对照（'+d.holdings.latest_period+' vs '+d.holdings.prev_period+'）</h2><div class="tablewrap"><table><thead><tr><th>名称</th><th>代码</th><th class="num">最新持仓（亿份）</th><th class="num">占比</th><th class="num">上期持仓（亿份）</th><th class="num">占比</th><th class="num">变动（亿份）</th><th>标签</th><th>来源</th></tr></thead><tbody>';
+  d.holdings.rows.forEach(function(r){
+    html+='<tr><td>'+r.name+'</td><td>'+r.code+'</td><td class="num">'+fmt(r.latest_shares_yi)+'</td><td class="num">'+(r.latest_pct===null?'—':fmt(r.latest_pct)+'%')+'</td><td class="num">'+fmt(r.prev_shares_yi)+'</td><td class="num">'+(r.prev_pct===null?'—':fmt(r.prev_pct)+'%')+'</td><td class="num '+cls(r.change_yi)+'">'+sign(r.change_yi)+'</td><td>'+(r.tag||'—')+'</td><td>'+r.source+'</td></tr>';
+  });
+  html+='</tbody></table></div><p class="note">'+d.holdings.baseline.note+'基准：'+d.holdings.baseline.asof+'，来源 '+d.holdings.baseline.source+'。国家队合计持有宽基 ETF 约 '+fmt(d.holdings.baseline.totalValueYi)+' 亿元；其中中央汇金投资 '+d.holdings.baseline.holders[0].etfCount+' 只、约 '+fmt(d.holdings.baseline.holders[0].valueYi)+' 亿元，中央汇金资管 '+d.holdings.baseline.holders[1].etfCount+' 只、约 '+fmt(d.holdings.baseline.holders[1].valueYi)+' 亿元。588000 科创50ETF华夏在前十大未见国家队，来源未覆盖。</p></div>';
+  html+='<p class="note">口径声明：本表估算净申购额 = 份额变动 × 收盘价，是申赎净额的代理指标，不是汇金买入明细；汇金持仓只在季报/年报披露。干净的 2026-12-10 全口径读数待 2026-12-11 早 07:00 份额出齐后重算。</p>';
+  el.innerHTML=html;
+  var cv=document.getElementById('trendChart');
+  if(cv){
+    var ctx=cv.getContext('2d'); var W=cv.width, H=cv.height, pad=8;
+    var max=Math.max.apply(null, pts.map(function(p){return Math.abs(p.value);}));
+    var bw=W/pts.length;
+    ctx.fillStyle='#e4e4dc'; ctx.fillRect(0, H/2, W, 1);
+    pts.forEach(function(p,i){
+      var hgt=Math.abs(p.value)/max*(H/2-pad);
+      ctx.fillStyle=p.value>=0?'#d43d2a':'#178a4c';
+      if(p.value>=0) ctx.fillRect(i*bw+1, H/2-hgt, bw-2, hgt);
+      else ctx.fillRect(i*bw+1, H/2, bw-2, hgt);
+    });
+  }
+}).catch(function(e){
+  document.getElementById('app').innerHTML='<p class="err">数据加载失败：'+e.message+'。请检查 data/huijin.json 是否存在。</p>';
+});
+</script>
+</body>
+</html>

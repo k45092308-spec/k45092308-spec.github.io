@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OKX 场外永续价 · 刘总的研究站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="index.html">← 研究站总览</a>
+<h1>OKX 场外永续价</h1>
+<p class="meta">数据时间：<b>2026-12-10 17:15（北京时间，现场拉取）</b> · 状态：<span class="badge snap">快照版</span> · 口径：OKX 公开行情接口（无需密钥），TradFi 股票/指数 USDT 永续合约；“参考价”为 OKX 指数参考价 idxPx，偏离 =（合约最新价 / 参考价 − 1）</p>
+</header>
+<main id="app"><p class="loading">数据加载中…</p></main>
+<footer>
+<p>数据来源：Muse 空间 okx-chang-wai-yong-xu-jia 缓存（最新快照 2026-12-10T09:15:53.696Z，2026-12-10 导出），OKX 公开接口。标记价字段实际用 OKX 指数参考价（TradFi 标记价接口返回 404，未编造标记价）。场外偏离开盘后通常很快被抹平，是情绪传导参考，不是开盘涨跌的保证。数据仅供研究参考，不构成投资建议。</p>
+</footer>
+</div>
+<script>
+function esc(s){ return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(v,d){ if(v===null||v===undefined) return '—'; return (+v).toFixed(d===undefined?2:d); }
+function cls(v){ if(v===null||v===undefined||v===0) return 'flat'; return v>0?'up':'down'; }
+function sign(v,d){ if(v===null||v===undefined) return '—'; return (v>0?'+':'')+fmt(v,d); }
+function usd(v){
+  if(v===null||v===undefined) return '—';
+  if(v>=1e8) return '$'+(v/1e8).toFixed(2)+'亿';
+  if(v>=1e4) return '$'+(v/1e4).toFixed(1)+'万';
+  return '$'+fmt(v,0);
+}
+function groupTable(title, sub, rows){
+  var h='<div class="card"><h2>'+title+'（'+rows.length+'）</h2><p class="note">'+sub+'</p><div class="tablewrap"><table><thead><tr><th>合约</th><th class="num">最新价</th><th class="num">参考价</th><th class="num">偏离</th><th class="num">24h涨跌</th><th class="num">成交额</th><th class="num">持仓量</th><th>解读要点</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    h+='<tr><td><b>'+esc(r.ticker)+'</b>'+(r.nameZh?' <span class="note">'+esc(r.nameZh)+'</span>':'')+'<br><span class="note">'+esc(r.instId)+'</span></td>'
+      +'<td class="num">'+fmt(r.last,4)+'</td><td class="num">'+fmt(r.idxPx,4)+'</td>'
+      +'<td class="num '+cls(r.premiumPct)+'">'+sign(r.premiumPct)+'%</td>'
+      +'<td class="num '+cls(r.changePct)+'">'+sign(r.changePct)+'%</td>'
+      +'<td class="num">'+usd(r.volUsd)+'</td><td class="num">'+usd(r.oiUsd)+'</td>'
+      +'<td style="white-space:normal;min-width:280px">'+esc(r.note)
+      +(r.impactText?'<br><span class="note">'+esc(r.impactText)+'</span>':'')+'</td></tr>';
+  });
+  return h+'</tbody></table></div></div>';
+}
+fetch('data/okx.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){
+  var d=j.data, rows=d.rows, el=document.getElementById('app'), html='';
+  var byGroup={index:[],hk:[],us:[],asia:[]};
+  rows.forEach(function(r){ (byGroup[r.group]||(byGroup[r.group]=[])).push(r); });
+  html+='<div class="warn"><b>注意：这是 2026-12-10 17:15（北京时间）现场拉取的快照。</b>快照时刻全部 247 个合约的正股均休市（marketOpen 全为 false），偏离反映的是场外情绪。标记价字段实际用 OKX 指数参考价（TradFi 标记价接口返回 404，未编造标记价）。</div>';
+  html+='<div class="card"><h2>总览</h2><div class="grid">'
+    +'<div class="kpi"><span class="label">合约数</span><span class="value">'+d.count+' 个</span><span class="sub">指数 '+d.groups.index+' · 港股 '+d.groups.hk+' · 美股 '+d.groups.us+' · 日韩 '+d.groups.asia+'（按成交额从高到低排）</span></div>'
+    +'<div class="kpi"><span class="label">快照时间</span><span class="value" style="font-size:18px">'+esc(d.fetchedAtBeijing.slice(0,16).replace('T',' '))+'</span><span class="sub">asOf '+esc(d.asOf)+' · 正股全部休市 · 24h 成交额最大：'+esc(rows[0].ticker)+' '+usd(rows[0].volUsd)+'</span></div>'
+    +'</div><p class="note">解读规则（空间原口径）：休市看相对现货参考价的溢价还是折价、开市看 24 小时涨跌，不明显就直说；每条先讲是什么，再给利好利空两份名单（按公开板块归属整理的同赛道个股加竞争对手），方向由该行真实信号定；反向产品反向解读。列表、置顶大卡、详情页均为“是什么 → 利好 → 利空 → 盘面”顺序，每条利好利空后提醒只是板块情绪传导、场外偏离开盘后通常很快被抹平、不是开盘涨跌的保证。未上市公司（OpenAI、Anthropic、希音、月之暗面、MiniMax、宇树、长鑫存储）没有正股、没有现货参考价锚，价格纯粹是市场对估值的押注。</p></div>';
+  html+=groupTable('指数', 'US100 纳斯达克100、US500 标普500、JP225 日经225、KR200 韩国KOSPI 200。', byGroup.index);
+  html+=groupTable('港股', '中际旭创、腾讯、美团、京东、快手、小米、泡泡玛特、百度、药明生物、智谱等港股正股的永续合约。', byGroup.hk);
+  html+=groupTable('美股', '英伟达、苹果、微软、SPY、QQQ 等美股个股与 ETF 的永续合约，共 216 个。', byGroup.us);
+  html+=groupTable('日韩', '三星、SK 海力士、索尼、软银等日韩正股的永续合约，共 16 个。', byGroup.asia);
+  html+='<div class="card"><h2>合约代码（供刷新脚本复用）</h2><p class="note">全部 '+d.meta.count+' 个 instId 已原样记录在 data/okx.json 的 meta.instIds 字段；刷新接口为 OKX 公开接口（'+esc(d.meta.base)+'），无需密钥，过滤条件 instCategory=3 且 state=live。端点：'+d.meta.endpoints.map(function(e){ return esc(e); }).join('；')+'。</p></div>';
+  el.innerHTML=html;
+}).catch(function(e){
+  document.getElementById('app').innerHTML='<p class="err">数据加载失败：'+esc(e.message)+'。请检查 data/okx.json 是否存在。</p>';
+});
+</script>
+</body>
+</html>

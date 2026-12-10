@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>恐慌贪婪指数 · 刘总的研究站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="index.html">← 研究站总览</a>
+<h1>恐慌贪婪指数（A股）</h1>
+<p class="meta">数据日期：<b>2026-12-09</b> · 状态：<span class="badge snap">快照版</span> · 口径：五分项滚动分位等权合成、总读数再分位；阈值 30 / 72</p>
+</header>
+<main id="app"><p class="loading">数据加载中…</p></main>
+<footer>
+<p>数据来源：Muse 空间 kong-huang-tan-lan-zhi-shu 本地缓存（daily_components）与同口径合成重算；按公开方法论口径用公开数据源重算，非原站（财富进化论·研究看板）数据，仅为信息整理，不构成投资建议。</p>
+</footer>
+</div>
+<script>
+function zone(t){
+  if(t===null||t===undefined) return '—';
+  if(t<30) return '恐惧区';
+  if(t>72) return '贪婪区';
+  return '中性';
+}
+function zoneClass(t){
+  if(t===null||t===undefined) return 'flat';
+  if(t<30) return 'down';
+  if(t>72) return 'up';
+  return 'flat';
+}
+function fmt(v,d){
+  if(v===null||v===undefined) return '—';
+  return Number(v).toFixed(d===undefined?2:d);
+}
+var COMP_NAMES={
+  qvix:'300ETF期权隐波 QVIX',
+  ic_discount:'IC股指期货年化贴水',
+  spread:'股债回报差',
+  margin:'融资买入占比',
+  newhigh:'创新高股票占比（52周）'
+};
+var COMP_READ={
+  qvix:'隐波高 = 避险需求高 = 恐惧',
+  ic_discount:'贴水深 = 对冲需求重 = 悲观',
+  spread:'数值高 = 股票遭低配 = 恐惧',
+  margin:'杠杆资金活跃 = 贪婪',
+  newhigh:'新高家数多 = 贪婪'
+};
+var curWin='3y', DATA=null;
+
+function renderDashboard(){
+  var w=DATA.data.windows, html='';
+  html+='<section class="card"><h2>当前总读数（2026-12-09，4 项合成）</h2><div class="grid">';
+  ['3y','5y','all'].forEach(function(k){
+    var x=w[k];
+    html+='<div class="kpi"><span class="label">'+x.label+'窗口 · 合成 '+x.n+' 项</span>'
+      +'<span class="value '+zoneClass(x.total)+'">'+fmt(x.total)+'</span>'
+      +'<span class="sub">'+zone(x.total)+' · 综合原始分 '+fmt(x.raw)+' · '
+      +(x.source==='space'?'空间显示值':'同口径重算')+'</span></div>';
+  });
+  html+='</div>'
+    +'<p class="note">阈值：低于 30 进入恐惧区，高于 72 进入贪婪区。近 3 年窗口 29.63 刚好落在恐惧区、贴近 30 一线。</p>'
+    +'<div class="warn"><b>口径提醒：</b>12-09 总读数 29.63 是<b>缺新高项的 4 项合成</b>，不是完整 5 项——新高项在空间拉取时缺失（后台补算中），未计入总读数。'
+    +'当日 16:40 缓存已补入新高值 0.3254%，按同一口径重算的完整 5 项总读数为 <b>22.09</b>（近3年）/ 23.70（近5年）/ 27.08（全部），见下方“完整 5 项重算”卡片，仅供参考、非空间显示值。</div>'
+    +'</section>';
+  return html;
+}
+
+function renderComplete(){
+  var c=DATA.data.complete_5item, html='<section class="card"><h2>完整 5 项重算（缓存 16:40 补入新高 0.3254% 后）</h2><div class="grid">';
+  ['3y','5y','all'].forEach(function(k){
+    var x=c[k];
+    html+='<div class="kpi"><span class="label">'+x.label+'窗口 · 合成 5 项</span>'
+      +'<span class="value '+zoneClass(x.total)+'">'+fmt(x.total)+'</span>'
+      +'<span class="sub">'+zone(x.total)+' · 综合原始分 '+fmt(x.raw)+' · 同口径重算</span></div>';
+  });
+  html+='</div><p class="note">新高项 12-09 值 0.3254%（当日约 17 只个股创 52 周新高），3 年 / 5 年 / 全部窗口得分均为 8.71。新高得分低是把完整 5 项总读数从 4 项的 29.63 拉低到 22.09 的主因。</p></section>';
+  return html;
+}
+
+function renderComponents(){
+  var w=DATA.data.windows[curWin];
+  var html='<section class="card"><h2>五分项（'+w.label+'窗口，2026-12-09）</h2>'
+    +'<p><span class="note">窗口切换：</span> '
+    +['3y','5y','all'].map(function(k){
+        return '<button data-win="'+k+'" class="winbtn" style="margin-right:6px;padding:4px 10px;border-radius:999px;border:1px solid '+(k===curWin?'#1a5fb4':'#e4e4dc')+';background:'+(k===curWin?'#1a5fb4':'#fff')+';color:'+(k===curWin?'#fff':'#1a1a1a')+';cursor:pointer">'+DATA.data.windows[k].label+'</button>';
+      }).join('')+'</p>'
+    +'<div class="tablewrap"><table><thead><tr><th>成分</th><th class="num">当前值</th><th class="num">情绪得分</th><th>读法</th></tr></thead><tbody>';
+  w.components.forEach(function(c){
+    html+='<tr><td>'+c.name+'</td><td class="num">'
+      +(c.value===null?'—':(c.key==='spread'?'+':'')+fmt(c.value, c.key==='ic_discount'?4:2)+c.unit)
+      +'</td><td class="num">'+(c.score===null?'—':fmt(c.score,1))+'</td><td>'+COMP_READ[c.key]+'</td></tr>';
+  });
+  html+='</tbody></table></div>'
+    +'<p class="note">得分 0–100，100 = 最贪婪。恐惧方向（QVIX、IC 贴水、股债差）得分 = 100 − 分位；贪婪方向（融资、新高）得分 = 分位。'
+    +'新高项显示 —：空间拉取时该值缺失；缓存 16:40 后补 0.3254%，得分 8.71，未计入上方 4 项总读数。</p></section>';
+  return html;
+}
+
+function renderChart(){
+  return '<section class="card"><h2>总读数历史曲线</h2>'
+    +'<p><span class="note">窗口切换：</span> '
+    +['3y','5y','all'].map(function(k){
+        return '<button data-chart="'+k+'" class="chartbtn" style="margin-right:6px;padding:4px 10px;border-radius:999px;border:1px solid '+(k===curWin?'#1a5fb4':'#e4e4dc')+';background:'+(k===curWin?'#1a5fb4':'#fff')+';color:'+(k===curWin?'#fff':'#1a1a1a')+';cursor:pointer">'+DATA.data.windows[k].label+'</button>';
+      }).join('')+'</p>'
+    +'<canvas id="chart" class="chart" height="220"></canvas>'
+    +'<p class="note">曲线为当前缓存下的完整合成历史（2016-09-22 起有效，末点 12-09 为完整 5 项值；12-04 一点为融资补齐后的重述值 15.32，初版 4 项为 5.34）。虚线为阈值 30（恐惧线）与 72（贪婪线）。2019-12 前分项不全：2016-04~2017-01 为 2 项、2017-01~2019-11 为 3 项、2019-12~2025-01 为 4 项、2025-01-16 起 5 项（新高历史所限）。</p></section>';
+}
+
+function renderMethod(){
+  return '<section class="card"><h2>方法论与口径说明</h2>'
+    +'<h3>合成方法</h3><ul class="tight"><li>各分项情绪得分 = 当日值在其滚动回看窗口历史中的分位（0–100），方向统一为 100 = 最贪婪；分位 = 窗口内严格小于当日值的个数 / 窗口内有效值个数 × 100，窗口内有效值 &lt; 60 则该分项当日缺失。</li>'
+    +'<li>总读数 = 各分项得分等权平均得综合原始分，再把综合原始分放进它自己同窗口的历史里算分位，得到 0–100 的总读数。</li>'
+    +'<li>窗口：近 3 年 / 近 5 年 / 全部，切换时分项得分、综合原始分、总读数全部重算。</li>'
+    +'<li>阈值（原站文字口径，固定）：低于 30 进入恐惧区，高于 72 进入贪婪区。</li>'
+    +'<li>分项缺失时总读数按当日可用分项等权合成，并注明当日合成项数。</li></ul>'
+    +'<h3>五项定义与来源</h3><ul class="tight">'
+    +'<li><b>QVIX（300ETF 期权隐波）</b>：2019-12-23 至 2026-11-18 用 optbbs QVIX，该源 2026-11-19 起停更；此后改用上交所官方逐合约 IV（近月 + 次近月平值认购/认沽 IV 平均，VIX 式方差插值至 30 天），切换日 2026-11-19，不做固定值修正；实测 12 个干净重叠日上交所口径平均低约 0.3 点。</li>'
+    +'<li><b>IC 股指期货年化贴水</b>：贴水率 = (1 − IC 主力连续收盘价 / 中证 500 收盘价) × 365 / 剩余天数，正数 = 贴水。IC 的结算价字段实际为收盘价（结算价免费源拿不到）；年化贴水在交割月内随剩余天数缩短而放大，属口径固有现象。</li>'
+    +'<li><b>股债回报差</b>：中证全债指数（H11001）近 20 个交易日回报 − 沪深 300 近 20 个交易日回报，百分点。</li>'
+    +'<li><b>融资买入占比</b>：(沪融资买入额 + 深融资买入额) / (上证指数成交额 + 深证成指成交额)，不含北交所；深市两融 T+1 发布，迟到后重算该日。</li>'
+    +'<li><b>创新高股票占比（52周）</b>：当日收盘创 52 周新高家数 / 当日有成交记录的股票总数；历史只能从 2025-01-16 起有效，2016-04 至 2023-12-31 无数据源、未编数。</li></ul>'
+    +'<h3>近期锚点</h3><ul class="tight">'
+    +'<li>2026-12-03：完整 5 项，近 3 年 38.08（中性）。</li>'
+    +'<li>2026-12-04：初版 4 项 5.34（融资缺失），融资补齐后完整 5 项 15.32。</li>'
+    +'<li>2026-12-07：完整 5 项，近 3 年 13.44。</li>'
+    +'<li>2026-12-08：完整 5 项，近 3 年 25.10。</li>'
+    +'<li>2026-12-09：空间显示 4 项 29.63（新高缺失）；缓存补入新高后重算完整 5 项 22.09。</li></ul>'
+    +'<p class="note">复刻对象为财富进化论·研究看板（research.charlespai.com）A 股恐贪仪表盘的口径，用公开数据源重算，<b>非原站数据</b>。原站截图读数 29 仅作口径参照，不可直接比较（截图日期未注明、股债差口径存疑）。</p></section>';
+}
+
+function drawChart(){
+  var cv=document.getElementById('chart');
+  if(!cv) return;
+  var pts=DATA.data.history[curWin];
+  var dpr=window.devicePixelRatio||1;
+  var W=cv.clientWidth, H=220;
+  cv.width=W*dpr; cv.height=H*dpr;
+  var ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,W,H);
+  var padL=34, padR=10, padT=12, padB=22;
+  var iw=W-padL-padR, ih=H-padT-padB;
+  function X(i){ return padL+iw*(pts.length<=1?0:i/(pts.length-1)); }
+  function Y(v){ return padT+ih*(1-v/100); }
+  ctx.font='11px sans-serif'; ctx.fillStyle='#667085'; ctx.strokeStyle='#e4e4dc'; ctx.lineWidth=1;
+  [0,30,72,100].forEach(function(v){
+    ctx.beginPath(); ctx.moveTo(padL,Y(v)); ctx.lineTo(W-padR,Y(v)); ctx.stroke();
+    ctx.fillText(String(v),6,Y(v)+4);
+  });
+  ctx.strokeStyle='#d43d2a'; ctx.setLineDash([5,4]);
+  ctx.beginPath(); ctx.moveTo(padL,Y(30)); ctx.lineTo(W-padR,Y(30)); ctx.stroke();
+  ctx.strokeStyle='#178a4c';
+  ctx.beginPath(); ctx.moveTo(padL,Y(72)); ctx.lineTo(W-padR,Y(72)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#d43d2a'; ctx.fillText('恐惧线 30',padL+6,Y(30)-4);
+  ctx.fillStyle='#178a4c'; ctx.fillText('贪婪线 72',padL+6,Y(72)-4);
+  var years={};
+  pts.forEach(function(p,i){ var y=p[0].slice(0,4); if(!(y in years)) years[y]=i; });
+  ctx.fillStyle='#667085';
+  Object.keys(years).forEach(function(y){
+    var x=X(years[y]);
+    ctx.fillText(y,x-8,H-6);
+  });
+  ctx.strokeStyle='#1a5fb4'; ctx.lineWidth=1.5; ctx.beginPath();
+  pts.forEach(function(p,i){ var x=X(i), y=Y(p[1]); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+  ctx.stroke();
+  var last=pts[pts.length-1];
+  ctx.fillStyle='#1a5fb4';
+  ctx.beginPath(); ctx.arc(X(pts.length-1),Y(last[1]),3,0,Math.PI*2); ctx.fill();
+  ctx.fillText(last[0]+' '+last[1].toFixed(2), Math.max(padL,X(pts.length-1)-110), Y(last[1])-8);
+}
+
+function render(){
+  var app=document.getElementById('app');
+  app.innerHTML=renderDashboard()+renderComplete()+renderComponents()+renderChart()+renderMethod();
+  drawChart();
+  app.querySelectorAll('.winbtn').forEach(function(b){
+    b.addEventListener('click',function(){ curWin=b.getAttribute('data-win'); render(); });
+  });
+  app.querySelectorAll('.chartbtn').forEach(function(b){
+    b.addEventListener('click',function(){ curWin=b.getAttribute('data-chart'); render(); });
+  });
+}
+
+fetch('data/fear.json')
+  .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .then(function(j){ DATA=j; render(); })
+  .catch(function(e){
+    document.getElementById('app').innerHTML='<p class="err">数据加载失败：'+e.message+'。请确认 data/fear.json 与本页同站部署。</p>';
+  });
+window.addEventListener('resize',function(){ if(DATA) drawChart(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>策略池总览 · 刘总的研究站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="index.html">← 研究站总览</a>
+<h1>策略池总览</h1>
+<p class="meta">数据日期：<b>2026-12-10（指数）／2026-11-30（轮动、梯队、涨跌分布、ETF）</b> · 状态：<span class="badge snap">快照版</span> · 口径：只迁总览层，不迁筛选功能；轮动与梯队来自本地日线库最新日 2026-11-30，非 12-10 数据</p>
+</header>
+<main id="app"><p class="loading">数据加载中…</p></main>
+<footer>数据来源：Muse 策略池空间（ce-lue-chi）；6 指数收盘价来自公开行情接口；轮动、梯队、涨跌分布、ETF 与外部市场为本地日线库 2026-11-30。策略筛选仍在 Muse 原策略池空间；胜率均为作者自称、未独立验证；不构成投资建议。</footer>
+</div>
+<script>
+function pct(v, d) {
+  if (v === null || v === undefined) return '—';
+  var s = Number(v).toFixed(d === undefined ? 2 : d);
+  return (Number(v) > 0 ? '+' : '') + s + '%';
+}
+function cls(v) { return v > 0 ? 'up' : (v < 0 ? 'down' : 'flat'); }
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+fetch('data/pool.json').then(function (r) {
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}).then(function (j) {
+  var d = j.data, h = '';
+  var idxDate = d.indices_asof || '2026-12-10';
+  h += '<div class="warn">数据日期分两档：6 大指数为 <b>' + idxDate + ' 收盘</b>（公开行情接口）；赛道轮动、连板梯队、涨跌分布、趋势强弱、9 只宽基 ETF 与外部市场均为本地日线库最新日 <b>2026-11-30</b>（本地库自 11-30 后未刷新）。本页只做总览，策略筛选仍在 Muse 原策略池空间。</div>';
+
+  h += '<section class="card"><h2>六大指数 · ' + idxDate + ' 收盘</h2><div class="grid">';
+  (d.indices || d.indices_1210).forEach(function (ix) {
+    h += '<div class="kpi"><span class="label">' + esc(ix.name) + '</span>'
+      + '<span class="value">' + Number(ix.close).toLocaleString('zh-CN', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</span>'
+      + '<span class="sub ' + cls(ix.pctChg) + '">' + pct(ix.pctChg) + ' · 今开 ' + ix.open + ' · 最高 ' + ix.high + ' · 最低 ' + ix.low + '</span></div>';
+  });
+  h += '</div><p class="note">11-30（本地库）收盘对照：沪指 3674.49（+1.89%）、深成 11153.74（+3.14%）、创业板 2542.18（+4.02%）、沪深 300 4114.32（+1.26%）、中证 500 6572.73（+4.10%）、科创 50 1422.00（+5.63%）。</p></section>';
+
+  h += '<section class="card"><h2>总览要点</h2><ul class="tight">';
+  d.highlights.forEach(function (t) { h += '<li>' + esc(t) + '</li>'; });
+  h += '</ul></section>';
+
+  h += '<section class="card"><h2>涨跌分布与趋势强弱 · 2026-11-30</h2>'
+    + '<p>上涨 <b class="up">' + d.upDown_1130.up + '</b> 只 · 下跌 <b class="down">' + d.upDown_1130.down + '</b> 只 · 平盘 ' + d.upDown_1130.flat + ' 只。'
+    + ' 站上 MA5：' + d.trend_1130.aboveMa5 + '/' + d.trend_1130.aboveMa5Base
+    + '；站上 MA20：' + d.trend_1130.aboveMa20 + '/' + d.trend_1130.aboveMa20Base
+    + '；站上 MA60：' + d.trend_1130.aboveMa60 + '/' + d.trend_1130.aboveMa60Base
+    + '；60 日新高 ' + d.trend_1130.newHigh60 + ' 只、新低 ' + d.trend_1130.newLow60 + ' 只。</p>'
+    + '<div class="tablewrap"><table><tr><th>区间</th><th class="num">家数</th></tr>';
+  d.distribution_1130.forEach(function (r) {
+    h += '<tr><td>' + esc(r.label) + '</td><td class="num">' + r.count + '</td></tr>';
+  });
+  h += '</table></div></section>';
+
+  h += '<section class="card"><h2>策略目录 · 共 ' + d.catalogCounts.total + ' 个（内置 ' + d.catalogCounts.builtin + ' + 大策选股 ' + d.catalogCounts.dace + '，自定义 ' + d.catalogCounts.custom + '）</h2>'
+    + '<p class="note">胜率与均收益均为作者自称、未独立验证，不得当作已验证结论。其中“放量破局点”被用户改过参数，原空间目录里不展示其自称胜率（下表仍列出原作者数值并标注“已改参数”）。大策 5 条只做筛查，不含大策的评分与买卖点。</p>'
+    + '<div class="tablewrap"><table><tr><th>策略</th><th>分类</th><th>说明</th><th class="num">作者自称胜率</th><th class="num">作者自称均收益</th></tr>';
+  d.catalog.forEach(function (s) {
+    h += '<tr><td>' + esc(s.name) + (s.modified ? ' <span class="badge">已改参数</span>' : '') + '</td>'
+      + '<td>' + esc(s.category || '—') + '</td>'
+      + '<td style="white-space:normal;min-width:260px">' + esc(s.description) + '</td>'
+      + '<td class="num">' + (s.winRateClaim === null ? '—' : s.winRateClaim.toFixed(1) + '%') + '</td>'
+      + '<td class="num">' + (s.avgReturnClaim === null ? '—' : '+' + s.avgReturnClaim.toFixed(1) + '%') + '</td></tr>';
+  });
+  h += '</table></div></section>';
+
+  var rot = d.rotation;
+  h += '<section class="card"><h2>赛道轮动摘要 · 2026-11-30（271 日区间分位）</h2>'
+    + '<p>共 ' + rot.total + ' 个板块（概念 ' + 561 + ' + 行业 78）：高位（分位 ≥80）<b>' + rot.counts.high_ge80 + '</b> 个 · 中位（20–80）' + rot.counts.mid_20_80 + ' 个 · 低位（&lt;20）<b>' + rot.counts.low_lt20 + '</b> 个。分位 = 板块等权指数在自身近 271 个交易日区间里的位置（100 为区间最高）。全量 639 个板块见 data/pool.json，本页只列前 / 后 20。</p>'
+    + '<h3>分位最高 20</h3><div class="tablewrap"><table><tr><th>板块</th><th>类型</th><th class="num">分位</th><th class="num">距高</th><th class="num">20 日涨幅</th><th class="num">60 日涨幅</th></tr>';
+  rot.top20.forEach(function (r) {
+    h += '<tr><td>' + esc(r.name) + '</td><td>' + (r.kind === 'concept' ? '概念' : '行业') + '</td><td class="num">' + r.position.toFixed(1) + '</td><td class="num">' + r.distHigh.toFixed(1) + '%</td><td class="num ' + cls(r.chg20) + '">' + pct(r.chg20) + '</td><td class="num ' + cls(r.chg60) + '">' + pct(r.chg60) + '</td></tr>';
+  });
+  h += '</table></div><h3>分位最低 20</h3><div class="tablewrap"><table><tr><th>板块</th><th>类型</th><th class="num">分位</th><th class="num">距低</th><th class="num">20 日涨幅</th><th class="num">60 日涨幅</th></tr>';
+  rot.bottom20.forEach(function (r) {
+    h += '<tr><td>' + esc(r.name) + '</td><td>' + (r.kind === 'concept' ? '概念' : '行业') + '</td><td class="num">' + r.position.toFixed(1) + '</td><td class="num">' + r.distLow.toFixed(1) + '%</td><td class="num ' + cls(r.chg20) + '">' + pct(r.chg20) + '</td><td class="num ' + cls(r.chg60) + '">' + pct(r.chg60) + '</td></tr>';
+  });
+  h += '</table></div></section>';
+
+  var ld = d.ladder;
+  h += '<section class="card"><h2>连板梯队 · 2026-11-30</h2>'
+    + '<p>涨停 <b class="up">' + ld.limitUpTotal + '</b> 只 · 跌停 ' + ld.limitDownTotal + ' 只 · 炸板 ' + ld.zhabanTotal + ' 只 · 断板 ' + ld.duanbanTotal + ' 只 · 封板率 ' + (ld.sealRate * 100).toFixed(1) + '%。</p>'
+    + '<div class="tablewrap"><table><tr><th>板数</th><th class="num">家数</th><th>代表股</th></tr>';
+  ld.tiers.forEach(function (t) {
+    h += '<tr><td>' + t.streak + ' 板</td><td class="num">' + t.count + '</td><td>' + t.stocks.map(function (s) { return esc(s.name) + ' ' + s.code; }).join('、') + (t.count > t.stocks.length ? ' 等' : '') + '</td></tr>';
+  });
+  h += '</table></div>'
+    + '<p class="note">ST 梯队：5 板 1 只（*ST瑞茂），2 板 2 只，首板 4 只；ST 炸板 1 只、断板 6 只。</p>'
+    + '<h3>炸板前 10</h3><p>' + ld.zhabanTop.map(function (s) { return esc(s.name) + ' ' + s.code + '（' + pct(s.pctChg) + '）'; }).join('、') + '</p>'
+    + '<h3>断板前 10</h3><p>' + ld.duanbanTop.map(function (s) { return esc(s.name) + ' ' + s.code + '（' + pct(s.pctChg) + '）'; }).join('、') + '</p></section>';
+
+  h += '<section class="card"><h2>9 只宽基 ETF · 2026-11-30</h2><div class="tablewrap"><table><tr><th>代码</th><th>名称</th><th class="num">收盘</th><th class="num">涨跌幅</th><th class="num">成交额（元）</th></tr>';
+  d.etfs_1130.forEach(function (e) {
+    h += '<tr><td>' + e.code + '</td><td>' + esc(e.name) + '</td><td class="num">' + e.close + '</td><td class="num ' + cls(e.pctChg) + '">' + pct(e.pctChg) + '</td><td class="num">' + Math.round(e.amount).toLocaleString('zh-CN') + '</td></tr>';
+  });
+  h += '</table></div></section>';
+
+  h += '<section class="card"><h2>外部市场 · 2026-11-30</h2><div class="tablewrap"><table><tr><th>品种</th><th class="num">收盘</th><th class="num">涨跌幅</th></tr>';
+  d.external_1130.forEach(function (e) {
+    h += '<tr><td>' + esc(e.label) + '</td><td class="num">' + e.close + '</td><td class="num ' + cls(e.pctChg) + '">' + pct(e.pctChg) + '</td></tr>';
+  });
+  h += '</table></div><p class="note">外部市场来自 market-extra 缓存（2026-11-30 生成），非实时。</p></section>';
+
+  document.getElementById('app').innerHTML = h;
+}).catch(function (err) {
+  document.getElementById('app').innerHTML = '<p class="err">数据加载失败：' + esc(err.message) + '。请检查 data/pool.json 是否存在。</p>';
+});
+</script>
+</body>
+</html>

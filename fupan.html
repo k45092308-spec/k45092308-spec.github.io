@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股复盘 · 刘总的研究站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="index.html">← 研究站总览</a>
+<h1>A股复盘</h1>
+<p class="meta">数据日期：<b>2026-12-10（当日收盘）</b> · 状态：<span class="badge snap">快照版</span> · 口径：东方财富真实行情确定性计算（指数K线、两市成交额、全市场广度、涨停池、行业板块、两融与ETF份额）；合成结论为空间内模型按给定数据生成</p>
+</header>
+<main id="app"><p class="loading">数据加载中…</p></main>
+<footer>
+<p>数据来源：Muse 空间 agu-fu-pan 缓存（最新报告 2026-12-10，2026-12-10 导出）；指数与行情数据来自东方财富，ETF份额来自每日经济新闻/Wind口径（T+1披露）。数据仅供研究参考，不构成投资建议。</p>
+</footer>
+</div>
+<script>
+function esc(s){ return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(v,d){ if(v===null||v===undefined) return '—'; return (+v).toFixed(d===undefined?2:d); }
+function cls(v){ if(v===null||v===undefined||v===0) return 'flat'; return v>0?'up':'down'; }
+function sign(v,d){ if(v===null||v===undefined) return '—'; return (v>0?'+':'')+fmt(v,d); }
+function indList(list){
+  return '<ul class="tight">'+list.map(function(x){
+    return '<li><b>'+esc(x.name)+'</b>：'+esc(x.logic)+'<br><span class="note">风险：'+esc(x.risk)+'</span></li>';
+  }).join('')+'</ul>';
+}
+fetch('data/fupan.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){
+  var p=j.data.report, s=p.synthesis, el=document.getElementById('app'), html='';
+  html+='<div class="warn"><b>注意：这是 2026-12-10 的复盘（当日收盘）。</b>缓存中共有 7 份报告（11-13、11-17、11-18、11-19、11-20、11-27、12-10）。本期合成结论为空、广度扫描失败（涨跌家数暂缺，显示为 0）、ETF 成交额榜暂缺、行业强弱为空，见下方“本版未提供”。</div>';
+  if(s){
+    html+='<div class="card"><h2>结论（'+esc(p.tradeDate)+'）</h2><p>'+esc(s.conclusion)+'</p>'
+      +'<h3>指数与个股是否背离</h3><p>'+esc(s.divergenceNote)+'</p>'
+      +'<h3>风格</h3><p>'+esc(s.styleNote)+'</p>'
+      +'<h3>情绪</h3><p>'+esc(s.sentimentNote)+'</p>'
+      +'<h3>资金口径</h3><p>'+esc(s.fundsNote)+'</p></div>';
+  } else {
+    html+='<div class="card"><h2>结论</h2><p class="note">本份报告缓存中没有模型合成结论（synthesis 为空'+(p.synthesisError?('：'+esc(p.synthesisError)):'')+'），以下只展示确定性计算的指标。</p></div>';
+  }
+  html+='<div class="card"><h2>核心指数</h2><div class="tablewrap"><table><thead><tr><th>指数</th><th class="num">收盘</th><th class="num">当日</th><th class="num">近5日</th><th class="num">近20日</th><th class="num">成交额（亿）</th></tr></thead><tbody>';
+  p.indexes.forEach(function(i){
+    html+='<tr><td>'+esc(i.name)+'</td><td class="num">'+fmt(i.close)+'</td>'
+      +'<td class="num '+cls(i.pct)+'">'+sign(i.pct)+'%</td><td class="num '+cls(i.ret5)+'">'+sign(i.ret5)+'%</td>'
+      +'<td class="num '+cls(i.ret20)+'">'+sign(i.ret20)+'%</td><td class="num">'+fmt(i.amountYi)+'</td></tr>';
+  });
+  html+='</tbody></table></div></div>';
+  var t=p.turnover;
+  html+='<div class="card"><h2>成交额与涨跌分布</h2><div class="grid">'
+    +'<div class="kpi"><span class="label">两市成交额</span><span class="value">'+fmt(t.totalYi)+' 亿</span><span class="sub">较前一交易日 '+sign(t.chgPct)+'% · 5日均量 '+fmt(t.ma5Yi)+' 亿 · 20日均量 '+fmt(t.ma20Yi)+' 亿</span></div>'
+    +(p.breadth.total ? '<div class="kpi"><span class="label">上涨 / 下跌（共 '+p.breadth.total+' 只）</span><span class="value"><span class="up">'+p.breadth.up+'</span> / <span class="down">'+p.breadth.down+'</span></span><span class="sub">平盘 '+p.breadth.flat+' 只 · 涨超5% '+p.breadth.bigUp+' 只 · 跌超5% '+p.breadth.bigDown+' 只 · 涨超7% '+p.breadth.up7+' 只 · 跌超7% '+p.breadth.down7+' 只</span></div>' : '<div class="kpi"><span class="label">上涨 / 下跌</span><span class="value">暂缺</span><span class="sub">本日全市场广度扫描失败，涨跌家数暂缺（不是 0 只）</span></div>')
+    +'</div></div>';
+  var se=p.sentiment;
+  html+='<div class="card"><h2>情绪与连板梯队</h2><div class="grid">'
+    +'<div class="kpi"><span class="label">规则判定阶段</span><span class="value">'+esc(se.stage)+'</span><span class="sub">涨停 '+se.zt+' 只 · 跌停 '+se.dt+' 只 · 炸板 '+se.zb+' 只 · 炸板率 '+fmt(se.zbRate)+'%</span></div>'
+    +'<div class="kpi"><span class="label">最高连板</span><span class="value">'+se.maxBoard+' 板</span><span class="sub">晋级率 '+fmt(se.promoRate)+'% · 昨日涨停今日溢价 '+sign(se.yPremium)+'% · 高位股溢价 '+sign(se.highBoardPremium)+'%</span></div>'
+    +'</div><h3>连板梯队</h3><p>'+se.ladder.map(function(x){ return x.boards+'板 '+x.count+' 只'; }).join(' · ')+'</p>'
+    +'<h3>涨停龙头（前8）</h3><p>'+se.ztTop.map(function(x){ return esc(x.name)+'（'+x.boards+'板，'+esc(x.industry)+'）'; }).join('；')+'</p></div>';
+  html+='<div class="card"><h2>风格对比</h2><div class="tablewrap"><table><thead><tr><th>对比</th><th class="num">A当日</th><th class="num">A近5日</th><th class="num">A近20日</th><th class="num">B当日</th><th class="num">B近5日</th><th class="num">B近20日</th></tr></thead><tbody>';
+  p.style.pairs.forEach(function(x){
+    html+='<tr><td>'+esc(x.pair)+'<br><span class="note">'+esc(x.aName)+' / '+esc(x.bName)+'</span></td>'
+      +'<td class="num '+cls(x.a1)+'">'+sign(x.a1)+'%</td><td class="num '+cls(x.a5)+'">'+sign(x.a5)+'%</td><td class="num '+cls(x.a20)+'">'+sign(x.a20)+'%</td>'
+      +'<td class="num '+cls(x.b1)+'">'+sign(x.b1)+'%</td><td class="num '+cls(x.b5)+'">'+sign(x.b5)+'%</td><td class="num '+cls(x.b20)+'">'+sign(x.b20)+'%</td></tr>';
+  });
+  html+='</tbody></table></div><p class="note">行业风格组当日均涨（板块数）：'+p.style.groups.map(function(g){ return esc(g.group)+' '+sign(g.pct)+'%（'+g.boards+'个板块）'; }).join(' · ')+'。组内涨跌为成员板块当日涨跌的简单平均，只作方向参考，板块间层级嵌套、成交额不可加总。</p></div>';
+  function indTable(title, rows){
+    var h='<div class="card"><h2>'+title+'</h2><div class="tablewrap"><table><thead><tr><th>行业</th><th class="num">当日</th><th class="num">近5日</th><th class="num">近20日</th><th class="num">成交额（亿）</th><th class="num">上涨/下跌</th><th>龙头</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      h+='<tr><td>'+esc(r.name)+'</td><td class="num '+cls(r.pct)+'">'+sign(r.pct)+'%</td>'
+        +'<td class="num '+cls(r.ret5)+'">'+sign(r.ret5)+'%</td><td class="num '+cls(r.ret20)+'">'+sign(r.ret20)+'%</td>'
+        +'<td class="num">'+fmt(r.amountYi)+'</td><td class="num">'+r.up+' / '+r.down+'</td><td>'+esc(r.leader)+'</td></tr>';
+    });
+    return h+'</tbody></table></div></div>';
+  }
+  html+=indTable('行业涨幅前列', p.industries.strong);
+  html+=indTable('行业跌幅前列', p.industries.weak);
+  html+=indTable('行业成交额前列', p.industries.active);
+  if(s){
+    html+='<div class="card"><h2>行业三分类（模型合成，仅用给定数据）</h2><h3>重点研究</h3>'+indList(s.focusIndustries)
+      +'<h3>观察</h3>'+indList(s.watchIndustries)
+      +'<h3>暂时回避</h3>'+indList(s.avoidIndustries)+'</div>';
+    html+='<div class="card"><h2>待验证的投资假设</h2><ul class="tight">'+s.hypotheses.map(function(x){
+      return '<li><b>'+esc(x.hypothesis)+'</b><br>证据：'+esc(x.evidence)+'<br><span class="note">证伪：'+esc(x.falsifier)+'</span></li>';
+    }).join('')+'</ul></div>';
+    html+='<div class="card"><h2>下一交易日观察清单</h2><ul class="tight">'+s.tomorrow.map(function(x){
+      return '<li><b>'+esc(x.item)+'</b><br>支持：'+esc(x.support)+'<br><span class="note">否定：'+esc(x.deny)+'</span></li>';
+    }).join('')+'</ul></div>';
+  }
+  var m=p.funds.margin, es=p.funds.etfShares;
+  html+='<div class="card"><h2>资金</h2>';
+  if(m){ html+='<h3>两融（数据日期 '+esc(m.date)+'，盘后披露）</h3><p>余额 '+fmt(m.balanceYi)+' 亿元（较前 '+sign(m.balanceChgYi)+' 亿） · 融资交易额 '+fmt(m.buyYi)+' 亿元 · 净融资额 '+sign(m.netBuyYi)+' 亿元</p>'; }
+  else { html+='<p class="note">两融数据本次拉取失败，暂缺。</p>'; }
+  if(es){
+    html+='<h3>ETF份额（每日经济新闻/Wind口径，数据日期 '+esc(es.dataDate)+'，T+1披露）</h3><p>全市场总份额 '+fmt(es.totalSharesYi)+' 亿份（较 '+esc(es.prevDataDate)+' 变化 '+sign(es.sharesChgYi)+' 亿份） · 总规模 '+fmt(es.totalScaleYi)+' 亿元</p>'
+      +'<p>净流入前三：'+es.inflowTop.map(function(e){ return esc(e.name)+' 份额'+sign(e.shareChgYi)+'亿份 / '+fmt(e.flowYi)+'亿元'; }).join('；')+'</p>'
+      +'<p>净流出前三：'+es.outflowTop.map(function(e){ return esc(e.name)+' 份额'+sign(e.shareChgYi)+'亿份 / '+fmt(e.flowYi)+'亿元'; }).join('；')+'</p>'
+      +'<p class="note">以上均为份额申赎口径，不是实时资金净流入。原文：<a href="'+esc(es.sourceUrl)+'">每日经济新闻 ETF规模速报</a></p>';
+  } else { html+='<p class="note">ETF份额变化本次未拉到或解析失败，暂缺；下面 ETF 榜展示的是成交额，成交额不等于份额申赎。</p>'; }
+  html+='<h3>ETF成交额前十（成交额，不得说成资金净流入）</h3><div class="tablewrap"><table><thead><tr><th>名称</th><th>代码</th><th class="num">当日</th><th class="num">成交额（亿）</th></tr></thead><tbody>';
+  p.funds.etfTop.forEach(function(e){
+    html+='<tr><td>'+esc(e.name)+'</td><td>'+esc(e.code)+'</td><td class="num '+cls(e.pct)+'">'+sign(e.pct)+'%</td><td class="num">'+fmt(e.amountYi)+'</td></tr>';
+  });
+  html+='</tbody></table></div>';
+  html+='<h3>行业成交额前十</h3><div class="tablewrap"><table><thead><tr><th>行业</th><th class="num">成交额（亿）</th><th class="num">占比</th><th class="num">当日</th></tr></thead><tbody>';
+  p.funds.industryTurnover.forEach(function(e){
+    html+='<tr><td>'+esc(e.name)+'</td><td class="num">'+fmt(e.amountYi)+'</td><td class="num">'+fmt(e.sharePct)+'%</td><td class="num '+cls(e.pct)+'">'+sign(e.pct)+'%</td></tr>';
+  });
+  html+='</tbody></table></div></div>';
+  html+='<div class="card"><h2>本版未提供（空间原口径）</h2><ul class="tight">'+p.gaps.map(function(g){ return '<li>'+esc(g)+'</li>'; }).join('')+'</ul></div>';
+  html+='<div class="card"><h2>历史报告</h2><p>'+j.data.history.map(function(h){ return esc(h.tradeDate); }).join(' · ')+'</p><p class="note">缓存中共有以上 7 个交易日的报告；点击日期无法切换（本站为快照页，只展示最新一份全文）。报告生成时间（北京时间）：'+j.data.history.map(function(h){ return esc(h.tradeDate)+' '+esc(h.generatedAt.slice(0,16).replace('T',' ')); }).join('；')+'。</p></div>';
+  el.innerHTML=html;
+}).catch(function(e){
+  document.getElementById('app').innerHTML='<p class="err">数据加载失败：'+esc(e.message)+'。请检查 data/fupan.json 是否存在。</p>';
+});
+</script>
+</body>
+</html>

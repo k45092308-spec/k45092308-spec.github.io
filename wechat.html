@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公众号每日解读 — 刘总的研究站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="back" href="index.html">← 研究站总览</a><h1>公众号每日解读</h1>
+<p class="meta">数据日期：<b>2026-12-09</b>（互动易）/ 文章最新 <b>2026-11-29</b> · 状态：<span class="badge snap">快照版</span> · 口径：15 个关注号；今日文章为 12-10 当日，互动易按空间口径回退到最近活动日</p></header>
+<main id="app"><p class="loading">数据加载中…</p></main>
+<footer>数据来源：Muse 空间“公众号每日解读”本地缓存（getOverview / listArticles / listIrmItems）；文章标题与链接来自微信公众号，解读为本站自己的文字；不构成投资建议。</footer>
+</div>
+<script>
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function dt(s){if(!s)return "—";return s.slice(0,10)+" "+s.slice(11,16);}
+function sentBadge(s){
+  if(!s)return "";
+  var m={"利好":"up","利空":"down","中性":"flat","混合":"flat"};
+  return ' <span class="'+(m[s]||"flat")+'">['+esc(s)+']</span>';
+}
+fetch("data/wechat.json").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(j){
+  var d=j.data, o=d.overview, app=document.getElementById("app"), h="";
+  h+='<div class="warn"><b>今日（2026-12-10）无新文章入库。</b>库中最新文章为 2026-11-29，共 16 篇，全部已解读；最后一次打开刷新为 12-09 20:19，最后一次按号发现新文章为 12-09 20:53，新收录 0 篇。<b>免费、免登录、按号自动发现新文章的通道目前不存在</b>，新文章只能贴链接补，这是必达路。</div>';
+  h+='<div class="card"><div class="grid">'
+    +'<div class="kpi"><span class="label">关注公众号</span><span class="value">15 个</span><span class="sub">文章累计 16 篇 · 已解读 '+o.total_interpreted+' 篇</span></div>'
+    +'<div class="kpi"><span class="label">今日新解读文章</span><span class="value">0 篇</span><span class="sub">待解读 '+o.pending_count+' 篇 · 失败 '+o.failed_count+' 篇</span></div>'
+    +'<div class="kpi"><span class="label">互动易（窗口 12-08 起）</span><span class="value">'+d.irm.today_total.toLocaleString("zh-CN")+' 条</span><span class="sub">已解读 '+d.irm.today_interpreted+' 条 · 待解读 '+d.irm.pending_count+' 条 · 未回复 '+d.irm.window_counts.unanswered+' 条</span></div>'
+    +'<div class="kpi"><span class="label">互动易最近活动日</span><span class="value">12月9日</span><span class="sub">空间口径：今日无更新时回退到最近活动日</span></div>'
+    +'</div></div>';
+  h+='<div class="card"><h2>15 个关注号</h2><div class="tablewrap"><table><tr><th>公众号</th><th class="num">文章</th><th class="num">已解读</th><th>最新文章</th><th>发布时间</th></tr>';
+  o.accounts.forEach(function(a){
+    h+='<tr><td>'+esc(a.name)+'</td><td class="num">'+a.article_count+'</td><td class="num">'+a.interpreted_count+'</td><td>'+esc(a.latest_title||"—")+'</td><td>'+dt(a.latest_published_at)+'</td></tr>';
+  });
+  h+='</table></div><p class="note">各号最新一次按号发现新文章均为 12-09 晚间，新收录均为 0 篇。</p></div>';
+  h+='<div class="card"><h2>最近文章（16 篇，2026-11-07 至 2026-11-29，全部已解读）</h2><p class="note">只放标题、链接与本站自己的解读文字，不放文章全文。</p>';
+  d.articles.forEach(function(a){
+    h+='<h3><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.title)+'</a>'+sentBadge(a.sentiment)+'</h3>'
+      +'<p class="note">'+esc(a.account_name)+' · '+dt(a.published_at)+' · '+(a.status==="interpreted"?"已解读":"未解读")+'</p>'
+      +(a.headline?'<p><b>要点：</b>'+esc(a.headline)+'</p>':"")
+      +(a.analysis?'<p>'+esc(a.analysis)+'</p>':"")
+      +((a.bullish_sectors&&a.bullish_sectors.length)||(a.bullish_stocks&&a.bullish_stocks.length)?'<p class="note">利好板块：'+esc((a.bullish_sectors||[]).join("、")||"—")+'；利好个股：'+esc((a.bullish_stocks||[]).join("、")||"—")+'</p>':"")
+      +((a.bearish_sectors&&a.bearish_sectors.length)||(a.bearish_stocks&&a.bearish_stocks.length)?'<p class="note">利空板块：'+esc((a.bearish_sectors||[]).join("、")||"—")+'；利空个股：'+esc((a.bearish_stocks||[]).join("、")||"—")+'</p>':"");
+  });
+  h+='</div>';
+  h+='<div class="card"><h2>今日互动易问答（回退到最近活动日 12月9日，窗口自 12-08 起）</h2>'
+    +'<p class="note">窗口内共 '+d.irm.today_total.toLocaleString("zh-CN")+' 条：已解读 '+d.irm.today_interpreted+' 条、待解读 '+d.irm.pending_count+' 条、未回复 '+d.irm.window_counts.unanswered+' 条、失败 '+d.irm.window_counts.failed+' 条。以下先列全部 26 条已解读问答，再列最新 20 条未解读提问。</p>';
+  d.irm.items_interpreted.forEach(function(it){
+    h+='<h3>'+esc(it.company_name)+'（'+esc(it.code)+'）'+sentBadge(it.sentiment)+'</h3>'
+      +'<p class="note">'+dt(it.asked_at)+' 提问 · '+(it.industry||"")+'</p>'
+      +'<p><b>问：</b>'+esc(it.question)+'</p>'
+      +(it.answer?'<p><b>答：</b>'+esc(it.answer)+'</p>':"")
+      +(it.headline?'<p><b>要点：</b>'+esc(it.headline)+'</p>':"")
+      +(it.analysis?'<p>'+esc(it.analysis)+'</p>':"");
+  });
+  h+='<h3>最新未解读提问（20 条）</h3><ul class="tight">';
+  d.irm.items_recent_uninterpreted.forEach(function(it){
+    h+='<li>'+dt(it.asked_at)+' '+esc(it.company_name)+'（'+esc(it.code)+'）['+(it.status==="pending"?"待解读":"未回复")+']：'+esc(it.question)+'</li>';
+  });
+  h+='</ul></div>';
+  h+='<p class="note">数据说明：'+esc(j.note)+'</p>';
+  app.innerHTML=h;
+}).catch(function(e){document.getElementById("app").innerHTML='<p class="err">数据加载失败：'+esc(e.message)+'。请检查 data/wechat.json 是否存在。</p>';});
+</script>
+</body>
+</html>

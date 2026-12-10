@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF抄底信号 · 刘总的研究站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="index.html">← 研究站总览</a>
+<h1>ETF抄底信号</h1>
+<p class="meta">数据日期：<b>2026-12-10（当日收盘）</b> · 状态：<span class="badge snap">快照版</span> · 口径：东财日K确定性计算（均线/RSI/MACD/20日低点/广度/VIX），8 分规则评分定等级；新闻为空间内模型对网络搜索结果的提炼</p>
+</header>
+<main id="app"><p class="loading">数据加载中…</p></main>
+<footer>
+<p>数据来源：Muse 空间 159516chao-di-xin-hao 缓存（最新报告 2026-12-10，2026-12-10 导出）；行情来自东方财富，VIX 来自 Yahoo Finance。信号等级只是规则评分，不是买入指令。数据仅供研究参考，不构成投资建议。</p>
+</footer>
+</div>
+<script>
+function esc(s){ return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmt(v,d){ if(v===null||v===undefined) return '—'; return (+v).toFixed(d===undefined?2:d); }
+function cls(v){ if(v===null||v===undefined||v===0) return 'flat'; return v>0?'up':'down'; }
+function sign(v,d){ if(v===null||v===undefined) return '—'; return (v>0?'+':'')+fmt(v,d); }
+var LEVEL={'none':'无信号','watch':'观察','trial':'试探','confirmed':'确认'};
+var TREND={'downtrend':'下跌趋势','basing':'筑底','rebound':'反弹','reversal':'反转'};
+function drawChart(cv, chart){
+  if(!chart||!chart.length) return;
+  var ctx=cv.getContext('2d'), W=cv.width, H=cv.height, pad=8;
+  var vals=[];
+  chart.forEach(function(p){ vals.push(p.close); if(p.ma20!==null) vals.push(p.ma20); if(p.ma50!==null) vals.push(p.ma50); });
+  var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
+  if(mx-mn<1e-9){ mx=mn+1; }
+  function X(i){ return pad+i*(W-2*pad)/(chart.length-1); }
+  function Y(v){ return H-pad-(v-mn)*(H-2*pad)/(mx-mn); }
+  ctx.clearRect(0,0,W,H);
+  function line(key,color){
+    ctx.strokeStyle=color; ctx.lineWidth=1.5; ctx.beginPath();
+    var started=false;
+    chart.forEach(function(p,i){ if(p[key]===null) return; var x=X(i), y=Y(p[key]); if(!started){ ctx.moveTo(x,y); started=true; } else ctx.lineTo(x,y); });
+    ctx.stroke();
+  }
+  line('ma50','#9a6a00'); line('ma20','#1a5fb4');
+  ctx.strokeStyle='#d43d2a'; ctx.lineWidth=1.8; ctx.beginPath();
+  chart.forEach(function(p,i){ var x=X(i), y=Y(p.close); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+  ctx.stroke();
+  ctx.fillStyle='#667085'; ctx.font='11px sans-serif';
+  ctx.fillText(fmt(mx,3), 4, 12); ctx.fillText(fmt(mn,3), 4, H-4);
+  ctx.fillText(chart[0].date, 4, H-16);
+  var lastDate=chart[chart.length-1].date;
+  ctx.fillText(lastDate, W-4-ctx.measureText(lastDate).width, H-16);
+}
+fetch('data/etfsignal.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){
+  var el=document.getElementById('app'), html='';
+  html+='<div class="warn"><b>注意：这是 2026-12-10 的信号（当日收盘）。</b>三只标的最新等级：159516 观察（反弹，3/8 分）、588200 watch（reversal）、300308 watch（downtrend）。</div>';
+  j.data.targets.forEach(function(t){
+    var item=j.data.latest[t.code];
+    if(!item){ html+='<div class="card"><h2>'+esc(t.name)+'（'+esc(t.code)+'）</h2><p class="note">缓存中暂无该代码的报告。</p></div>'; return; }
+    var p=item.report, e=p.etf, sg=p.signal, z=p.zones;
+    html+='<div class="card"><h2>'+esc(e.name)+'（'+esc(e.code)+'）</h2>'
+      +'<div class="grid">'
+      +'<div class="kpi"><span class="label">信号等级（'+sg.score+' / '+sg.maxScore+' 分）</span><span class="value">'+esc(LEVEL[sg.level]||sg.level)+'</span><span class="sub">趋势：'+esc(TREND[sg.trend]||sg.trend)+' · 上期等级 '+(sg.prevLevel?esc(LEVEL[sg.prevLevel]||sg.prevLevel):'—')+(sg.changed?' · 等级变化':'')+'</span></div>'
+      +'<div class="kpi"><span class="label">收盘价（'+esc(p.tradeDate)+'）</span><span class="value '+cls(e.pct)+'">'+fmt(e.close,3)+'</span><span class="sub">当日 '+sign(e.pct)+'% · 开 '+fmt(e.open,3)+' · 高 '+fmt(e.high,3)+' · 低 '+fmt(e.low,3)+' · 量比20日 '+fmt(e.volRatio20)+' 倍</span></div>'
+      +'</div>'
+      +'<div class="tablewrap"><table><thead><tr><th>指标</th><th class="num">数值</th><th>指标</th><th class="num">数值</th></tr></thead><tbody>'
+      +'<tr><td>MA5 / MA20 / MA50 / MA200</td><td class="num">'+fmt(e.ma5,3)+' / '+fmt(e.ma20,3)+' / '+fmt(e.ma50,3)+' / '+fmt(e.ma200,3)+'</td><td>MA20 近5日斜率 / MA50斜率</td><td class="num">'+sign(e.ma20Slope5)+'% / '+sign(e.ma50Slope5)+'%</td></tr>'
+      +'<tr><td>RSI(14) / 近20日最低</td><td class="num">'+fmt(e.rsi14,1)+(e.rsiDivergence?' · 底背离':'')+'</td><td>MACD DIF / DEA / 柱（前值）</td><td class="num">'+fmt(e.macdDif,3)+' / '+fmt(e.macdDea,3)+' / '+fmt(e.macdHist,3)+'（'+fmt(e.macdHistPrev,3)+'）</td></tr>'
+      +'<tr><td>20日低 / 60日低 / 20日高</td><td class="num">'+fmt(e.low20,3)+' / '+fmt(e.low60,3)+' / '+fmt(e.high20,3)+'</td><td>距60日低 / 是否新低20日 / 距上次新低</td><td class="num">'+sign(e.distFromLow60Pct)+'% / '+(e.newLow20?'是':'否')+' / '+e.daysSinceLow+' 个交易日</td></tr>'
+      +'<tr><td>20日已实现波动率（年化）</td><td class="num">'+fmt(e.realizedVol20,1)+'%</td><td>成交额</td><td class="num">'+(e.amount!==null?fmt(e.amount/1e8)+' 亿元':'—')+'</td></tr>'
+      +'</tbody></table></div>'
+      +'<p>跟踪指数：<b>'+esc(p.benchmark.name)+'</b> 收 '+fmt(p.benchmark.close,2)+'（'+sign(p.benchmark.pct)+'%）'+(p.benchmark.newLow20?' · 仍创20日新低':' · 未创20日新低')+(p.benchmark.aboveMa20===null?'':' · '+(p.benchmark.aboveMa20?'站上':'跌破')+'MA20')
+      +'；'+p.indices.map(function(ix){ return esc(ix.name)+' '+fmt(ix.close,2)+'（'+sign(ix.pct)+'%）'; }).join('；')+'。'
+      +(p.breadth?('全市场上涨 '+p.breadth.up+' 家、下跌 '+p.breadth.down+' 家、平盘 '+p.breadth.flat+' 家。'):'全市场广度数据本日为空（空间原值）。')
+      +(p.vix?('VIX '+fmt(p.vix.value,2)+'（'+esc(p.vix.date)+'，近5日 '+sign(p.vix.chg5,2)+'）。'):'VIX 本日为空。')+'</p>'
+      +'<h3>关键位置</h3><p>支撑 '+fmt(z.supportLow,3)+'–'+fmt(z.supportHigh,3)+' · 阻力 '+(z.resistanceLow===null?'—':fmt(z.resistanceLow,3)+'–'+fmt(z.resistanceHigh,3))+' · 失效点 '+fmt(z.invalidation,3)+'：'+esc(z.invalidationText)+'</p>'
+      +'<h3>证据（逐项）</h3><ul class="tight">'+p.evidence.map(function(ev){
+        var tag=ev.stance==='support'?'<span class="up">利多</span>':(ev.stance==='oppose'?'<span class="down">利空</span>':'<span class="flat">中性</span>');
+        return '<li>'+tag+' '+esc(ev.text)+'</li>';
+      }).join('')+'</ul>'
+      +'<h3>风险计划</h3><ul class="tight">'+p.riskPlan.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'
+      +'<h3>情景</h3><ul class="tight">'+p.scenarios.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+    if(p.news && p.news.length){
+      html+='<h3>板块/事件风险（空间内模型提炼网络搜索，'+esc(p.tradeDate)+'）</h3><ul class="tight">'+p.news.map(function(n){
+        return '<li><b>'+esc(n.title)+'</b>（'+esc(n.source)+'）'+(n.url?' <a href="'+esc(n.url)+'">原文</a>':'')+'<br>'+esc(n.note)+'</li>';
+      }).join('')+'</ul>';
+    } else {
+      html+='<h3>板块/事件风险</h3><p class="note">本日新闻提炼为空（空间原值 newsOk=false）。</p>';
+    }
+    html+='<h3>近120日走势（红=收盘，蓝=MA20，黄=MA50）</h3><canvas class="chart" id="ch-'+esc(e.code)+'" width="900" height="220"></canvas>'
+      +'<p class="note">数据源：'+p.sources.map(function(s){ return '<a href="'+esc(s.url)+'">'+esc(s.label)+'</a>'; }).join(' · ')+'。报告生成时间（北京时间）：'+esc(item.generatedAt.slice(0,16).replace('T',' '))+'。</p></div>';
+  });
+  html+='<div class="card"><h2>近期历史（等级 / 趋势 / 收盘）</h2>';
+  j.data.targets.forEach(function(t){
+    var h=j.data.history[t.code]||[];
+    html+='<h3>'+esc(t.name)+'（'+esc(t.code)+'）</h3><div class="tablewrap"><table><thead><tr><th>交易日</th><th>等级</th><th>趋势</th><th class="num">收盘</th></tr></thead><tbody>';
+    h.forEach(function(x){
+      html+='<tr><td>'+esc(x.tradeDate)+'</td><td>'+esc(LEVEL[x.level]||x.level)+'</td><td>'+esc(TREND[x.trend]||x.trend)+'</td><td class="num">'+fmt(x.close,3)+'</td></tr>';
+    });
+    html+='</tbody></table></div>';
+  });
+  html+='</div>';
+  el.innerHTML=html;
+  j.data.targets.forEach(function(t){
+    var item=j.data.latest[t.code];
+    if(!item) return;
+    var cv=document.getElementById('ch-'+t.code);
+    if(cv) drawChart(cv, item.report.chart);
+  });
+}).catch(function(e){
+  document.getElementById('app').innerHTML='<p class="err">数据加载失败：'+esc(e.message)+'。请检查 data/etfsignal.json 是否存在。</p>';
+});
+</script>
+</body>
+</html>
