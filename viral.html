@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全网爆款雷达 · 刘总的研究站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="index.html">← 研究站总览</a>
+<h1>全网爆款雷达</h1>
+<p class="meta">数据日期：<b>2026-12-10</b> · 状态：<span class="badge snap">快照版</span> · 口径：多平台爆款帖流（中文 / 英文 / 日文分区），同热点聚合一条，英文、日文标题已译成中文；热榜每小时都在变，快照只代表拉取那一刻（2026-12-10 17:16）</p>
+</header>
+<div class="warn">本页数据为 2026-12-10 17:16 拉取，共 120 条爆款帖 + 同花顺热股榜 50 只（热股榜仍为 11-20 缓存）。微博、知乎本次请求超时，Reddit 返回 404，CoinDesk 返回 429；YouTube、Instagram、Threads、Facebook 无公开接口，原因见各栏。</div>
+<main id="app"><p class="loading">数据加载中…</p></main>
+<footer>数据来源：Muse 空间「全网爆款雷达」（quan-wang-bao-kuan-lei-da）本地缓存，各源见栏目（微博、知乎、百度、B站、X 趋势、Hacker News、CoinDesk、Cointelegraph、日文 X 趋势、Hatena、Yahoo!ニュース、同花顺热股榜）；不构成投资建议。</footer>
+</div>
+<script>
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function pct(v){ if(v==null) return ''; return (v>0?'+':'')+v.toFixed(2)+'%'; }
+async function load(){
+  var app=document.getElementById('app');
+  try{
+    var r=await fetch('data/viral.json');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    var j=await r.json();
+    app.textContent='';
+    var regions={zh:'中文区',en:'英文区',ja:'日文区'};
+    Object.keys(regions).forEach(function(rg){
+      var card=el('section','card');
+      card.appendChild(el('h2',null,regions[rg]));
+      j.data.sources.filter(function(s){ return s.region===rg; }).forEach(function(s){
+        card.appendChild(el('h3',null, s.label + '（' + s.count + ' 条）'));
+        if(s.status!=='ok'){
+          var reason=s.error||s.note||'';
+          card.appendChild(el('p','err','该源本次未拉到' + (reason ? '：' + reason : '')));
+        } else {
+          var ul=el('ul','tight');
+          s.items.forEach(function(it){
+            var li=document.createElement('li');
+            var a=document.createElement('a');
+            a.href=it.url; a.target='_blank'; a.rel='noopener'; a.textContent=it.title_zh;
+            li.appendChild(a);
+            if(it.title_original && it.title_original!==it.title_zh)
+              li.appendChild(el('div','note','原文：' + it.title_original));
+            var bits=[];
+            if(it.category) bits.push(it.category);
+            if(it.why_hot) bits.push(it.why_hot);
+            if(it.heat_label) bits.push(it.heat_label);
+            if(it.published_at) bits.push(it.published_at);
+            if(bits.length) li.appendChild(el('div','note',bits.join(' · ')));
+            if(it.excerpt_zh) li.appendChild(el('div','note',it.excerpt_zh));
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        }
+      });
+      app.appendChild(card);
+    });
+
+    if(j.data.clusters && j.data.clusters.length){
+      var ccard=el('section','card');
+      ccard.appendChild(el('h2',null,'跨平台爆款聚类 · 同热点聚合一条（前 30 / 共 '+j.data.clusters.length+' 条）'));
+      var cl=j.data.clusters.slice().sort(function(a,b){ return (b.heatScore||0)-(a.heatScore||0); }).slice(0,30);
+      var cul=el('ul','tight');
+      cl.forEach(function(c){
+        var li=document.createElement('li');
+        var fn=c.firstNode||{};
+        var a=document.createElement('a');
+        a.href=fn.url||'#'; a.target='_blank'; a.rel='noopener';
+        a.textContent=c.titleZh||c.titleOriginal||'';
+        li.appendChild(a);
+        var bits=[];
+        if(c.category) bits.push(c.category);
+        if(c.heatScore!=null) bits.push('热度 '+c.heatScore);
+        if(c.platforms) bits.push((c.platforms||[]).join('、'));
+        if(c.memberCount!=null) bits.push(c.memberCount+' 条相关帖');
+        if(c.whyHot) bits.push(c.whyHot);
+        if(c.latestSeenAt) bits.push('最近 '+String(c.latestSeenAt).slice(0,10));
+        if(bits.length) li.appendChild(el('div','note',bits.join(' · ')));
+        cul.appendChild(li);
+      });
+      ccard.appendChild(cul);
+      ccard.appendChild(el('p','note','完整 '+j.data.clusters.length+' 条聚类见 data/viral.json 的 clusters；12-10 更新 43 条，其余为 11-19/11-20。'));
+      app.appendChild(ccard);
+    }
+    var acard=el('section','card');
+    acard.appendChild(el('h2',null,'A股热度排名 · 同花顺热股榜（前 30 / 共 50 只）'));
+    var wrap=el('div','tablewrap');
+    var tbl=document.createElement('table');
+    var thead=document.createElement('thead');
+    var tr=document.createElement('tr');
+    ['排名','代码','名称','热度值','涨跌幅','概念','标签'].forEach(function(h){ tr.appendChild(el('th',null,h)); });
+    thead.appendChild(tr); tbl.appendChild(thead);
+    var tb=document.createElement('tbody');
+    j.data.a_share_hot.slice(0,30).forEach(function(row){
+      var tr2=document.createElement('tr');
+      tr2.appendChild(el('td','num',String(row.rank)));
+      tr2.appendChild(el('td',null,row.code));
+      tr2.appendChild(el('td',null,row.name));
+      tr2.appendChild(el('td','num',row.hot_value!=null?String(Math.round(row.hot_value)):''));
+      var c=el('td','num',pct(row.change_pct));
+      if(row.change_pct>0) c.className='num up'; else if(row.change_pct<0) c.className='num down';
+      tr2.appendChild(c);
+      tr2.appendChild(el('td',null,(row.concepts||[]).join('、')));
+      tr2.appendChild(el('td',null,row.pop_tag||''));
+      tb.appendChild(tr2);
+    });
+    tbl.appendChild(tb); wrap.appendChild(tbl); acard.appendChild(wrap);
+    acard.appendChild(el('p','note','完整 50 只见 data/viral.json 的 a_share_hot。'));
+    app.appendChild(acard);
+    app.appendChild(el('p','note','拉取时间：' + j.data.fetched_at + '；生成时间：' + j.generated_at + '。'));
+  }catch(e){
+    app.textContent='';
+    app.appendChild(el('p','err','数据加载失败：' + e.message + '。请检查 data/viral.json 是否存在。'));
+  }
+}
+load();
+</script>
+</body>
+</html>

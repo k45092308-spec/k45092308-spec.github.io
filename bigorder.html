@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大单自动监控 — 刘总的研究站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="back" href="index.html">← 研究站总览</a><h1>大单自动监控</h1>
+<p class="meta">数据日期：<b>2026-12-02</b> · 状态：<span class="badge snap">快照版</span> · 口径：单笔金额 &gt; 300 万元且单笔量 ≥ 当日最大单笔量 90%，当日命中 ≥ 2 笔即重点标记；集合竞价不计入</p></header>
+<main id="app"><p class="loading">数据加载中…</p></main>
+<footer>数据来源：Muse 空间“大单自动监控”本地缓存（getDashboard，腾讯分笔成交，约 3 秒一笔的成交聚合，非 Level-2 逐笔委托）；不构成投资建议。</footer>
+</div>
+<script>
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function wan(y){if(y==null)return "—";return (y/10000).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})+" 万";}
+function yuan(y){if(y==null)return "—";return y.toLocaleString("zh-CN")+" 元";}
+function chg(v){if(v==null)return "—";var c=v>0?"up":v<0?"down":"flat";return '<span class="'+c+'">'+(v>0?"+":"")+v.toFixed(2)+"%</span>";}
+function px(v,d){if(v==null)return "—";return Number(v).toFixed(d==null?2:d);}
+fetch("data/bigorder.json").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(j){
+  var d=j.data, app=document.getElementById("app"), h="";
+  var totalHits=d.stocks.reduce(function(a,s){return a+s.hit_count;},0);
+  var trig=d.triggered;
+  h+='<div class="warn"><b>日内监控快照，收盘后数据定格。</b>2026-12-02 当日仅扫描了监控池 85 只中的 30 只（55 只未扫，扫描未完成），以下命中与评分只覆盖已扫的 30 只；未扫个股当日无数据，不是无大单。空间 alerts 表 12-02 当日无记录（扫描未走完收尾），重点标记为按同一规则现算。</div>';
+  h+='<div class="card"><div class="grid">'
+    +'<div class="kpi"><span class="label">监控池</span><span class="value">'+d.pool_total+' 只</span><span class="sub">已扫 '+d.scanned_count+' 只 · 未扫 '+d.unscanned_count+' 只</span></div>'
+    +'<div class="kpi"><span class="label">重点标记（命中 ≥ 2 笔）</span><span class="value">'+d.triggered_count+' 只</span><span class="sub">命中笔数合计 '+totalHits+' 笔</span></div>'
+    +'<div class="kpi"><span class="label">最高大单评分</span><span class="value">83 分</span><span class="sub">002445 中南文化（较强；仅 1 笔命中，未达重点标记）</span></div>'
+    +'<div class="kpi"><span class="label">最后扫描</span><span class="value" style="font-size:18px">12-02 21:56</span><span class="sub">数据日期 2026-12-02</span></div>'
+    +'</div></div>';
+  h+='<div class="card"><h2>监控条件（空间当前设置）</h2><ul class="tight">'
+    +'<li>单笔金额 &gt; <b>300 万元</b>；单笔量 ≥ 当日单笔最大成交量 × <b>90%</b>；当日命中 ≥ <b>2 笔</b>即重点标记。</li>'
+    +'<li>集合竞价不计入：开盘 09:15–09:25 与尾盘 14:57–15:05 的成交不参与当日最大单笔量、门槛与命中判定。</li>'
+    +'<li>数据口径：腾讯分笔成交（约 3 秒一笔的成交聚合），不是 Level-2 逐笔委托；仅记录金额 ≥ 100 万元的笔。</li>'
+    +'<li>大单评分 0–100 分：≥ 80 强、65–79 较强、45–64 中性、25–44 弱、25 以下很弱（方案初始参数，待回测）。</li>'
+    +'<li class="note">注意：任务简述写的是单笔 &gt; 500 万，但库中当前设置为 300 万，以库中实际设置为准。</li>'
+    +'</ul></div>';
+  h+='<div class="card"><h2>重点标记（'+trig.length+' 只）</h2><div class="tablewrap"><table><tr><th>代码</th><th>名称</th><th class="num">现价</th><th class="num">涨跌幅</th><th class="num">当日最大单笔</th><th class="num">命中笔数</th><th class="num">命中总额</th><th class="num">大单评分</th></tr>';
+  trig.forEach(function(s){
+    h+='<tr><td>'+esc(s.code)+'</td><td>'+esc(s.name)+'</td><td class="num">'+px(s.price)+'</td><td class="num">'+chg(s.change_pct)+'</td>'
+      +'<td class="num" title="'+esc(yuan(s.max_vol_amount))+'">'+(s.max_vol_lots==null?"—":s.max_vol_lots.toLocaleString("zh-CN")+" 手 · "+px(s.max_vol_price)+" · "+esc(s.max_vol_time||""))+'</td>'
+      +'<td class="num"><b>'+s.hit_count+'</b></td><td class="num" title="'+esc(yuan(s.hit_total))+'">'+wan(s.hit_total)+'</td>'
+      +'<td class="num">'+(s.score==null?"—":s.score+" 分 · "+esc(s.score_band||""))+'</td></tr>';
+  });
+  h+='</table></div><p class="note">命中总额为命中笔金额之和；当日最大单笔为连续竞价段的最大成交量一笔（不含集合竞价）。</p></div>';
+  trig.forEach(function(s){
+    h+='<details class="card"><summary><b>'+esc(s.code)+' '+esc(s.name)+'</b> 命中明细（'+s.hit_count+' 笔，共 '+wan(s.hit_total)+'）</summary><div class="tablewrap"><table><tr><th>时间</th><th class="num">价格</th><th class="num">单笔量</th><th class="num">单笔金额</th><th>方向</th></tr>';
+    s.hits.forEach(function(t){
+      h+='<tr><td>'+esc(t.time)+'</td><td class="num">'+px(t.price)+'</td><td class="num">'+t.volume_lots.toLocaleString("zh-CN")+' 手</td><td class="num" title="'+esc(yuan(t.amount_yuan))+'">'+wan(t.amount_yuan)+'</td><td>'+esc(t.side)+'</td></tr>';
+    });
+    h+='</table></div><p class="note">门槛量 '+ (s.threshold_lots==null?"—":s.threshold_lots.toLocaleString("zh-CN")+" 手") +'（最大单笔量 90%）；评分 T '+px(s.t,1)+' / L '+px(s.l,1)+' / P '+px(s.p,1)+'；大单净流入 <span title="'+esc(yuan(s.net_inflow))+'">'+wan(s.net_inflow)+'</span>；大单成交占比 '+(s.big_share==null?"—":s.big_share.toFixed(2)+"%")+'；吃单簇 '+s.clusters+' 个。</p></details>';
+  });
+  var scanned=d.stocks.filter(function(s){return s.scanned;});
+  h+='<div class="card"><h2>已扫个股评分（30 只，按重点标记 / 命中 / 评分排序）</h2><div class="tablewrap"><table><tr><th>代码</th><th>名称</th><th class="num">现价</th><th class="num">涨跌幅</th><th class="num">最大单笔量</th><th class="num">命中</th><th class="num">评分</th><th class="num">大单净流入</th><th class="num">大单占比</th></tr>';
+  scanned.forEach(function(s){
+    h+='<tr><td>'+esc(s.code)+'</td><td>'+esc(s.name)+'</td><td class="num">'+px(s.price)+'</td><td class="num">'+chg(s.change_pct)+'</td>'
+      +'<td class="num">'+(s.max_vol_lots==null?"—":s.max_vol_lots.toLocaleString("zh-CN")+" 手")+'</td>'
+      +'<td class="num">'+(s.triggered?"<b>"+s.hit_count+" ★</b>":s.hit_count)+'</td>'
+      +'<td class="num">'+(s.score==null?"—":s.score+" · "+esc(s.score_band||""))+'</td>'
+      +'<td class="num" title="'+esc(yuan(s.net_inflow))+'">'+wan(s.net_inflow)+'</td>'
+      +'<td class="num">'+(s.big_share==null?"—":s.big_share.toFixed(2)+"%")+'</td></tr>';
+  });
+  h+='</table></div><p class="note">★ 为重点标记。002384 东山精密当日已扫：最大单笔 9,093 手（90.08 元，09:30:00），命中 1 笔，未达重点标记，评分 56 分（中性）。</p></div>';
+  var unsc=d.stocks.filter(function(s){return !s.scanned;});
+  h+='<details class="card"><summary><b>未扫个股（55 只）</b>——当日无分笔数据，行情价为 11-30 收盘价</summary><p class="note">'+unsc.map(function(s){return esc(s.code)+" "+esc(s.name);}).join("　")+'</p></details>';
+  h+='<p class="note">数据说明：'+esc(j.note)+'</p>';
+  app.innerHTML=h;
+}).catch(function(e){document.getElementById("app").innerHTML='<p class="err">数据加载失败：'+esc(e.message)+'。请检查 data/bigorder.json 是否存在。</p>';});
+</script>
+</body>
+</html>
