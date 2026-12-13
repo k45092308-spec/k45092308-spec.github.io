@@ -1,20 +1,20 @@
 {
  "as_of": "2026-12-11",
- "generated_at": "2026-12-12T10:15:00+08:00",
+ "generated_at": "2026-12-13T10:15:53+08:00",
  "status": "live-daily",
  "refreshable": true,
  "refresh_note": "可用公开源刷新：镜像站 https://etf.maomaoci-a.com/data/data.json（全历史）+ 深交所快照 + 东财收盘价；由协调员的 scripts/refresh.py 实现",
  "source": "Muse 空间 hui-jin-he-xin-jian-kong-biao 的 getmonitortable 动作缓存（table-v1:latest，2026-12-10 16:34 拉取；artifact.invoke_action 在本子代理不可用，见 note）",
- "note": "干净口径 2026-12-11（08:30 运行，镜像站与深交所快照日期一致）：观望（部分统计），当日估算净申购 +180.42 亿、近 5 日 +162.96 亿、近 20 日 +2191.39 亿。份额变动是申赎净额代理指标，不是汇金买入明细；汇金持仓只在季报/年报披露。 159922/159952 近 5/20 日估算净额因无公开历史、待逐日累积，当前合计为部分统计。",
+ "note": "干净口径 2026-12-11（08:30 运行，镜像站与深交所快照日期一致）：观望（部分统计），当日估算净申购 +182.83 亿、近 5 日 +334.86 亿、近 20 日 +3031.91 亿。份额变动是申赎净额代理指标，不是汇金买入明细；汇金持仓只在季报/年报披露。 159922/159952 近 5/20 日估算净额因无公开历史、待逐日累积，当前合计为部分统计。",
  "data": {
   "headline_clean": {
    "date": "2026-12-11",
    "status": "观望（部分统计）",
    "streak_days": 7,
    "streak_direction": "in",
-   "est_day": 180.42,
-   "est_d5": 162.96,
-   "est_d20": 2191.39
+   "est_day": 182.83,
+   "est_d5": 334.86,
+   "est_d20": 3031.91
   },
   "mixed_evening": null,
   "total": {
@@ -28,16 +28,16 @@
     "yearPct": 88.99
    },
    "scale": {
-    "latest": 11376.96,
+    "latest": 11749.14,
     "dayChange": null,
     "dayPct": null,
     "chg5": null,
     "chg20": null,
-    "yearChange": -5990.87,
-    "yearPct": 65.51
+    "yearChange": -5618.69,
+    "yearPct": 67.65
    },
    "partial": {
-    "day": true,
+    "day": false,
     "chg5": true,
     "chg20": true,
     "year": true
@@ -173,9 +173,9 @@
     "scale_latest": 826.57,
     "scale_day_change": -4.65,
     "est_day": 0.3,
-    "est_d5": null,
-    "est_d20": null,
-    "signal": null
+    "est_d5": -2.19,
+    "est_d20": 378.69,
+    "signal": "中性"
    },
    {
     "zone": "中证1000",
@@ -192,9 +192,9 @@
     "scale_latest": 136.73,
     "scale_day_change": 54.78,
     "est_day": 55.38,
-    "est_d5": null,
-    "est_d20": null,
-    "signal": null
+    "est_d5": 63.28,
+    "est_d20": 41.62,
+    "signal": "进场"
    },
    {
     "zone": "科创50",
@@ -211,9 +211,9 @@
     "scale_latest": 1488.88,
     "scale_day_change": -32.74,
     "est_day": 11.77,
-    "est_d5": null,
-    "est_d20": null,
-    "signal": null
+    "est_d5": 2.17,
+    "est_d20": 9.85,
+    "signal": "进场"
    },
    {
     "zone": "科创50",
@@ -230,9 +230,9 @@
     "scale_latest": 899.09,
     "scale_day_change": -0.74,
     "est_day": 26.43,
-    "est_d5": null,
-    "est_d20": null,
-    "signal": null
+    "est_d5": 108.33,
+    "est_d20": 411.45,
+    "signal": "进场"
    },
    {
     "zone": "中证500",
@@ -240,15 +240,15 @@
     "name": "中证500ETF嘉实",
     "exchange": "SZ",
     "date": "2026-12-11",
-    "close": null,
+    "close": 2.653,
     "share_latest": 50.52,
     "share_day_change": 1.62,
     "share_day_pct": 3.31,
     "share_chg5": 17.86,
     "share_chg20": 14.65,
-    "scale_latest": null,
+    "scale_latest": 134.02,
     "scale_day_change": null,
-    "est_day": null,
+    "est_day": 4.29,
     "est_d5": null,
     "est_d20": null,
     "signal": null
@@ -268,8 +268,8 @@
     "scale_latest": 71.12,
     "scale_day_change": 1.03,
     "est_day": 1.46,
-    "est_d5": -2.0,
-    "est_d20": -11.25,
+    "est_d5": -1.68,
+    "est_d20": -10.54,
     "signal": "中性"
    },
    {
@@ -287,8 +287,8 @@
     "scale_latest": 1450.2,
     "scale_day_change": 44.73,
     "est_day": 54.87,
-    "est_d5": 82.32,
-    "est_d20": 387.5,
+    "est_d5": 82.31,
+    "est_d20": 385.7,
     "signal": "进场"
    },
    {
@@ -297,15 +297,15 @@
     "name": "创业板ETF广发",
     "exchange": "SZ",
     "date": "2026-12-11",
-    "close": null,
+    "close": 1.421,
     "share_latest": 167.6,
     "share_day_change": -1.32,
     "share_day_pct": -0.78,
     "share_chg5": 15.68,
     "share_chg20": 63.59,
-    "scale_latest": null,
+    "scale_latest": 238.16,
     "scale_day_change": null,
-    "est_day": null,
+    "est_day": -1.88,
     "est_d5": null,
     "est_d20": null,
     "signal": null
